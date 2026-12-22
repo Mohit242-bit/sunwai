@@ -4,6 +4,8 @@ country: India
 court: District and Sessions Court, Nayanagar
 room: Court 4
 minutes_a_day: 330                 # one judge's working day
+day_starts: "10:30"
+lunch: [180, 30]                  # after 180 minutes, 30 minutes long
 free_minutes_on_later_days: 120    # our assumption: the rest of each later day is taken by cases outside this demo
 closed: [2027-01-14, 2027-01-26]
 
@@ -30,6 +32,7 @@ clocks:
     level: right
     minutes: 10
     hearing: Right to bail because no police report was filed
+    short: In jail {passed} days with no police report. The limit is {limit}.
     say: In jail for {passed} days and no police report. After {limit} days the law gives a right to bail.
     law: BNSS 187(3)
     link: https://www.taxmann.com/post/blog/section-187-bnss-default-bail
@@ -42,6 +45,7 @@ clocks:
     level: right
     minutes: 15
     hearing: Review of time already spent in jail
+    short: In jail {passed} days. The longest sentence for this charge is {longest}.
     say: In jail for {passed} days without a verdict. The longest sentence for this charge is {longest}, and the law asks for a review at half of it, {limit} days.
     law: BNSS 479
     link: https://blog.ipleaders.in/maximum-detention-of-an-undertrial-and-release-section-479-bnss/
@@ -54,6 +58,7 @@ clocks:
     level: right
     minutes: 10
     hearing: Easier bail conditions
+    short: Bail was given {passed} days ago. Still inside.
     say: Bail was given {passed} days ago, but the person is still inside. After {limit} days the court may make the conditions easier.
     law: Supreme Court, 31 January 2023
     link: https://www.livelaw.in/amp/top-stories/if-bail-bonds-not-furnished-within-one-month-trial-courts-may-consider-suo-motu-relaxing-conditions-supreme-court-220536
@@ -67,6 +72,7 @@ clocks:
     level: right
     minutes: 15
     hearing: Bail request
+    short: Bail request waiting {passed} days. The target is {limit}.
     say: This bail request is {passed} days old. The target is {limit} days.
     law: Supreme Court, Satender Kumar Antil
     link: https://www.lawweb.in/2024/12/supreme-court-directs-all-high-courts.html
@@ -80,6 +86,7 @@ clocks:
     level: right
     minutes: 30
     hearing: Child's evidence, first thing in the morning
+    short: A child has waited {passed} days to give evidence. The target is {limit}.
     say: The child's evidence should be recorded within {limit} days. It has been {passed}.
     law: POCSO 35(1)
     link: https://lawgist.in/protection-of-children-from-sexual-offences-act/35
@@ -94,6 +101,7 @@ clocks:
     level: right
     minutes: 10
     hearing: Protection request
+    short: Asked for protection {passed} days ago. The target is {limit}.
     say: A protection request should be heard within {limit} days. This one has waited {passed}.
     law: Domestic Violence Act 12(4)
     link: https://www.advocatekhoj.com/library/bareacts/protectionofwomen/12.php
@@ -107,6 +115,7 @@ clocks:
     level: harm
     minutes: 30
     hearing: Judgment
+    short: Judgment waiting {passed} days. The target is {limit}.
     say: Arguments finished {passed} days ago. The judgment should come within {limit} days.
     law: BNSS 258
     link: https://aaptaxlaw.com/bnss/258-bnss-judgment-of-acquittal-or-conviction-258-bnss-2023.html
@@ -120,6 +129,7 @@ clocks:
     level: harm
     minutes: 30
     hearing: Judgment
+    short: Judgment waiting {passed} days. The target is {limit}.
     say: Arguments finished {passed} days ago. The judgment should come within {limit} days.
     law: CPC Order XX rule 1
     link: https://www.writinglaw.com/order-20-rule-1-cpc/

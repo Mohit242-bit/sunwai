@@ -6,14 +6,14 @@ from pages import read_pdf
 if __name__ == "__main__":
     reg, store, rnd = night.register(), night.Store(), random.Random(5)
     ai.start(); first = second = None
-    plan = []
+    plan, extra = [], []
     for c in score.PRACTICE:
         a = score.ANSWERS[c]; planted = {x["page"] for x in a["facts"] + a["traps"]}
         others = [p for p in range(2, int(reg[c]["pages"]) + 1) if p not in planted]
-        plan.append((c, planted | set(rnd.sample(others, min(2, len(others))))))
+        plan.append((c, planted)); extra.append((c, set(rnd.sample(others, min(2, len(others))))))
     tot = dict(facts=0, reader_hit=0, final_hit=0, reader_extra=0, final_extra=0, pages=0)
     t0 = time.time()
-    for c, want in plan:
+    for c, want in plan + extra:
         pages = read_pdf(night.COURT + "/" + reg[c]["file"])
         found = night.read_case(reg[c], store, pages, want)
         for p in sorted(want):

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunwai court list</title>
+<meta name="description" content="A private AI for judges. It reads every case file, finds the line that matters, and shows which case should be heard first and why.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="cover">
+  <a class="brand" href="#tomorrow"><b>Sunwai</b><span>The court list that hears the right case first</span></a>
+  <div class="country" id="country" role="group" aria-label="Country"></div>
+  <p class="status" id="status"></p>
+</header>
+<div class="tape" aria-hidden="true"><svg viewBox="0 0 120 56" width="120" height="56"><path d="M60 28C38 2 6 6 10 26s34 14 50 2c-14 18-26 22-34 26M60 28c22-26 54-22 50-2s-34 14-50 2c14 18 26 22 34 26" fill="none" stroke="#7d1713" stroke-width="13" stroke-linejoin="round"/><path d="M60 28C38 2 6 6 10 26s34 14 50 2c-14 18-26 22-34 26M60 28c22-26 54-22 50-2s-34 14-50 2c14 18 26 22 34 26" fill="none" stroke="#b3261e" stroke-width="9" stroke-linejoin="round"/><rect x="49" y="17" width="22" height="22" rx="5" fill="#a11f19" stroke="#7d1713" stroke-width="2"/></svg></div>
+<nav class="tabs" id="tabs" aria-label="Pages"></nav>
+<main id="main" tabindex="-1"><p class="loading">Opening the files…</p></main>
+<div id="bar" class="bar" aria-live="polite" hidden></div>
+<footer id="foot"></footer>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="more.js"></script>
+</body>
+</html>

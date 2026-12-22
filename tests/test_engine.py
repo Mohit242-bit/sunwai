@@ -24,7 +24,7 @@ def perfect(country):
             c["facts"].append(proof.make_fact(dict(n=line.n, label=f["label"]), pages[f["page"] - 1], country == "us", TONIGHT))
         cases.append(c)
     rules = clocks.load_rules(country); decided = clocks.decisions(cases)
-    return [clocks.weigh(c, decided, rules, TONIGHT) for c in cases], rules
+    return [clocks.plain(clocks.weigh(c, decided, rules, TONIGHT)) for c in cases], rules
 
 
 def test_levels():
@@ -39,13 +39,13 @@ def test_levels():
 
 def test_list_is_fair():
     for country in ("india", "us"):
-        cases, r = perfect(country); p = planner.plan(cases, r, TONIGHT)
+        cases, r = perfect(country); p = planner.plan(cases, r, str(TONIGHT))
         assert p["used"] <= r["minutes_a_day"], "the day is overfull"
         assert all(c["ready"] or c["level"] == "right" or c.get("push") for c in p["list"]), "a hearing that would be wasted is on the list"
         rights = {c["id"] for c in cases if c["level"] == "right"}
         assert rights <= {c["id"] for c in p["list"]}, f"left out: {rights - {c['id'] for c in p['list']}}"
         assert set(p["dates"]) == {c["id"] for c in cases}, "a case was forgotten"
-        assert planner.plan(cases, r, TONIGHT)["dates"] == p["dates"], "the same facts must give the same list"
+        assert planner.plan(cases, r, str(TONIGHT))["dates"] == p["dates"], "the same facts must give the same list"
     print("nothing overfull, nothing wasted, nobody forgotten")
 
 
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     test_levels(); test_list_is_fair()
     if "-v" in sys.argv:
         for country in ("india", "us"):
-            cases, r = perfect(country); p = planner.plan(cases, r, TONIGHT); old = planner.old_way(cases, p["day"])
+            cases, r = perfect(country); p = planner.plan(cases, r, str(TONIGHT)); old = planner.old_way(cases, p["day"])
             print(f"\n{country}: old way calls {len(old)}, of which not ready {sum(not c['ready'] for c in old)}. Sunwai calls {len(p['list'])}, {p['used']} of {r['minutes_a_day']} min")
             for c in p["list"]: print(f"  {c['id']} {c['level']:6s} {c['minutes']:3d} min  {c['hearing'][:44]:44s} {(c['why'][0]['say'] if c['why'] else 'its date was tomorrow')[:120]}")
             print("  off:", [(c["id"], str(c["new_date"])) for c in p["off"]])

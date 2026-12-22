@@ -43,7 +43,7 @@ CASES = [
   purpose="EVIDENCE_COMPLAINANT", sections=["IPC 420"], pages=9,
   plot=["The complaint is that tractor parts were sold as new when they had been used before.", "The accused runs a parts shop and denies this.", "Nine witnesses are named and three have given evidence."],
   facts=[(3, "police_paper", "in_jail", "2024-06-17", "He was taken into custody from his shop on 17.06.2024 at 4.10 p.m.", {}),
-         (7, "order_sheet", "let_out", "2024-08-30", "Bail bonds accepted and release warrant sent. The jail reports that he went home the same evening.", dict(row="2024-08-30")),
+         (7, "order_sheet", "let_out", "2024-08-30", "Bail bonds accepted and release warrant sent. The jail reports that he went home the same evening.", dict(row="2024-08-30", also=["bail_given"])),
          (8, "order_sheet", "has_come", "2026-12-10", "Summons to witness no. 4 has come back served, and he has promised to attend.", dict(row="2026-12-10"))],
   traps=[]),
 

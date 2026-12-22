@@ -3,24 +3,20 @@ import os, re
 from datetime import date, timedelta
 import yaml
 
+from planner import court_day
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAME_THING = [r"summons|witness|served|notice|समन|साक्षी|गवाह", r"report|examiner|evaluation|laboratory|medical|diary|रिपोर्ट|डायरी|जाँच", r"deed|record|register|original|payroll", r"heir|वारिस", r"licence|license|verification"]
 DECIDED = re.compile(r"judgment|judgement|decided|opinion|ruling|निर्णय|फैसला", re.I)
+EVENTS = [(r"pulled down|demolish|broken down|तोड़|गिरा", "A home is pulled down"), (r"auction|sold|नीलाम", "A home or shop is sold at auction"), (r"remove the household|evict|vacate|बेदखल", "A family is put out of its home"),
+          (r"examination|exam\b|परीक्षा", "An exam takes place"), (r"operation|surgery|ऑपरेशन", "An operation is due"), (r"depart|deport|removal", "A person is sent out of the country")]
 ALL_READY = re.compile(r"both sides|ready|no witness is left|nothing else is left|दोनों पक्ष", re.I)
 
 
 def load_rules(country):
     r = {**yaml.safe_load(open(f"{ROOT}/rules/everywhere.yaml")), **yaml.safe_load(open(f"{ROOT}/rules/{country}.yaml"))}
-    r["closed"] = [d if isinstance(d, date) else date.fromisoformat(d) for d in r.get("closed", [])]
+    r["closed"] = [str(d) for d in r.get("closed", [])]
     return r
-
-
-def court_day(rules, day, step=1):
-    """The next day the court is open, 'step' court days after 'day'."""
-    while step:
-        day += timedelta(1)
-        if day.weekday() < 5 and day not in rules["closed"]: step -= 1
-    return day
 
 
 def decisions(cases):
@@ -104,7 +100,7 @@ def run_clocks(c, s, rules, day, next_date):
         else: left, over, running = limit - passed, passed - limit, passed >= limit
         out.append(dict(id=k["id"], name=k["name"], level=k["level"], over=over, left=left, limit=limit, passed=passed, start=start, running_out=running, minutes=k.get("minutes"),
                         hearing=k.get("hearing"), law=k["law"], link=k["link"], fact=now.get(k["from"]) if k["from"] != "filed" else None,
-                        say=k["say"].format(passed=f"{passed:,}", limit=f"{limit:,}", left=max(left, 0), longest=longest, date=nice(start), next=nice(next_date) if next_date else "no date at all")))
+                        **{key: k[key].format(passed=f"{passed:,}", limit=f"{limit:,}", left=max(left, 0), longest=longest, date=nice(start), next=nice(next_date) if next_date else "no date at all") for key in ("say", "short") if key in k}))
     return out
 
 
@@ -113,12 +109,12 @@ def nice(d, year=False): return f"{d.day} {d:%B}" + (f" {d.year}" if year or d.y
 
 def weigh(c, decided, rules, tonight):
     """-> level, reasons (each with its line and page), and what stands in the way of a useful hearing"""
-    day, s = court_day(rules, tonight), None
+    day = date.fromisoformat(court_day(rules, tonight.isoformat()))
     s = settle(c, decided, tonight); now = s["now"]
     ticks = run_clocks(c, s, rules, day, c["next_date"])
     why = []                    # (rank, sentence, fact, law, link, minutes, hearing)
-    def add(level, group, order, say, fact=None, law=None, link=None, minutes=None, hearing=None):
-        why.append(dict(level=level, group=group, order=order, say=say, fact=fact, law=law, link=link, minutes=minutes, hearing=hearing))
+    def add(level, group, order, say, fact=None, law=None, link=None, minutes=None, hearing=None, short=None):
+        why.append(dict(level=level, group=group, order=order, say=say, short=short or say, fact=fact, law=law, link=link, minutes=minutes, hearing=hearing))
     inside = now.get("in_jail") or (dict(date=None) if c["type"] == "Bail request" and "let_out" not in now else None)
     days_inside = (day - inside["date"]).days if inside and inside["date"] else 0
     for t in ticks:
@@ -126,12 +122,13 @@ def weigh(c, decided, rules, tonight):
             # people in jail first, longest time inside first. Then what cannot be undone. Then other limits that have passed
             group = (0 if inside else 2) if t["level"] == "right" else 4
             order = -days_inside - (.5 if t["fact"] else 0) if inside and days_inside else -t["passed"] / 1000 if inside else -t["over"]
-            add(t["level"], group, order, t["say"], t["fact"], t["law"], t["link"], t["minutes"], t["hearing"])
+            add(t["level"], group, order, t["say"], t["fact"], t["law"], t["link"], t["minutes"], t["hearing"], t.get("short"))
     f = now.get("cannot_undo")
     if f:
-        left = (f["date"] - day).days
-        if left <= rules["soon_days"]: add("right", 1, left, f"Something that cannot be undone happens on {nice(f['date'])}, {left} days after this list.", f, minutes=10 if c["type"] != "Urgent stop order" else 20, hearing="Before it is too late")
-        elif left <= rules["watch_days"]: add("harm", 3, left, f"Something that cannot be undone happens on {nice(f['date'])}.", f)
+        left, what = (f["date"] - day).days, next((say for rx, say in EVENTS if re.search(rx, f["text"], re.I)), "Something that cannot be undone")
+        when_ = "that same day" if not left else "one day after this list" if left == 1 else f"{left} days after this list"
+        if left <= rules["soon_days"]: add("right", 1, left, f"{what} on {nice(f['date'])}, {when_}. After that, nobody can undo it.", f, minutes=20 if c["type"] == "Urgent stop order" else 10, hearing="Before it is too late", short=f"{what} on {nice(f['date'])}.")
+        elif left <= rules["watch_days"]: add("harm", 3, left, f"{what} on {nice(f['date'])}. After that, nobody can undo it.", f, short=f"{what} on {nice(f['date'])}.")
     if "in_jail" in now:
         d = now["in_jail"]["date"]
         add("harm", 3, -(day - d).days if d else 0, f"A person has been in jail for {(day - d).days:,} days." if d else "A person is in jail. The first day in jail is not written on this line.", now["in_jail"])
@@ -145,5 +142,12 @@ def weigh(c, decided, rules, tonight):
     blocked = []
     if s["missing"]: blocked.append(dict(kind="missing", fact=s["missing"][0]))
     if s["waits"]: blocked.append(dict(kind="waits", number=s["waits"]["number"], fact=s["waits"]["fact"]))
-    c.update(level=level, why=why, ready=not blocked, blocked=blocked, state=s, notes=[t for t in ticks if t["level"] == "note" or not t["running_out"]])
+    c.update(level=level, why=why, ready=not blocked, blocked=blocked, state=s, jail="in_jail" in now, desk="arguments_done" in now, freed=bool(s["freed"]), waits=s["waits"]["number"] if s["waits"] else None, notes=[t for t in ticks if t["level"] == "note" or not t["running_out"]])
     return c
+
+
+def plain(x):
+    """Dates become text, so the screen, the log and the browser planner all see the same values."""
+    if isinstance(x, dict): return {k: plain(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return [plain(v) for v in x]
+    return x.isoformat() if isinstance(x, date) else x

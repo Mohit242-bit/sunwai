@@ -3,6 +3,8 @@ country: United States
 court: U.S. District Court, District of Franklin
 room: Courtroom 2
 minutes_a_day: 330
+day_starts: "9:00"
+lunch: [180, 60]
 free_minutes_on_later_days: 120
 closed: [2027-01-18]
 longest_sentence_years: {}
@@ -17,6 +19,7 @@ clocks:
     level: right
     minutes: 15
     hearing: Review of detention before trial
+    short: Detained {passed} days before trial. The limit is {limit}.
     say: Detained for {passed} days before trial. The law says the trial of a detained person starts within {limit} days, unless some days do not count.
     law: 18 U.S.C. 3164
     link: https://www.law.cornell.edu/uscode/text/18/3164
@@ -30,6 +33,7 @@ clocks:
     level: right
     minutes: 20
     hearing: Habeas petition
+    short: Says nobody has the right to hold them. Waiting {passed} days.
     say: A person says they are being held without a right to hold them. The answer is due in 3 days, and the law puts these petitions first. This one has waited {passed} days.
     law: 28 U.S.C. 2243 and 1657
     link: https://www.law.cornell.edu/uscode/text/28/2243
@@ -42,6 +46,7 @@ clocks:
     level: right
     minutes: 20
     hearing: Keep or end the temporary order
+    short: Protection ends on {date}. The hearing is set for {next}.
     say: The temporary order ends on {date}, and the next hearing is set for {next}. Without a hearing the protection simply stops.
     law: Federal Rule 65(b)
     link: https://www.law.cornell.edu/rules/frcp/rule_65
@@ -54,6 +59,7 @@ clocks:
     level: harm
     minutes: 30
     hearing: Decision
+    short: Decision waiting {passed} days.
     say: Everything was filed {passed} days ago and the decision is still waiting. After six months the court must report it publicly.
     law: 28 U.S.C. 476
     link: https://www.law.cornell.edu/uscode/text/28/476

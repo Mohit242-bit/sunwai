@@ -14,6 +14,15 @@ SHORT = re.compile(r"^(?:Rs|No|Nos|no|nos|Mr|Mrs|Ms|Dr|St|Smt|Sh|v|vs|[A-Z]|[A-Z
 END = re.compile(r"[.?!।][\"'”’)]*$")
 DPI = 110
 
+# What kind of paper is this, and who is speaking? Read from its heading by plain rules.
+# official: True means an office with a duty to keep records says so, not one of the sides
+KINDS = [("order_sheet", r"ORDER SHEET|आदेश पत्रक", "The court's own order sheet", True), ("docket", r"DOCKET FOR CASE", "The court's own docket", True),
+         ("jail", r"SUPERINTENDENT.*JAIL|JAIL.*SUPERINTENDENT|BUREAU OF PRISONS|DETENTION CENTER", "The jail", True), ("medical", r"HOSPITAL|MEDICAL CENT", "The hospital", True),
+         ("police", r"SPOT NOTE|CASE DIARY|MEMO OF SEIZURE|POLICE STATION", "The police", True), ("affidavit", r"AFFIDAVIT|DECLARATION", "A sworn statement by one side", False),
+         ("statement", r"STATEMENT OF WITNESS|बयान", "A witness", False), ("petition", r"APPLICATION FOR|PETITION|प्रार्थना|MOTION|MEMORANDUM|RESPONSE|REPLY|WRITTEN STATEMENT", "One side's own paper", False),
+         ("notice", r"\bNOTICE\b", "A notice sent by an office", True), ("order", r"\bORDER\b", "A court order", True), ("letter", r"Respected Judge|Dear Judge|श्रीमान", "A letter to the judge", False),
+         ("table", r"ANNEXURE|EXHIBIT", "An attached list", False)]
+
 
 @dataclass
 class Line:
@@ -32,6 +41,9 @@ class Page:
     lines: list = field(default_factory=list)
     hidden: str = ""            # words the computer reads but a person cannot see
     scan: bool = False          # a picture with no text: a person has to read it
+    kind: str = "other"
+    source: str = "Not clear who wrote this page"
+    official: bool = False
 
 
 def tidy(text):
@@ -125,6 +137,11 @@ def read_pdf(path, check_hidden=True):
     for p in pages:
         p.lines = [x for x in p.lines if not (len(pages) > 2 and seen[shape(x.text)] >= .6 * len(pages) and len(x.text) < 60)]
         for i, x in enumerate(p.lines, 1): x.n = i
+        head = " ".join(x.text for x in p.lines[:4])
+        for kind, rx, source, official in KINDS:
+            if re.search(rx, head): p.kind, p.source, p.official = kind, source, official; break
+        if p.scan: p.kind, p.source = "scan", "A scanned picture"
+        if p.n == 1: p.kind, p.source, p.official = "cover", "The file's cover", True
     return pages
 
 

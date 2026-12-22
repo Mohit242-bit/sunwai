@@ -1,0 +1,8 @@
+{
+ "about": "Sign-in names for the DEMO only. They protect nothing real. A court would use its own sign-in system.",
+ "users": [
+  {"name": "judge", "role": "judge", "password": "gavel-demo"},
+  {"name": "clerk", "role": "clerk", "password": "ledger-demo"},
+  {"name": "registrar", "role": "registrar", "password": "seal-demo"}
+ ]
+}

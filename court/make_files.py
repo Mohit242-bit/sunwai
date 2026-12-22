@@ -39,6 +39,7 @@ class Sheet:
         s.w, s.h = (612, 792) if us else (595, 842)
         s.pdf = cairo.PDFSurface(path, s.w, s.h)
         s.pdf.set_metadata(cairo.PDFMetadata.TITLE, title)
+        for when in (cairo.PDFMetadata.CREATE_DATE, cairo.PDFMetadata.MOD_DATE): s.pdf.set_metadata(when, "2027-01-04T18:00:00Z")      # same bytes every time
         s.c = cairo.Context(s.pdf)
 
     def layout(s, c, text, font, size, width, align="left", gap=1.0, bold=False):

@@ -127,7 +127,10 @@
     "page": 7,
     "label": "let_out",
     "date": "2024-08-30",
-    "line": "Bail bonds accepted and release warrant sent. The jail reports that he went home the same evening."
+    "line": "Bail bonds accepted and release warrant sent. The jail reports that he went home the same evening.",
+    "also": [
+     "bail_given"
+    ]
    },
    {
     "page": 8,
