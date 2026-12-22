@@ -99,6 +99,12 @@ async def approve(request: Request):
     return dict(seal=e["seal"], n=e["n"], day=p["day"])
 
 
+@app.post("/api/sent")
+async def sent(request: Request):
+    u = who(request, "fix"); b = await request.json()
+    diary.add(u["name"], u["role"], "Message marked as sent" if b.get("sent") else "Message marked as not sent", dict(to=str(b.get("to"))[:120])); return {}
+
+
 @app.get("/{path:path}")
 def web(path: str):
     full = os.path.realpath(os.path.join(WEB, path or "index.html"))

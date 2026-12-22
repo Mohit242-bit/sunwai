@@ -23,3 +23,6 @@ hearings:                # what the next hearing is for, and its usual length (P
   HABEAS: [Habeas petition, 20, 14]
   TRO: [Urgent stop order, 20, 14]
   COMPETENCY: [Medical evaluation, 15, 30]
+
+# Only in these kinds of case can someone be in jail because of the case. A money or property case that says "in jail" gets no place for it.
+jail_types: [Bail request, Criminal trial, Remand, Child victim, Federal criminal, Habeas petition]

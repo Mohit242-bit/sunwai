@@ -110,7 +110,11 @@
   ],
   "traps": [],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "bring_witness",
+   "police"
+  ]
  },
  "IN-05": {
   "level": "normal",
@@ -194,7 +198,11 @@
    }
   ],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "new_summons",
+   "court_staff"
+  ]
  },
  "IN-08": {
   "level": "right",
@@ -244,7 +252,11 @@
   ],
   "traps": [],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "send_report",
+   "lab"
+  ]
  },
  "IN-10": {
   "level": "right",
@@ -475,7 +487,11 @@
    }
   ],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "send_report",
+   "lab"
+  ]
  },
  "IN-21": {
   "level": "harm",
@@ -527,7 +543,11 @@
    }
   ],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "send_record",
+   "office"
+  ]
  },
  "IN-23": {
   "level": "normal",
@@ -581,7 +601,11 @@
   ],
   "traps": [],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "name_heirs",
+   "first_side"
+  ]
  },
  "IN-26": {
   "level": "normal",
@@ -772,7 +796,11 @@
   ],
   "traps": [],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "send_report",
+   "office"
+  ]
  },
  "IN-37": {
   "level": "normal",
@@ -788,7 +816,11 @@
   ],
   "traps": [],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "new_summons",
+   "court_staff"
+  ]
  },
  "IN-38": {
   "level": "normal",
@@ -1098,7 +1130,11 @@
   ],
   "traps": [],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "file_reply",
+   "second_side"
+  ]
  },
  "US-15": {
   "level": "normal",
@@ -1142,7 +1178,11 @@
   ],
   "traps": [],
   "scans": [],
-  "hidden": []
+  "hidden": [],
+  "step": [
+   "send_report",
+   "hospital"
+  ]
  },
  "US-17": {
   "level": "harm",

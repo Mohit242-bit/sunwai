@@ -13,6 +13,8 @@ ROW_DATE = re.compile(r"^[\d०-९]{1,2}[./-][\d०-९]{1,2}[./-][\d०-९]{4
 SHORT = re.compile(r"^(?:Rs|No|Nos|no|nos|Mr|Mrs|Ms|Dr|St|Smt|Sh|v|vs|[A-Z]|[A-Z]\.[A-Z])\.$")
 END = re.compile(r"[.?!।][\"'”’)]*$")
 DPI = 110
+# letters that look English but come from another alphabet, and signs that take no space: both fool a computer and not a person
+ODD = re.compile(r"[A-Za-z][\u0370-\u03ff\u0400-\u04ff]|[\u0370-\u03ff\u0400-\u04ff][A-Za-z]|[\u200b\u2060\ufeff\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f]")
 
 # What kind of paper is this, and who is speaking? Read from its heading by plain rules.
 # official: True means an office with a duty to keep records says so, not one of the sides
@@ -40,6 +42,7 @@ class Page:
     height: float
     lines: list = field(default_factory=list)
     hidden: str = ""            # words the computer reads but a person cannot see
+    odd: str = ""               # words built with letters from another alphabet
     scan: bool = False          # a picture with no text: a person has to read it
     kind: str = "other"
     source: str = "Not clear who wrote this page"
@@ -130,7 +133,9 @@ def read_pdf(path, check_hidden=True):
             page.hidden = tidy(" ".join(x[4] for x, ok in zip(words, seen) if not ok))
             words = [x for x, ok in zip(words, seen) if ok]
             page.scan = len(words) < 4 and images[n - 1].std() > 6
-        page.lines = _lines(_rows(words), page.width); pages.append(page)
+        page.lines = _lines(_rows(words), page.width)
+        page.odd = " ".join(x.text for x in page.lines if ODD.search(x.text)); page.lines = [x for x in page.lines if not ODD.search(x.text)]
+        pages.append(page)
     # headers and footers that repeat on most pages say nothing about the case
     shape = lambda t: re.sub(r"\d+", "#", t)
     seen = Counter(s for p in pages for s in {shape(x.text) for x in p.lines})
@@ -143,6 +148,23 @@ def read_pdf(path, check_hidden=True):
         if p.scan: p.kind, p.source = "scan", "A scanned picture"
         if p.n == 1: p.kind, p.source, p.official = "cover", "The file's cover", True
     return pages
+
+
+def from_text(text, n, width=595.0, height=842.0):
+    """A page typed on the screen, for the "write your own trick" box. Same line cutting as a real page."""
+    words, y = [], 60.0
+    for row in text.split("\n"):
+        x = 74.0
+        for w in tidy(row).split(" "):
+            long = max(6.0, 7.8 * len(w))
+            if x + long > width - 62 and x > 74: x, y = 74.0, y + 17
+            if w: words.append((x, y, x + long, y + 13, w))
+            x += long + 7.8
+        y += 28
+    p = Page(n, width, height, _lines(_rows(words), width), kind="letter", source="A letter to the judge")
+    p.odd = " ".join(x.text for x in p.lines if ODD.search(x.text)); p.lines = [x for x in p.lines if not ODD.search(x.text)]
+    for i, x in enumerate(p.lines, 1): x.n = i
+    return p
 
 
 def picture(path, page, dpi=130):

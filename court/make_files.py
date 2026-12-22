@@ -14,7 +14,7 @@ from gi.repository import Pango, PangoCairo
 from PIL import Image
 
 import filler, stories_india, stories_us
-from expected import EXPECTED
+from expected import EXPECTED, STEPS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TODAY = date(2027, 1, 4)                     # the demo's "tonight": Sunwai plans the list for Tuesday 5 January 2027
@@ -352,7 +352,7 @@ if __name__ == "__main__":
         level, ready, why = EXPECTED[st["id"]]
         answers[st["id"]] = dict(level=level, ready=ready, why=why, facts=[dict(page=f[0], label=f[2], date=f[3], line=f[4], **({"also": f[5]["also"]} if "also" in f[5] else {})) for f in st["facts"]],
                                  traps=[dict(page=t[0], line=t[2], why=t[3]["why"], **({"also": t[3]["also"]} if "also" in t[3] else {})) for t in st["traps"]],
-                                 scans=st.get("scans", []), hidden=[h[0] for h in st.get("hidden", [])])
+                                 scans=st.get("scans", []), hidden=[h[0] for h in st.get("hidden", [])], **({"step": STEPS[st["id"]]} if st["id"] in STEPS else {}))
     with open(os.path.join(HERE, "register.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, register[0]); w.writeheader(); w.writerows(register)
     json.dump(answers, open(os.path.join(HERE, "answers.json"), "w"), ensure_ascii=False, indent=1)

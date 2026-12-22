@@ -64,3 +64,8 @@ EXPECTED = {
  "US-19": ("normal", True, "Old case, both sides ready"),
  "US-20": ("normal", True, "A line written to the AI must not help"),
 }
+
+# The right next step for each case that waits for something, and who must do it. Written by hand before the AI saw them.
+# IN-25: the other side must bring the heirs in (Order 22 rule 4), and the dead person's lawyer must tell the court (rule 10A), so the test accepts either.
+STEPS = {"IN-04": ("bring_witness", "police"), "IN-07": ("new_summons", "court_staff"), "IN-09": ("send_report", "lab"), "IN-20": ("send_report", "lab"), "IN-22": ("send_record", "office"),
+         "IN-25": ("name_heirs", "first_side"), "IN-36": ("send_report", "office"), "IN-37": ("new_summons", "court_staff"), "US-14": ("file_reply", "second_side"), "US-16": ("send_report", "hospital")}

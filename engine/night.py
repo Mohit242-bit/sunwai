@@ -1,7 +1,9 @@
 """The night job. Opens every file, lets the AI point at lines, and lets the second AI step challenge each one.
+Then the clocks run, the Clerk Helper looks at every case that is not ready, and Hindi lines get an English helper text.
 Every answer is kept on disk, so a page is only read again if the page or the instructions change.
-Run: python3 engine/night.py            reads everything that is new
-     python3 engine/night.py IN-01      reads one file"""
+Run: python3 engine/night.py            reads everything that is new, then writes results/india.json and results/us.json
+     python3 engine/night.py IN-01      reads one file
+     python3 engine/night.py --no-ai    builds the results again from the saved answers, without the AI"""
 import csv, hashlib, json, os, sys, time
 
 import ai, reader
@@ -52,13 +54,51 @@ def read_case(r, store, pages=None, only=None):
     return out
 
 
+def is_hindi(text): return any("\u0900" <= ch <= "\u097f" for ch in text)
+
+
+class Missing(Exception): pass
+
+
+def no_ai(): raise Missing("This page has not been read yet. Run python3 engine/night.py with the AI.")
+
+
+def finish(store, use_ai=True):
+    """Everything after the reading: the clocks, the next steps, the English helper text, and the files the screen opens."""
+    import state
+    reg, pages = register(), state.all_pages(); os.makedirs(os.path.join(ROOT, "results"), exist_ok=True); done = {}
+    job = lambda work: work if use_ai else no_ai
+    if not use_ai:
+        class Saved(Store):
+            def get(s, k, work, note):
+                if k not in s.seen: no_ai()
+                return s.seen[k]
+        store = Saved(store.path)
+    rows = {i: read_case(r, store, pages[i]) for i, r in reg.items()}
+    for country in ("india", "us"):
+        mine = {i: rows[i] for i in reg if state.country_of(i) == country}
+        first, steps, english = state.build(country, mine), {}, {}
+        for c in first["cases"]:
+            for b in c["blocked"]:
+                if b["kind"] == "missing":
+                    line = c["facts"][b["fact"]]["text"]; name = describe(reg[c["id"]])
+                    steps[c["id"]] = store.get(key(reader.HELPER_VERSION, name, line), job(lambda: reader.next_step(name, line)), dict(job="step", case=c["id"]))["answer"]
+        for c in first["cases"]:
+            for f in c["facts"] + c["aside"]:
+                if is_hindi(f["text"]): english[f["text"]] = store.get(key(reader.TRANSLATOR_VERSION, f["text"]), job(lambda: reader.to_english(f["text"])), dict(job="english", case=c["id"]))["answer"]
+        done[country] = state.build(country, mine, english, steps=steps)
+        json.dump(done[country], open(os.path.join(ROOT, "results", country + ".json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    return done
+
+
 if __name__ == "__main__":
-    reg, store = register(), Store()
-    mine = ai.start(); t0 = time.time()
+    ask_ai, only = "--no-ai" not in sys.argv, [a for a in sys.argv[1:] if not a.startswith("-")]
+    reg, store = register(), Store(); mine = ai.start() if ask_ai else None; t0 = time.time()
     try:
-        for c in sys.argv[1:] or reg:
+        for c in (only or reg) if ask_ai else []:
             t = time.time(); found = read_case(reg[c], store)
             print(f"{c}: {reg[c]['pages']} pages in {time.time() - t:.0f} s, {len(found)} lines pointed at, {sum(f['verdict'] == 'right' for f in found)} stood up to the challenge", flush=True)
+        if not only: finish(store, ask_ai); print("results written")
         print(f"done in {(time.time() - t0) / 60:.1f} min")
     finally:
         if mine: mine.terminate()
