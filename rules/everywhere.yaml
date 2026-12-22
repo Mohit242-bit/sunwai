@@ -1,0 +1,25 @@
+# The same in every country. These are our choices, written down so a court can change them.
+soon_days: 10            # something that cannot be undone goes first when it is this close
+watch_days: 60           # until then it counts as "harm growing"
+old_case_years: 4        # cases older than this have up to 40% of the day kept for them
+old_case_share: 0.40
+harm_speed: 4            # while they wait, cases where someone is being hurt gain priority 4 times faster
+notice_days: {right: 1, harm: 3, normal: 5}      # court days of warning before a case is called on a new date
+push_minutes: 5          # a short call to ask why the missing paper has not come, when a person is in jail
+
+hearings:                # what the next hearing is for, and its usual length (PUCAR's court data; US lengths are our guess)
+  ADMISSION: [First hearing, 5, 5]
+  APPEARANCE: [Other side to appear, 10, 21]
+  PLEA: [Charge read out, 15, 14]
+  EVIDENCE_COMPLAINANT: [Witness, 30, 14]
+  EVIDENCE_ACCUSED: [Defence witness, 30, 14]
+  ARGUMENTS: [Final arguments, 30, 14]
+  JUDGEMENT: [Judgment, 30, 21]
+  BAIL: [Bail request, 15, 14]
+  REPORTS: [Waiting for a report, 10, 45]
+  APPLICATION_REVIEW: [Request, 10, 14]
+  STATUS: [Status hearing, 10, 30]
+  MOTION: [Motion, 30, 30]
+  HABEAS: [Habeas petition, 20, 14]
+  TRO: [Urgent stop order, 20, 14]
+  COMPETENCY: [Medical evaluation, 15, 30]

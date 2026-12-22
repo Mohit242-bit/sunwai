@@ -1,0 +1,69 @@
+# United States, federal trial court. Same engine as India, different rules.
+country: United States
+court: U.S. District Court, District of Franklin
+room: Courtroom 2
+minutes_a_day: 330
+free_minutes_on_later_days: 120
+closed: [2027-01-18]
+longest_sentence_years: {}
+
+clocks:
+  - id: detained_90
+    name: Detained before trial
+    types: [Federal criminal]
+    needs: [in_jail]
+    from: in_jail
+    days: 90
+    level: right
+    minutes: 15
+    hearing: Review of detention before trial
+    say: Detained for {passed} days before trial. The law says the trial of a detained person starts within {limit} days, unless some days do not count.
+    law: 18 U.S.C. 3164
+    link: https://www.law.cornell.edu/uscode/text/18/3164
+
+  - id: habeas
+    name: "\"Why am I being held?\""
+    types: [Habeas petition]
+    needs: [in_jail]
+    from: filed
+    days: 14
+    level: right
+    minutes: 20
+    hearing: Habeas petition
+    say: A person says they are being held without a right to hold them. The answer is due in 3 days, and the law puts these petitions first. This one has waited {passed} days.
+    law: 28 U.S.C. 2243 and 1657
+    link: https://www.law.cornell.edu/uscode/text/28/2243
+
+  - id: temporary_order_ends
+    name: Temporary order about to end
+    needs: [temporary_order_ends]
+    from: temporary_order_ends
+    countdown: true
+    level: right
+    minutes: 20
+    hearing: Keep or end the temporary order
+    say: The temporary order ends on {date}, and the next hearing is set for {next}. Without a hearing the protection simply stops.
+    law: Federal Rule 65(b)
+    link: https://www.law.cornell.edu/rules/frcp/rule_65
+
+  - id: six_months
+    name: Decision waiting
+    needs: [arguments_done]
+    from: arguments_done
+    days: 183
+    level: harm
+    minutes: 30
+    hearing: Decision
+    say: Everything was filed {passed} days ago and the decision is still waiting. After six months the court must report it publicly.
+    law: 28 U.S.C. 476
+    link: https://www.law.cornell.edu/uscode/text/28/476
+
+  - id: speedy_trial
+    name: Federal criminal trial
+    types: [Federal criminal]
+    from: filed
+    days: 70
+    level: note
+    say: A federal criminal trial should start within {limit} days, though many days do not count. It has been {passed}.
+    law: 18 U.S.C. 3161
+    link: https://www.law.cornell.edu/uscode/text/18/3161
