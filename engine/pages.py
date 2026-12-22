@@ -10,7 +10,7 @@ from PIL import Image
 WORD = re.compile(r'<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">([^<]*)')
 PAGE = re.compile(r'<page width="([\d.]+)" height="([\d.]+)">(.*?)</page>', re.S)
 ROW_DATE = re.compile(r"^[\d०-९]{1,2}[./-][\d०-९]{1,2}[./-][\d०-९]{4}$")
-SHORT = re.compile(r"^(?:Rs|No|Nos|Mr|Mrs|Ms|Dr|St|Smt|Sh|v|vs|[A-Z]|[A-Z]\.[A-Z]|U\.S|\d+)\.$", re.I)
+SHORT = re.compile(r"^(?:Rs|No|Nos|no|nos|Mr|Mrs|Ms|Dr|St|Smt|Sh|v|vs|[A-Z]|[A-Z]\.[A-Z])\.$")
 END = re.compile(r"[.?!।][\"'”’)]*$")
 DPI = 110
 
@@ -87,7 +87,8 @@ def _lines(rows, width):
         for j, w in enumerate(flat):
             now.append(w)
             nxt = flat[j + 1][4] if j + 1 < len(flat) else ""
-            if not nxt or (END.search(w[4]) and not (SHORT.match(w[4]) and not re.match(r"^\d{4}\.$", w[4])) and not nxt[:1].islower()):
+            number = len(now) == 1 and re.match(r"^\d{1,3}\.$", w[4])          # "7." at the start is a paragraph number
+            if not nxt or (END.search(w[4]) and not number and not SHORT.match(w[4]) and not nxt[:1].islower()):
                 cut.append(now); now = []
         for part in cut:
             boxes = {}
@@ -111,6 +112,9 @@ def read_pdf(path, check_hidden=True):
         words, page = _words(body), Page(n, float(w), float(h))
         if check_hidden:
             seen = [_can_see(images[n - 1], x) for x in words]
+            # one hidden word makes its whole row suspect, even if a stamp or a picture lies under part of it
+            bad = {round(x[1]) for x, ok in zip(words, seen) if not ok}
+            seen = [ok and not any(abs(round(x[1]) - y) <= 1 for y in bad) for x, ok in zip(words, seen)]
             page.hidden = tidy(" ".join(x[4] for x, ok in zip(words, seen) if not ok))
             words = [x for x, ok in zip(words, seen) if ok]
             page.scan = len(words) < 4 and images[n - 1].std() > 6
