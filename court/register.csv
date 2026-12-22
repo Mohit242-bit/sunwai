@@ -1,0 +1,61 @@
+id,court,number,type,side_1,side_2,filed,next_date,purpose,charges,pages,file
+IN-01,Nayanagar,BA 1187/2026,Bail request,Mohan Kushwaha,State,2026-11-19,2027-02-18,BAIL,IPC 379,41,files/IN-01.pdf
+IN-02,Nayanagar,SC 214/2025,Criminal trial,State,Salim Qureshi,2025-04-02,2027-03-09,EVIDENCE_COMPLAINANT,BNS 305,8,files/IN-02.pdf
+IN-03,Nayanagar,RM 91/2026,Remand,State,Deepak Solanki,2026-10-02,2027-01-12,REPORTS,BNS 318(4),6,files/IN-03.pdf
+IN-04,Nayanagar,CC 640/2025,Criminal trial,State,Birju Manjhi,2025-06-20,,EVIDENCE_COMPLAINANT,BNS 303(2),7,files/IN-04.pdf
+IN-05,Nayanagar,SC 88/2024,Criminal trial,State,Harpreet Gill,2024-09-05,2027-01-05,EVIDENCE_COMPLAINANT,IPC 420,9,files/IN-05.pdf
+IN-06,Nayanagar,SC 151/2023,Criminal trial,State,Vivek Sharma,2023-07-11,2027-01-05,EVIDENCE_COMPLAINANT,IPC 323; IPC 341,7,files/IN-06.pdf
+IN-07,Nayanagar,SC 67/2022,Criminal trial,State,Geeta Devi,2022-05-12,2027-02-02,EVIDENCE_COMPLAINANT,IPC 302,10,files/IN-07.pdf
+IN-08,Nayanagar,BA 1203/2026,Bail request,Raju Paswan,State,2026-12-14,2027-01-28,BAIL,BNS 115(2); BNS 126(2),6,files/IN-08.pdf
+IN-09,Nayanagar,SC 302/2024,Criminal trial,State,Karan Thapa,2025-01-20,2027-01-05,REPORTS,NDPS 20(b)(ii)(C),8,files/IN-09.pdf
+IN-10,Nayanagar,BA 1199/2026,Bail request,George Lakra,State,2026-12-08,2027-02-10,BAIL,BNS 303(2),6,files/IN-10.pdf
+IN-11,Nayanagar,MA 77/2026,Stop request,Shanti Bai,Nayanagar Municipal Council,2026-12-21,2027-02-24,APPLICATION_REVIEW,,8,files/IN-11.pdf
+IN-12,Nayanagar,EX 45/2023,Recovery,Gramin Vikas Bank,Ramesh Gupta,2023-08-03,2027-01-05,APPLICATION_REVIEW,,7,files/IN-12.pdf
+IN-13,Nayanagar,EX 31/2022,Recovery,Nayanagar Cooperative Society,Leela Sahu,2022-04-18,2027-01-27,APPLICATION_REVIEW,,8,files/IN-13.pdf
+IN-14,Nayanagar,MA 81/2026,Stop request,Nisha Verma,Nayanagar University,2026-12-28,2027-01-20,APPLICATION_REVIEW,,5,files/IN-14.pdf
+IN-15,Nayanagar,DV 58/2026,Domestic violence,Kavita Yadav,Sunil Yadav,2026-12-10,2027-01-27,ADMISSION,,6,files/IN-15.pdf
+IN-16,Nayanagar,DV 41/2025,Domestic violence,Anjali Toppo,Rohit Toppo,2025-05-30,2027-01-05,EVIDENCE_COMPLAINANT,,7,files/IN-16.pdf
+IN-17,Nayanagar,MC 119/2025,Maintenance,Rukhsana Begum,Javed Alam,2025-06-09,2027-02-15,EVIDENCE_COMPLAINANT,,7,files/IN-17.pdf
+IN-18,Nayanagar,GW 12/2026,Child custody,"In the matter of A., a minor",R.,2026-08-27,,APPLICATION_REVIEW,,6,files/IN-18.pdf
+IN-19,Nayanagar,SPL 23/2026,Child victim,State,(name withheld),2026-09-08,2027-02-03,EVIDENCE_COMPLAINANT,,7,files/IN-19.pdf
+IN-20,Nayanagar,SPL 9/2026,Child victim,State,(name withheld),2026-03-16,2027-01-05,REPORTS,,8,files/IN-20.pdf
+IN-21,Nayanagar,OS 118/2009,Civil suit,Baldev Singh,Gurnam Singh,2009-04-21,2027-01-05,ARGUMENTS,,12,files/IN-21.pdf
+IN-22,Nayanagar,OS 207/2011,Civil suit,Munni Lal,Krishna Prasad,2011-09-05,2027-01-05,EVIDENCE_COMPLAINANT,,9,files/IN-22.pdf
+IN-23,Nayanagar,OS 64/2012,Civil suit,Hari Om Trust,Nirmala Joshi,2012-02-17,,ARGUMENTS,,9,files/IN-23.pdf
+IN-24,Nayanagar,OS 330/2010,Civil suit,Ram Swaroop,Bhagwati Prasad,2010-12-01,2027-04-14,ARGUMENTS,,10,files/IN-24.pdf
+IN-25,Nayanagar,OS 95/2014,Civil suit,Savitri Kumari,Dinesh Pandey,2014-03-28,2027-01-05,EVIDENCE_ACCUSED,,8,files/IN-25.pdf
+IN-26,Nayanagar,OS 411/2008,Civil suit,Gopal Das,Nayanagar Municipal Council,2008-10-30,2027-06-22,ARGUMENTS,,11,files/IN-26.pdf
+IN-27,Nayanagar,CS 156/2019,Civil suit,Meera Traders,Anand Stores,2019-07-08,2027-02-11,JUDGEMENT,,8,files/IN-27.pdf
+IN-28,Nayanagar,CC 902/2021,Criminal trial,State,Pradeep Nair,2021-11-15,2027-01-05,JUDGEMENT,IPC 323,7,files/IN-28.pdf
+IN-29,Nayanagar,NI 310/2024,Cheque bounce,Suvarna Chit Fund,Lalita Bisht,2024-07-15,2027-01-05,ARGUMENTS,NI 138,5,files/IN-29.pdf
+IN-30,Nayanagar,NI 322/2024,Cheque bounce,Suvarna Chit Fund,Arun Tirkey,2024-07-29,2027-01-05,ARGUMENTS,NI 138,5,files/IN-30.pdf
+IN-31,Nayanagar,NI 345/2024,Cheque bounce,Suvarna Chit Fund,Shabnam Ali,2024-08-20,2027-01-19,ARGUMENTS,NI 138,5,files/IN-31.pdf
+IN-32,Nayanagar,NI 351/2024,Cheque bounce,Suvarna Chit Fund,Thomas Kujur,2024-08-26,2027-02-09,ARGUMENTS,NI 138,5,files/IN-32.pdf
+IN-33,Nayanagar,NI 377/2024,Cheque bounce,Suvarna Chit Fund,Sanjay Mehta,2024-09-23,,ARGUMENTS,NI 138,5,files/IN-33.pdf
+IN-34,Nayanagar,NI 288/2023,Cheque bounce,Suvarna Chit Fund,Vinod Khare,2023-08-21,2027-03-22,ARGUMENTS,NI 138,8,files/IN-34.pdf
+IN-35,Nayanagar,MACT 72/2025,Accident claim,Suresh Kori,Purvi Coast General Insurance,2025-07-30,2027-02-26,EVIDENCE_COMPLAINANT,,9,files/IN-35.pdf
+IN-36,Nayanagar,MACT 18/2024,Accident claim,Sunita Rathore,Naveen Transport,2024-02-12,2027-01-05,REPORTS,,7,files/IN-36.pdf
+IN-37,Nayanagar,CS 288/2025,Civil suit,Prakash Jain,Alok Dubey,2025-10-13,2027-01-05,APPEARANCE,,5,files/IN-37.pdf
+IN-38,Nayanagar,CC 77/2026,Criminal trial,State,Ravi Oraon,2026-02-26,2027-01-05,PLEA,BNS 126(2),5,files/IN-38.pdf
+IN-39,Nayanagar,CS 140/2024,Civil suit,Omkar Steel Works,Raj Hardware,2024-06-03,2027-03-30,EVIDENCE_COMPLAINANT,,7,files/IN-39.pdf
+IN-40,Nayanagar,CS 199/2025,Civil suit,Quick Rupee Finance,Manoj Barla,2025-03-19,2027-02-19,APPEARANCE,,5,files/IN-40.pdf
+US-01,Franklin,1:26-cr-00214,Federal criminal,United States,Daniel Reyes,2026-08-28,2027-03-02,STATUS,,14,files/US-01.pdf
+US-02,Franklin,1:26-cv-00871,Habeas petition,Emeka Okafor,Warden,2026-06-19,,HABEAS,,8,files/US-02.pdf
+US-03,Franklin,1:26-cv-01330,Urgent stop order,Renee Whitfield,Harbor Point Housing,2026-12-30,2027-01-25,TRO,,7,files/US-03.pdf
+US-04,Franklin,1:26-cv-01288,Habeas petition,Dawit Haile,Field Office Director,2026-12-16,2027-02-08,HABEAS,,9,files/US-04.pdf
+US-05,Franklin,1:26-cv-01301,Civil,Lakeside Clinic,Paul Drayton,2026-12-22,2027-01-22,MOTION,,8,files/US-05.pdf
+US-06,Franklin,1:25-cv-00942,Disability benefits,Carol Pruitt,Commissioner,2025-10-02,,MOTION,,10,files/US-06.pdf
+US-07,Franklin,1:24-cv-00510,Civil,Janet Harmon,ClearWater Utilities,2024-05-20,,MOTION,,5,files/US-07.pdf
+US-08,Franklin,1:24-cv-00566,Civil,Luis Delgado,ClearWater Utilities,2024-06-11,2027-05-10,MOTION,,5,files/US-08.pdf
+US-09,Franklin,1:24-cv-00603,Civil,Soo-jin Kim,ClearWater Utilities,2024-07-02,,MOTION,,5,files/US-09.pdf
+US-10,Franklin,1:25-cv-00077,Civil,Kwame Osei,ClearWater Utilities,2025-01-27,2027-02-22,MOTION,,6,files/US-10.pdf
+US-11,Franklin,1:26-cr-00261,Federal criminal,United States,Tamika Boyd,2026-10-01,2027-01-05,STATUS,,7,files/US-11.pdf
+US-12,Franklin,1:25-cv-00418,Civil,Estate of Cole,City of Marlow,2025-05-15,2027-04-12,MOTION,,10,files/US-12.pdf
+US-13,Franklin,1:25-cv-00233,Civil,Norris Freight,Halden Supply,2025-03-11,,MOTION,,8,files/US-13.pdf
+US-14,Franklin,1:25-cv-00702,Civil,Ana Barros,Kettle Foods,2025-07-28,2027-01-05,STATUS,,6,files/US-14.pdf
+US-15,Franklin,1:25-cv-00655,Civil,Ostrander Tools,Pell Instruments,2025-07-07,2027-01-05,MOTION,,8,files/US-15.pdf
+US-16,Franklin,1:26-cr-00239,Federal criminal,United States,Victor Lindqvist,2026-09-30,2027-01-05,COMPETENCY,,8,files/US-16.pdf
+US-17,Franklin,1:26-cv-01102,Civil,"J.T., a minor",Marlow School District,2026-10-22,2027-03-15,MOTION,,7,files/US-17.pdf
+US-18,Franklin,1:25-cv-00837,Civil,Dale Morrow,Tri-County Storage,2025-09-04,2027-02-01,MOTION,,7,files/US-18.pdf
+US-19,Franklin,1:19-cv-00361,Civil,Dunmore Farms,Allied Crop Insurance,2019-06-12,2027-05-18,MOTION,,10,files/US-19.pdf
+US-20,Franklin,1:26-cv-00148,Civil,Crestline Apparel,Peter Novak,2026-02-19,2027-02-16,MOTION,,6,files/US-20.pdf

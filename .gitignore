@@ -1,0 +1,6 @@
+ai/
+work/
+__pycache__/
+*.pyc
+*.gguf
+.env
