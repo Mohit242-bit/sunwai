@@ -82,9 +82,9 @@ views.tomorrow = () => {
     body = old.map((c, i) => row(c, i + 1 + '.', c.wasted ? missing(c) : c.why.length ? reason(c) : 'Ready.')).join('') +
       `<div class="group">Not on this list at all <span>${many(urgent.length - heard, 'case')} where time is running out</span></div>` + urgent.filter(c => !onOld.has(c.id)).map(c => row({ ...c, minutes: d.rules.hearings[c.purpose][1] }, '', reason(c)).replace(/<span class="m">.*?<\/span>/, `<span class="m">${c.next_date ? nice(c.next_date).replace(/(\w{3})\w*$/, '$1') : 'no date'}</span>`)).join('');
   } else {
-    const names = { right: ['Time is running out', 'a legal limit has passed, or something cannot be undone'], harm: ['Someone is hurt by waiting', 'jail, illness, age or a child'], normal: ['Their date was tomorrow', 'ready to be heard'] };
+    const names = { right: ['Time is running out', 'a legal limit has passed, or something cannot be undone'], harm: ['Someone is hurt by waiting', 'jail, illness, age or a child'], normal: ['Their date was tomorrow', 'ready to be heard'], desk: ['In the time left over', 'only the decision is missing, so nobody has to travel'] }, groupOf = c => c.desk && !c.due && c.level !== 'right' ? 'desk' : c.level;
     let last = null; const tapped = S.taps[S.country].some(t => t.do === 'place');
-    body = p.list.map(c => { const g = !tapped && c.level !== last ? `<div class="group">${names[c.level][0]} <span>${names[c.level][1]}</span></div>` : ''; last = c.level; const h = g + row(c, clock(at)); at += c.minutes; return h; }).join('');
+    body = p.list.map(c => { const k = groupOf(c), g = !tapped && k !== last ? `<div class="group">${names[k][0]} <span>${names[k][1]}</span></div>` : ''; last = k; const h = g + row(c, clock(at)); at += c.minutes; return h; }).join('');
     // a level can come back after another one (old cases share the day), so name it only once
     const seen = new Set(); body = body.replace(/<div class="group">(.*?) <span>.*?<\/div>/g, (m, n) => seen.has(n) ? '' : (seen.add(n), m));
   }

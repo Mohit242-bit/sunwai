@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .strip svg{display:block;width:100%;height:auto;cursor:pointer}
 .sheet{position:relative;overflow:auto;background:var(--folder-deep);height:min(35vh,400px);min-height:270px;flex:none;scroll-behavior:smooth;scrollbar-width:thin}
 .sheet figure{margin:0;position:relative}
-.sheet img{display:block;width:100%;background:var(--paper)}
+.sheet img{display:block;width:100%;height:auto;background:var(--paper)}
 .sheet mark{position:absolute;background:var(--mark);mix-blend-mode:multiply;opacity:.85;border-radius:2px;transform-origin:left;animation:swipe .55s .25s both cubic-bezier(.3,.7,.3,1)}
 .sheet mark.grey{background:#c9cfd6}
 .sheet mark+mark{animation-delay:.6s}.sheet mark+mark+mark{animation-delay:.9s}
@@ -201,7 +201,8 @@ footer p{max-width:100ch}
 @media(max-width:680px){.top,.trickgrid,.eyes,.race,.groupcase{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.cover{padding-bottom:22px}.tape svg{left:auto;right:12px}
   .row{grid-template-columns:44px minmax(0,1fr) auto;gap:0 8px;padding-left:8px}.row .m,.row .edge{display:none}.ledger::before{left:55px;width:7px}.group{padding-left:74px;flex-wrap:wrap;gap:0 8px}.row .t{font-size:13px}
   .more .row{grid-template-columns:minmax(0,1fr) 84px}.more .row .m{display:block}
-  .score span{font-size:13px}.score div{padding-right:8px}.score div+div{padding-left:10px}.score b small{display:block;margin:4px 0 0}.pick button{padding:10px 14px;flex:1}.hbars div{grid-template-columns:minmax(0,1fr) 70px}.hbars div span{grid-column:1/-1}}
+  .acts{flex-wrap:nowrap;padding:10px 16px;gap:6px}.acts button{flex:1;padding:8px 6px;font-size:14px;white-space:nowrap}
+  .score span{font-size:13px;line-height:1.4;display:block;margin-top:4px}.score div{padding-right:8px}.score div+div{padding-left:10px}.score b small{display:block;margin:4px 0 0}.pick button{padding:10px 14px;flex:1}.hbars div{grid-template-columns:minmax(0,1fr) 70px}.hbars div span{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.cover .country,.status,.tape svg,.tabs,.proof,.bar,.pick,.approve button,.more,footer,.day{display:none!important}body,.ledger{background:#fff}.desk{display:block}.row{break-inside:avoid;min-height:0}.cover{background:none;border-bottom:2px solid}main{padding:0 8mm}.score{display:none}}
 .held{display:inline-block;background:var(--tape);color:#fff;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-left:4px}
