@@ -236,3 +236,4 @@ tr.us td{background:var(--ink);color:var(--paper);font-weight:600}
 .plainbars>div{grid-template-columns:200px minmax(0,1fr)}.plainbars span{grid-row:auto}.k3{background:var(--ink)}
 ul.lines li{margin:10px 0}ul.lines .q{display:block;font-size:15px}
 @media(max-width:860px){.score.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.plainbars>div{grid-template-columns:1fr}}
+.btn:disabled{opacity:.45;cursor:not-allowed}

@@ -37,6 +37,25 @@ function messages() {
   return [...out].map(([to, items]) => ({ to, items: items.sort((a, b) => b.c.jail - a.c.jail) })).sort((a, b) => b.items.some(x => x.c.jail) - a.items.some(x => x.c.jail) || b.items.length - a.items.length);
 }
 const noteText = m => `To: ${m.to}\n\n${m.items.map(x => `${x.c.number}, ${x.c.sides.join(' vs ')}\nOur file says (page ${x.f.page}): "${x.f.text.replace(/^\d+\.?\s+/, '')}"${x.f.english ? `\nIn English: "${x.f.english}"` : ''}\n${x.c.jail && !x.check ? 'A person in this case is in jail while we wait. ' : ''}${x.ask}`).join('\n\n')}\n\n${court().rules.room}, ${court().rules.court}`;
+/* ---------- Tell people before they travel ---------- */
+// Cases dated for tomorrow that the file shows cannot go on. Words are fixed here: no AI, and no line from the file, goes into them.
+function stayHome() {
+  const p = planNow(), here = new Set(p.list.map(c => c.id));
+  return p.off.filter(c => !c.ready && !here.has(c.id));
+}
+function stayText(c, day) {
+  const waits = !c.blocked.some(b => b.kind === 'missing'), who = `${c.number}, ${c.sides.join(S.country === 'us' ? ' v. ' : ' vs ')}`;
+  const en = `${court().rules.court}\n${who}\nThe hearing on ${nice(day, true)} is not expected to go ahead: ${waits ? 'another case has to be decided first' : 'a paper or a person the court needs has not arrived yet'}. Please do not travel or bring witnesses for it, unless the court tells you otherwise. New date: ${nice(c.new_date, true)}.`;
+  if (S.country !== 'india') return en;
+  const hi = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return `${en}\n\n${who}\n${hi(day)} की सुनवाई आगे बढ़ने की उम्मीद नहीं है, क्योंकि ${waits ? 'पहले दूसरे मामले का फ़ैसला होना है' : 'अदालत को जिस कागज़ या व्यक्ति की ज़रूरत है, वह अभी नहीं आया है'}। अदालत कुछ और न कहे तो इसके लिए यात्रा न करें और गवाह न लाएँ। नई तारीख: ${hi(c.new_date)}।`;
+}
+function stayHtml() {
+  const list = stayHome(); if (!list.length) return '';
+  const ok = S.sealed[S.country], day = planNow().day;
+  return `<h2>${many(list.length, 'case')}: tell people before they travel</h2><p class="lead2">These are dated for tomorrow, but the file already shows they cannot go on. ${ok ? 'The judge has approved the list, so staff can send these after checking the page shown. A wrong message could make someone miss their hearing.' : 'Approve tomorrow’s list first. Nothing can be sent before that.'}</p><div class="cards">${list.map((c, i) => `<article class="fix"><h3>${esc(c.number)}</h3><p>${sides(c)}</p><div class="note">${esc(stayText(c, day)).replace(/\n/g, '<br>')}</div><p class="to">Check first: ${c.blocked.map(b => `page ${c.facts[b.fact].page}`).join(', ')}</p><div class="acts2"><button class="btn" data-act="tell" data-i="${i}"${ok ? '' : ' disabled'}>Copy message</button></div></article>`).join('')}</div>`;
+}
+
 views.fix = () => {
   const d = court(), all = messages(), waits = new Map(), flat = all.flatMap(m => m.items), total = flat.filter(x => !x.check).length, checks = flat.length - total, fixing = all.filter(m => m.items.some(x => !x.check)).length, done = S.extra.sent ??= {};
   for (const c of d.cases) if (c.waits) waits.set(c.waits, [...(waits.get(c.waits) || []), c]);
@@ -44,6 +63,7 @@ views.fix = () => {
   const lead = d.cases.find(c => [...waits.keys()].some(n => c.number.endsWith(n)));
   return `<div class="page"><h1>Fix these before they waste a day</h1><p class="lead">${many(d.cases.filter(c => !c.ready).length, 'case')} cannot go on yet. ${many(fixing, 'message')} ${fixing === 1 ? 'moves' : 'move'} ${total} of them${waits.size ? `, and one decision moves ${[...waits.values()].flat().length} more` : ''}.${checks ? ` ${many(checks, 'claim')} that only one side makes ${checks === 1 ? 'is' : 'are'} checked too.` : ''} The AI picked the next step from a fixed list. Code wrote the message around the line in the file.</p>
   ${waits.size ? `<h2>One decision, many cases</h2>${[...waits].map(([n, cs]) => { const first = d.cases.find(c => c.number.endsWith(n)); return `<div class="groupcase"><div class="one"><h3>${esc(first ? first.number : n)}</h3><p>${first ? `${sides(first)}. ${when(first)}` : 'Not in this court.'}</p>${first ? `<button class="link" data-case="${first.id}">Open the file</button>` : ''}</div><div><p>Decide this one and ${many(cs.length, 'waiting case')} can move:</p><div class="many">${cs.map(c => `<button class="chip" data-case="${c.id}">${esc(c.number)}</button>`).join('')}</div></div></div>`; }).join('')}<br>` : ''}
+  ${stayHtml()}
   <h2>${many(all.length, 'message')} to send</h2><div class="cards">${all.map((m, i) => `<article class="fix${done[m.to] ? ' done' : ''}"><h3>${esc(m.to)}</h3>${m.items.map(x => `<div class="note"><b>${esc(x.c.number)}</b> ${sides(x.c)}${x.check ? ' <span class="held check">Not confirmed yet</span>' : x.c.jail ? ' <span class="held">A person is in jail</span>' : ''}<p class="q">“${esc(x.f.text.replace(/^\d+\.?\s+/, ''))}”</p>${x.f.english ? `<p class="to">In English: ${esc(x.f.english)}</p>` : ''}<p>${esc(x.ask)}</p><button class="link" data-case="${x.c.id}">See page ${x.f.page}</button></div>`).join('')}
     <div class="acts2"><button class="btn" data-act="copy" data-i="${i}">Copy message</button><label><input type="checkbox" data-sent="${esc(m.to)}"${done[m.to] ? ' checked' : ''}>Sent</label></div></article>`).join('')}</div>
   ${people.length ? `<h2>A person must look at these</h2><p class="lead2">The AI is not sure, or cannot read the page. It says so and does not guess.</p><div class="cards">${people.map(c => `<article class="fix"><h3>${esc(c.number)}</h3><p>${sides(c)}</p><ul>${c.look.map(l => `<li>${esc(l)}.</li>`).join('')}</ul><button class="link" data-case="${c.id}">Open the file</button></article>`).join('')}</div>` : ''}</div>`;
@@ -75,6 +95,7 @@ views.log = () => {
 };
 
 after.act = async (act, el) => {
+  if (act === 'tell') { try { await navigator.clipboard.writeText(stayText(stayHome()[+el.dataset.i], planNow().day)); el.textContent = 'Copied'; } catch { el.textContent = 'Could not copy'; } }
   if (act === 'copy') { const m = messages()[+el.dataset.i]; try { await navigator.clipboard.writeText(noteText(m)); el.textContent = 'Copied'; } catch { el.textContent = 'Could not copy'; } setTimeout(() => el.isConnected && (el.textContent = 'Copy message'), 1600); }
   else if (act === 'forge') {
     const e = structuredClone(S.extra.diary.entries), i = Math.floor((e.length - 1) / 2), t = e[i]; if (t.detail.list) [t.detail.list[0], t.detail.list[t.detail.list.length - 1]] = [t.detail.list[t.detail.list.length - 1], t.detail.list[0]]; else t.detail.case = 'CC 1/2020';
