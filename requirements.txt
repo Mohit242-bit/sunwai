@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.29
+pymupdf>=1.24
+PyYAML>=6.0
+Pillow>=10.0
+
+# Only to make the files again (court/make_files.py): pycairo, PyGObject and numpy, from your system's packages.
+# Only for the research scripts: scipy. Only for tests/test_planner_twins.py: Node.js.

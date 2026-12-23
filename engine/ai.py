@@ -5,6 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(ROOT, "ai", "Qwen3.5-4B-Q4_K_M.gguf")
 PORT = int(os.environ.get("SUNWAI_AI_PORT", 8181))
 THREADS = int(os.environ.get("SUNWAI_THREADS", 4))
+CPUS = os.environ.get("SUNWAI_CPUS")              # e.g. "8-11": keep the AI on these processors, so other work is not slowed
 URL = f"http://127.0.0.1:{PORT}"
 
 
@@ -16,7 +17,7 @@ def running():
 def start(wait=120):
     """Starts the model at low priority. If memory runs out, the system stops this first and nothing else."""
     if running(): return None
-    p = subprocess.Popen(["nice", "-n", "10", os.path.join(ROOT, "ai", "llama", "llama-server"), "-m", MODEL, "--host", "127.0.0.1", "--port", str(PORT), "-t", str(THREADS), "-c", "12288",
+    p = subprocess.Popen((["taskset", "-c", CPUS] if CPUS else []) + ["nice", "-n", os.environ.get("SUNWAI_NICE", "10"), os.path.join(ROOT, "ai", "llama", "llama-server"), "-m", MODEL, "--host", "127.0.0.1", "--port", str(PORT), "-t", str(THREADS), "-c", "12288",
                           "-ub", "256", "-np", "3", "-ctxcp", "3", "--no-webui", "--offline", "--cache-ram", "0", "--chat-template-kwargs", '{"enable_thinking": false}'],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, preexec_fn=lambda: open("/proc/self/oom_score_adj", "w").write("1000"))
     for _ in range(wait):

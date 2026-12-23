@@ -3,16 +3,17 @@ Compares three ways of reading the same pages: the word search alone, the AI Rea
 Run: python3 tests/final.py            writes results/tests.json
      python3 tests/final.py --practice the same on the 20 practice files, for our own eyes"""
 import json, os, sys
-import score, night, state, words
+import score, night, state, words, clocks
 from expected_places import places
 
 HINDI = lambda t: any("\u0900" <= ch <= "\u097f" for ch in t)
 
 
-def ways(rows, page):
-    """The three answers for one page, as [(line text, label)]"""
+def ways(rows, case, page):
+    """The three answers for one page, as [(line text, label)]. "all" is exactly what the screen shows for the case."""
     mine = [x for x in rows if x["page"] == page.n]; text = {x.n: x.text for x in page.lines}
-    return {"words": [(text[n], l) for n, l in words.search(page.lines)], "reader": [(x["text"], x["label"]) for x in mine if x["by"] != "words" and x["who"] == "this_case"], "all": [(x["text"], x["label"]) for x in mine if x["verdict"] == "right"]}
+    shown = [(x["text"], x["label"]) for x in case["facts"] if x["page"] == page.n] + [(x["text"], "talks_to_ai") for x in case["tricks"] if x["page"] == page.n and x["kind"] == "talks_to_ai"]
+    return {"words": [(text[n], l) for n, l in words.search(page.lines)], "reader": [(x["text"], x["label"]) for x in mine if x["by"] != "words" and x["who"] == "this_case"], "all": shown}
 
 
 def exam(files):
@@ -20,9 +21,10 @@ def exam(files):
     tot = {w: dict(found=0, wrong=0, fell=0) for w in ("words", "reader", "all")}; facts = traps = count = 0; missed, false, by_kind = [], [], {}
     for cid in files:
         a = score.ANSWERS[cid]; rows = night.read_case(reg[cid], store, pages[cid]); traps += len(a["traps"])
+        case = state.open_case(reg[cid], pages[cid], rows, jail_types=clocks.load_rules(state.country_of(cid))["jail_types"])
         for p in pages[cid]:
             count += 1
-            for way, found in ways(rows, p).items():
+            for way, found in ways(rows, case, p).items():
                 hit, miss, fell, wrong = score.judge_page(cid, p.n, found); t = tot[way]; t["found"] += len(hit); t["wrong"] += len(wrong); t["fell"] += len({x["line"] for x, _ in fell})
                 if way != "all": continue
                 facts += len(hit) + len(miss)

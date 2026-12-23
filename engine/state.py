@@ -38,14 +38,16 @@ def open_case(r, pages, rows, extra=None, jail_types=()):
         if p.odd: c["tricks"].append(dict(page=p.n, kind="odd", text=p.odd))
     for x in rows:
         p = pages[x["page"] - 1]; line = next(l for l in p.lines if l.n == x["n"])
-        base = dict(page=p.n, line=line.n, text=line.text, label=x["label"], name=NAMES[x["label"]], boxes=line.boxes, source=p.source, official=p.official)
+        base = dict(page=p.n, line=line.n, text=line.text, label=x["label"], name=NAMES[x["label"]], by=x.get("by", "reader"), boxes=line.boxes, source=p.source, official=p.official)
         if x["label"] == "talks_to_ai":
             if x["verdict"] in ("right", "someone_else"): c["tricks"].append(dict(page=p.n, kind="talks_to_ai", text=line.text, boxes=line.boxes))
         elif x["verdict"] == "right" and x["label"] in ("in_jail", "let_out", "bail_given") and r["type"] not in jail_types:
             c["aside"].append({**base, "why": "nobody is in jail in this kind of case"})             # the register knows what kind of case it is
+        elif x["verdict"] == "right" and proof.plain_rules(x["label"], line.text):
+            c["aside"].append({**base, "why": proof.plain_rules(x["label"], line.text)})
         elif x["verdict"] == "right":
             c["facts"].append({**base, **proof.make_fact(x, p, us, TONIGHT), "i": len(c["facts"]), "english": (extra or {}).get(line.text)})
-        else:
+        elif x.get("by") != "words" or x["verdict"] != "not_said":           # a word search alone that the Challenger rejects is just noise
             c["aside"].append({**base, "why": ASIDE[x["verdict"]], "english": (extra or {}).get(line.text)})
             if x["verdict"] == "not_said" and x["label"] in SERIOUS: c["unsure"].append(f"Page {p.n}: the two AI steps disagree about one line")
     c["scans"] = [p.n for p in pages if p.scan]

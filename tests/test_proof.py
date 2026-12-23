@@ -32,3 +32,10 @@ def test_planted_dates():
 
 if __name__ == "__main__":
     test_tricky_lines(); test_planted_dates(); print("dates, ages and case numbers: all correct")
+
+# the three plain rules that correct the AI
+from proof import plain_rules
+assert plain_rules("has_come", "The other side was served by electronic filing.") and not plain_rules("has_come", "Summons to witness no. 4 has come back served.")
+assert plain_rules("let_out", "5. सह-अभियुक्त पप्पू को 12.10.2026 को ही छोड़ दिया गया था।") and plain_rules("let_out", "co-accused Ramesh was released on 02.03.2026") and not plain_rules("in_jail", "The applicant and co-accused were arrested on 02.03.2026.")
+assert plain_rules("no_police_report", "थाने से केस डायरी प्राप्त हुई, शामिल पत्रावली की गई।") and not plain_rules("no_police_report", "आरोप पत्र अभी तक पेश नहीं हुआ है।") and not plain_rules("no_police_report", "The charge sheet is still awaited.")
+print("plain rules: all correct")

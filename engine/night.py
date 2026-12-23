@@ -6,7 +6,7 @@ Run: python3 engine/night.py            reads everything that is new, then write
      python3 engine/night.py --no-ai    builds the results again from the saved answers, without the AI"""
 import csv, hashlib, json, os, sys, time
 
-import ai, reader
+import ai, reader, words
 from pages import read_pdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,14 +41,16 @@ def describe(r): return f'{r["side_1"]} vs {r["side_2"]}, {r["type"].lower()}'
 
 
 def read_page_rows(r, p, store):
-    """One page -> one row for each line the AI pointed at: page, number, label, who, and what the Challenger said"""
+    """One page -> one row for each line that the AI Reader or the word search stopped at: who found it, and what the Challenger said"""
     if not p.lines: return []
     name, text, out = describe(r), reader.show(p.lines), []
     got = store.get(key(reader.VERSION, name, text), lambda: reader.read_page(name, p), dict(job="read", case=r["id"], page=p.n))
-    for number, label, who in got["answer"]:
-        line = next(x for x in p.lines if x.n == number)
+    said, seen = {(n, l): who for n, l, who in got["answer"]}, set(words.search(p.lines))
+    for number, label in sorted(set(said) | seen):
+        line = next(x for x in p.lines if x.n == number); who = said.get((number, label), "this_case")
+        by = "words" if (number, label) not in said else "both" if (number, label) in seen else "reader"
         verdict = "someone_else" if who != "this_case" else store.get(key(reader.CHECK_VERSION, name, text, number, label), lambda: reader.challenge(name, p, number, label), dict(job="check", case=r["id"], page=p.n))["answer"]
-        out.append(dict(case=r["id"], page=p.n, n=number, label=label, who=who, verdict=verdict, text=line.text, row_date=line.row_date, boxes=line.boxes))
+        out.append(dict(case=r["id"], page=p.n, n=number, label=label, by=by, who=who, verdict=verdict, text=line.text, row_date=line.row_date, boxes=line.boxes))
     return out
 
 

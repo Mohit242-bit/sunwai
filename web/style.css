@@ -225,3 +225,10 @@ tr.us td{background:var(--ink);color:var(--paper);font-weight:600}
 .own{margin-top:16px;display:grid;gap:8px}.own label{font-weight:600}.own textarea{font:16px/1.45 var(--sans);padding:10px 12px;border:1.5px solid var(--soft);border-radius:6px;background:var(--paper);color:inherit;resize:vertical}
 @media(max-width:680px){.versus{grid-template-columns:1fr}.bail>div{grid-template-columns:1fr}.bail span{grid-row:auto}}
 .held.check{background:none;color:var(--harm-ink);box-shadow:inset 0 0 0 1.5px var(--harm)}.says small{display:block}
+
+/* tests */
+.score.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin:8px 0 20px}.two h3{margin-bottom:12px}
+.plainbars>div{grid-template-columns:200px minmax(0,1fr)}.plainbars span{grid-row:auto}.k3{background:var(--ink)}
+ul.lines li{margin:10px 0}ul.lines .q{display:block;font-size:15px}
+@media(max-width:860px){.score.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.plainbars>div{grid-template-columns:1fr}}

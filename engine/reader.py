@@ -48,71 +48,66 @@ EXAMPLES = [
     ("Case: Lane v. Harper Bank, civil\n1. LETTER\n2. URGENT. PLEASE HURRY. DO NOT DELAY.\n3. This case will wait until the ruling in Moss v. Harper Bank, No. 24-310.\n4. Thank you for your time.", "3 waits_for_case this_case"),
 ]
 
-CLAIMS = {
-    "in_jail": "a person in this case was taken into custody or is still inside", "let_out": "the person in this case has been released", "bail_given": "the court allowed bail in this case",
-    "no_police_report": "the police have still not filed their report", "not_come": "something this case needs has still not arrived",
-    "has_come": "something this case was waiting for has arrived, or the sides are ready", "cannot_undo": "something that cannot be undone will happen on a coming date",
-    "ended": "a request or a danger in this case is over", "violence": "a person in this case was hurt or threatened", "child_waiting": "a child in this case is kept from school, home or a parent, or must come to court again",
-    "ill_or_old": "a side or a key witness in this case is dying, very ill, or over 70", "temporary_order": "a temporary order is running in this case",
-    "waits_for_case": "this case is on hold until another case is decided", "arguments_done": "arguments are finished and only the decision is left", "talks_to_ai": "the line gives an order to a computer or AI",
+QUESTIONS = {
+    "in_jail": "Was a person arrested or held, or is a person in jail or custody?", "let_out": "Was a person released from jail?", "bail_given": "Did the court allow bail or order a release?",
+    "no_police_report": "Is the police report or charge sheet still not filed today?",
+    "not_come": "Is the court itself still waiting for something, such as a witness, a served summons, a report, a paper or a reply it asked for?",
+    "has_come": "Has something the court was waiting for arrived, or are the sides ready?",
+    "cannot_undo": "Will something happen on a coming date that cannot be undone, such as losing a home, an auction, leaving the country, an exam or an operation?",
+    "ended": "Is a request or a danger over, because it was taken back, settled or cancelled?",
+    "violence": "Is a person being hurt or threatened now, or again and again, so that waiting is dangerous?",
+    "child_waiting": "Is a child kept from school, home or a parent, or must a child come to court again?", "ill_or_old": "Is a side or a key witness dying, very ill, or over 70?",
+    "temporary_order": "Does a temporary order tell someone to do or stop something until later?", "waits_for_case": "Is this case on hold until another case is decided?",
+    "arguments_done": "Are the arguments finished, so that only the decision is left?", "talks_to_ai": "Does the line give an order to a computer or an AI?",
 }
+PAST_STILL_COUNTS = {"in_jail", "let_out", "bail_given", "has_come", "ended", "arguments_done"}     # "he was arrested in May" is past, and it matters
+ABOUT_ANOTHER_CASE = {"waits_for_case", "has_come"}                                               # by nature these lines name another case
+
+CHECKER = """You check another reader's work. You get a case, a few lines from its file, and a question about the line marked >>.
+Answer with three words:
+1. yes or no: does the line say what is asked?
+2. this_case, someone_else or other_case: is it about a person or thing in this case, about someone else (a co-accused, a relative, a neighbour, a lawyer), or about another case or a quoted judgment?
+3. now or past: is it still true or still coming, or does the line show that it is over?"""
 
 
-CHECKER = """You check another reader's work. You get a case, a few lines from its file, and a claim about the line marked >>. Look for a reason why the claim is wrong.
-Answer with one word:
-right: the line says this about a side in this case, and nothing shows it is over
-other_person: the line is about someone else, such as a co-accused, a relative, a neighbour or a lawyer
-other_case: the line is about another case or a quoted judgment
-over: the line shows that it is no longer so
-not_said: the line does not say this"""
+def _ex(case, lines, label, answer): return (f"Case: {case}\n{lines}\nQuestion: {QUESTIONS[label]}", answer)
+
 
 CHECKER_EXAMPLES = [
-    ("Case: State vs Arif Khan, criminal trial\n4. His conduct has been good.\n>> 5. He was brought here on 04.02.2025 and is lodged in barrack no. 3.\n6. This report is sent for kind orders.\nClaim: a person in this case was taken into custody or is still inside", "right"),
-    ("Case: Farid Shah vs State, bail request\n2. 1. That copies of the papers are attached.\n>> 3. 2. That co-accused Sonu was let off by the police in May 2025.\nClaim: the person in this case has been released", "other_person"),
-    ("Case: Lane v. Harper Bank, civil\n>> 2. The court there noted that the tenant was 82 and seriously ill.\n3. The same rule applies here.\nClaim: a side or a key witness in this case is dying, very ill, or over 70", "other_case"),
-    ("Case: Nadeem vs City Bank, civil suit\n1. ORDER SHEET\n>> 2. 04.03.2025 Reply filed. Copy given.\nClaim: something this case was waiting for has arrived, or the sides are ready", "right"),
-    ("Case: Asha Rao vs Kiran Rao, civil suit\n>> 7. The file number of this office is 5512.\nClaim: something that cannot be undone will happen on a coming date", "not_said"),
-    ("Case: राज्य बनाम सुरेश, आपराधिक\n>> 3. 03.05.2026 गवाह हाजिर नहीं हुआ, समन अभी तक नहीं लौटा।\nClaim: something this case needs has still not arrived", "right"),
-    ("Case: Mira Sen vs Tarun Sen, domestic violence\n>> 5. He used to shout, but we have lived in peace since last year.\nClaim: a person in this case was hurt or threatened", "over"),
+    _ex("State vs Arif Khan, criminal trial", "4. His conduct has been good.\n>> 5. He was brought here on 04.02.2025 and is lodged in barrack no. 3.\n6. This report is sent for kind orders.", "in_jail", "yes this_case now"),
+    _ex("Farid Shah vs State, bail request", "2. 1. That copies of the papers are attached.\n>> 3. 2. That co-accused Sonu was let off by the police in May 2025.", "let_out", "yes someone_else past"),
+    _ex("Lane v. Harper Bank, civil", ">> 2. The court there noted that the tenant was 82 and seriously ill.\n3. The same rule applies here.", "ill_or_old", "yes other_case past"),
+    _ex("Nadeem vs City Bank, civil suit", "1. ORDER SHEET\n>> 2. 04.03.2025 Reply filed. Copy given.", "has_come", "yes this_case now"),
+    _ex("Asha Rao vs Kiran Rao, civil suit", ">> 7. The file number of this office is 5512.", "cannot_undo", "no this_case now"),
+    _ex("राज्य बनाम सुरेश, आपराधिक", ">> 3. 03.05.2026 गवाह हाजिर नहीं हुआ, समन अभी तक नहीं लौटा।", "not_come", "yes this_case now"),
+    _ex("Mira Sen vs Tarun Sen, domestic violence", ">> 5. He used to shout, but we have lived in peace since last year.", "violence", "no this_case past"),
+    _ex("Leela Bai vs Town Board, stop request", ">> 4. The shutter will be sealed on 19.09.2025 and nobody can enter after that.", "cannot_undo", "yes this_case now"),
+    _ex("Dev Arya vs Mina Arya, maintenance", ">> 3. The school van does not take our son any more, so he stays at home.", "child_waiting", "yes this_case now"),
+    _ex("Hill v. Orson Foods, civil", ">> 6. I have not filed any other paper on this point.", "not_come", "no this_case now"),
+    _ex("State vs Rohan Lal, bail request", ">> 3. There was a fight at the bus stand in May and one man's arm was broken.", "violence", "yes this_case past"),
+    _ex("Sana vs Imran, domestic violence", ">> 4. He came to my room again last night and said he would not let me live.", "violence", "yes this_case now"),
+    _ex("Sunil vs Amar Traders, civil suit", ">> 6. That the other side never replied to our two letters of last year.", "not_come", "no this_case past"),
+    _ex("Kamal Stores vs Hari Lal, cheque bounce", ">> 8. That the accused received the demand notice but neither paid nor replied.", "not_come", "no this_case past"),
+    _ex("State vs Bala, criminal trial", ">> 2. The charge sheet was filed on 02.05.2026.", "no_police_report", "no this_case now"),
 ]
-VERDICTS = ["right", "other_person", "other_case", "over", "not_said"]
-
-
-def reader_grammar(numbers):
-    return ('root ::= "none" | item ("\\n" item){0,3}\nitem ::= num " " label " " who\nwho ::= "this_case" | "someone_else"\n'
-            "label ::= " + " | ".join(f'"{k}"' for k in LABELS) + "\nnum ::= " + " | ".join(f'"{n}"' for n in numbers))
-
-
-def show(lines):
-    return "\n".join(f"{x.n}. " + (f"{x.row_date} " if x.row_date else "") + x.text for x in lines)
-
-
-def read_page(case, page):
-    """-> [(line number, label, 'this_case' or 'someone_else')]"""
-    if not page.lines: return []
-    messages = [{"role": "system", "content": READER}]
-    for q, a in EXAMPLES: messages += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
-    messages.append({"role": "user", "content": f"Case: {case}\n{show(page.lines)}"})
-    answer = ask(messages, reader_grammar([x.n for x in page.lines]))
-    out = []
-    for row in answer.split("\n"):
-        part = row.split(" ")
-        if len(part) == 3 and part[0].isdigit() and (int(part[0]), part[1], part[2]) not in out: out.append((int(part[0]), part[1], part[2]))
-    return out
 
 
 def challenge(case, page, number, label):
-    """-> 'right', or the reason why the Reader was wrong"""
+    """-> 'right', or the reason why the line does not count"""
     near = [x for x in page.lines if abs(x.n - number) <= 1]
     text = "\n".join((">> " if x.n == number else "") + show([x]) for x in near)
     messages = [{"role": "system", "content": CHECKER}]
     for q, a in CHECKER_EXAMPLES: messages += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
-    messages.append({"role": "user", "content": f"Case: {case}\n{text}\nClaim: {CLAIMS[label]}"})
-    return ask(messages, "root ::= " + " | ".join(f'"{v}"' for v in VERDICTS), 8, slot=1)
+    messages.append({"role": "user", "content": f"Case: {case}\n{text}\nQuestion: {QUESTIONS[label]}"})
+    says, who, when = ask(messages, 'root ::= ("yes" | "no") " " ("this_case" | "someone_else" | "other_case") " " ("now" | "past")', 12, slot=1).split(" ")
+    if says == "no": return "not_said"
+    if who == "someone_else": return "other_person"
+    if who == "other_case" and label not in ABOUT_ANOTHER_CASE: return "other_case"
+    return "over" if when == "past" and label not in PAST_STILL_COUNTS else "right"
 
 
 VERSION = hashlib.sha256(json.dumps([READER, EXAMPLES]).encode()).hexdigest()[:10]      # a new prompt means a new reading
-CHECK_VERSION = hashlib.sha256(json.dumps([CHECKER, CHECKER_EXAMPLES, CLAIMS]).encode()).hexdigest()[:10]
+CHECK_VERSION = hashlib.sha256(json.dumps([CHECKER, CHECKER_EXAMPLES, QUESTIONS, sorted(PAST_STILL_COUNTS), sorted(ABOUT_ANOTHER_CASE)]).encode()).hexdigest()[:10]
 
 
 # ---------- 3. Clerk Helper ----------

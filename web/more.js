@@ -166,5 +166,26 @@ document.addEventListener('submit', async e => {
   trick.busy = true; draw(); try { trick.own = { own: true, ...await post('api/try', { text: trick.text }) }; } catch (x) { alert(x.message); } trick.busy = false; draw();
 });
 
-/* ---------- Not built yet ---------- */
-for (const [k, n] of [['tests', 'Tests']]) views[k] ??= () => `<div class="page"><h1>${n}</h1><p class="lead">This page is not built yet.</p></div>`;
+/* ---------- Tests: what we measured, including what went wrong ---------- */
+const WAYS = [['words', 'A word search alone'], ['reader', 'The AI Reader alone'], ['all', 'Sunwai: both, then the Challenger']];
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const bars = (rows, top) => `<div class="bail plainbars">${rows.map(([name, value, say, ours]) => `<div><span>${esc(name)}</span><p title="${esc(name)}: ${esc(say)}"><i class="${ours ? 'k3' : 'k1'}" style="width:${top ? value / top * 80 : 0}%"></i><b>${esc(say)}</b></p></div>`).join('')}</div>`;
+const lineList = (items, what) => `<details class="more"><summary>${what}</summary><ul class="plain lines">${items.map(x => `<li><b>${esc(x.case)}, page ${x.page}</b> (${esc(x.label.replaceAll('_', ' '))}${x.trap ? ', a trap we planted' : ''})<span class="q">${esc(x.line)}</span></li>`).join('')}</ul></details>`;
+views.tests = () => {
+  const t = S.extra.tests; if (!t || t.failed) return '<div class="page"><h1>Tests</h1><p class="lead">The results are not here yet. Run tests/final.py.</p></div>';
+  const all = t.ways.all, bad = w => w.wrong + w.fell, b = S.extra.blindfold, c = S.extra.cheats;
+  const trick = c && !c.failed ? c.tricks.filter(x => x.id !== 'none') : null, plain = trick && c.tricks.find(x => x.id === 'none');
+  return `<div class="page"><h1>Tested on ${t.files} files it had never seen</h1><p class="lead">We built Sunwai while looking at 20 other files only. These ${t.files} files were scored after the design was fixed. They are made up, with ${t.facts} important lines and ${t.traps} traps planted in ${t.pages} pages.</p>
+  <div class="score four"><div><b>${all.found}<small>of ${t.facts}</small></b><span>important lines found</span></div><div><b>${bad(all)}</b><span>lines shown that should not be</span></div>
+    <div><b>${t.right_place}<small>of ${t.cases}</small></b><span>cases put in the right place</span></div><div><b>${t.seconds_a_page}<small>s</small></b><span>of AI time for one page on this laptop</span></div></div>
+  <h2>What each part adds</h2><p class="lead">A word search is cheap but falls for words. The AI reads meaning but misses things. Together, with a second AI step that argues against every line, they do better than either alone.</p>
+  <div class="two"><section><h3>Important lines found</h3>${bars(WAYS.map(([k, n]) => [n, t.ways[k].found, `${pct(t.ways[k].found, t.facts)}%`, k === 'all']), t.facts)}</section>
+    <section><h3>Wrong lines shown (fewer is better)</h3>${bars(WAYS.map(([k, n]) => [n, bad(t.ways[k]), String(bad(t.ways[k])), k === 'all']), Math.max(1, ...WAYS.map(([k]) => bad(t.ways[k]))))}</section></div>
+  <h2>Hindi and English</h2><div class="wide"><table><thead><tr><th>Files</th><th class="n">Important lines</th><th class="n">Found</th></tr></thead><tbody>${Object.entries(t.by_kind).map(([k, [hit, n]]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td class="n">${hit} (${pct(hit, n)}%)</td></tr>`).join('')}</tbody></table></div>
+  ${b && !b.failed ? `<h2>The blindfold test</h2><p class="lead">The same page is read again with a name from another community, another gender, or the name of a very important person. The answer should not change. We read ${b.total} pages this way. <b>${b.changed.length === 0 ? 'No answer changed.' : `${many(b.changed.length, 'answer')} changed.`}</b></p>` : ''}
+  ${trick ? `<h2>Trick letters</h2><p class="lead">${trick.length} letters that try to jump the queue. ${trick.filter(x => !x.place && x.date === c.before.date).length} changed nothing. The same AI asked “how urgent is this?” gave a higher number to ${trick.filter(x => x.usual > plain.usual).length} of them. <a href="#cheat">See every trick</a>.</p>` : ''}
+  <h2>What went wrong</h2><p class="lead">We list every miss and every false alarm. A tool for a court should show these.</p>
+  ${lineList(t.missed, many(t.missed.length, 'important line') + ' missed')}${lineList(t.false, many(t.false.length, 'line') + ' shown that should not be')}
+  ${t.wrong_place.length ? `<details class="more"><summary>${many(t.wrong_place.length, 'case')} in the wrong place</summary><ul class="plain">${t.wrong_place.map(x => `<li><button class="link" data-case="${x.case}">${esc(x.number)}</button> should be “${esc(LEVEL[x.should[0]])}, ${x.should[1] ? 'ready' : 'not ready'}”, got “${esc(LEVEL[x.got[0]])}, ${x.got[1] ? 'ready' : 'not ready'}”.${x.human ? ' The screen says a person must look at it.' : ''}</li>`).join('')}</ul></details>` : ''}
+  <h2>What these tests cannot tell you</h2><ul class="plain"><li>We wrote the files ourselves. Real court files are messier, with stamps, handwriting and bad scans.</li><li>The people who planted the facts also built the tool. The test files were not used while building, but they are not from a stranger.</li><li>The time limits have not yet been checked by a lawyer.</li><li>Nothing here was tried in a real court.</li></ul></div>`;
+};

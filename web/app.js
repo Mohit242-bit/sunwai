@@ -117,7 +117,8 @@ function proof() {
   const kind = c.kinds[open - 1], can = !S.about.live || S.about.user?.role === 'judge';
   const src = [...c.facts, ...c.aside].find(f => f.page === open), steps = [];
   if (look && look.page === open && !look.why && look.label) {
-    steps.push(`The AI pointed at line ${look.line} of page ${look.page}.`, 'A second AI step tried to prove it wrong, and could not.');
+    const who = { words: 'A plain word search stopped at', both: 'The AI Reader and a word search both stopped at', reader: 'The AI Reader pointed at' }[look.by || 'reader'];
+    steps.push(`${who} line ${look.line} of page ${look.page}.`, 'The AI Challenger tried to prove it wrong, and could not.');
     if (look.date) steps.push(`Plain code, not the AI, read the date ${nice(look.date, true)}${look.date_from === 'entry' ? ' of this entry' : ' from the line itself'}${look.age ? ` and the age ${look.age}` : ''}.`);
     else if (look.age) steps.push(`Plain code, not the AI, read the age ${look.age} from the line itself.`);
   }
@@ -221,7 +222,7 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', async () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h) && h !== S.tab) { S.tab = h; await before(h); draw(true); } });
 
 async function load(country) { S.data[country] ??= await get(`data/${country}.json`); }
-async function before(tab) { for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests'], log: ['diary'] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
+async function before(tab) { for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests', 'blindfold', 'cheats'], log: ['diary'] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
 function signIn(err) {
   $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button></form>`;
   $('.sign').addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(e.target); try { S.about.user = await post('api/sign-in', { name: f.get('name'), password: f.get('password') }); begin(); } catch (x) { signIn(x.message); } });

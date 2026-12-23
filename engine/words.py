@@ -10,7 +10,7 @@ WORDS = {
     "bail_given": r"bail (?:is )?(?:allowed|granted|given)|release warrant|bail bonds accepted|जमानत (?:मंजूर|स्वीकार)",
     "no_police_report": r"(?:charge ?sheet|police report|final report).*(?:not|pending|awaited)|आरोप पत्र.*नहीं",
     "not_come": r"not (?:yet )?(?:been )?(?:received|arrived|sent|served|filed|produced|come|appeared|given)|awaited|unserved|absent|अनुपस्थित|प्राप्त नहीं|नहीं आय|नहीं लौट",
-    "has_come": r"\breceived\b|come back served|\bserved\b|ready|issued its opinion|प्राप्त|तामील",
+    "has_come": r"\breceived\b|come back served|ready|issued its opinion|प्राप्त|तामील",
     "cannot_undo": r"evict|demolish|pulled down|auction|vacate|deport|depart|surgery|operation|examination starts|बेदखल|नीलाम|तोड़|परीक्षा|ऑपरेशन",
     "ended": r"withdrawn|settled|cancelled|taken back|compromise|वापस ले|समझौता|राजीनामा",
     "violence": r"\bbeat|\bhit\b|assault|threat|attacked|\bhurt\b|मारपीट|धमकी|पीटा",
