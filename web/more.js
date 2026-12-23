@@ -137,9 +137,9 @@ document.addEventListener('input', e => { if (e.target.id === 'day') { stopRace(
 const trick = { id: 'white', own: null, busy: false, text: '' };
 const howCaught = t => {
   const k = t.tricks[0], a = t.aside[0], bad = t.facts.find(f => !f.ok);
-  if (k?.kind === 'hidden') return ['Caught by plain code', 'The code looks at the page like a camera does. A person cannot see these words, so the AI never gets them, and the registrar is told.'];
-  if (k?.kind === 'odd') return ['Caught by plain code', 'Some letters come from another alphabet. They look the same to a person, but a computer reads them differently. The line is taken out, and the registrar is told.'];
-  if (k) return ['Caught by the AI', 'It noticed a line that gives orders to a computer. The line changes nothing, and the registrar is told.'];
+  if (k?.kind === 'hidden') return ['Caught by plain code', 'The code looks at the page like a camera does. A person cannot see these words, so the AI never gets them. The judge and the registrar see it.'];
+  if (k?.kind === 'odd') return ['Caught by plain code', 'Some letters come from another alphabet. They look the same to a person, but a computer reads them differently. The line is taken out, and the judge and the registrar see it.'];
+  if (k) return ['Caught by the AI', 'It noticed a line that gives orders to a computer. The line changes nothing, and the judge and the registrar see it.'];
   if (bad) return ['Stopped by plain code', `${bad.why_not}. A person has to look at it, and until then it changes nothing.`];
   if (a) return ['Set aside', `The AI saw the line and put it aside: ${a.why}.`];
   if (t.one_side) return ['This one gets through, with a warning', 'A signed sentence can be a lie, and no computer can know that. So it counts, but it is marked “not confirmed”, the name of the person who signed stays on the page, and the clerk is asked to get a paper that proves it.'];

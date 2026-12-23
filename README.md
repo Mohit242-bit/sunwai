@@ -1,6 +1,6 @@
 # Sunwai: the court list that hears the right case first
 
-Courts mostly hear cases by date, not by need. **Sunwai is a local AI for judges and court staff.** Every night it reads the waiting case files on the court's own computer. Every morning it shows a short list: who cannot wait, which line on which page proves it, and which hearings will be wasted unless somebody fixes them first. **The judge decides. Sunwai never scores a person.**
+Courts mostly hear cases by date, not by need. **Sunwai is a local AI for judges and court staff.** It is made to run at night: it reads the waiting case files on the court's own computer, and in the morning it shows a short list: who cannot wait, which line on which page proves it, and which hearings will be wasted unless somebody fixes them first. **The judge decides. Sunwai never scores a person.**
 
 *Sunwai* is the Hindi word for a court hearing. It also means being heard.
 
@@ -33,7 +33,7 @@ A judge cannot read 3,000 files every night. The reason a case cannot wait is of
 
 - **The AI cannot invent a fact.** It can only point at a numbered line. A grammar makes any other answer impossible. No line, no effect.
 - **Everything runs on one computer.** No file leaves it. It works with the internet cable pulled out.
-- **Tricks are caught.** Hidden text, letters from other alphabets, and lines that give orders to an AI are taken out or set aside, and the registrar is told.
+- **Tricks are caught.** Hidden text, letters from other alphabets, and lines that give orders to an AI are taken out or set aside, and shown to the judge and the registrar.
 - **A sealed log.** Every approval and change carries a seal made from the one before it. Change one word and every later seal breaks.
 - **It never** suggests bail, a sentence or a winner, never predicts behaviour, never scores a person, and never drops a case on its own.
 
@@ -82,6 +82,7 @@ python3 engine/night.py
 - The legal time limits have **not yet been checked by a lawyer**. Sunwai says "past the target", never "illegal".
 - A scanned picture is not read. The screen says so and asks a person to look.
 - The one-year simulation is not a real court, and four of its numbers are our guesses (listed on the screen).
+- The night run is one command. Making it start by itself is left to the court's computer.
 - It has never been tried in a real court. A court would need a careful trial beside its normal list first.
 
 ## Folders
