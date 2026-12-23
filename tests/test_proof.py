@@ -39,3 +39,4 @@ assert plain_rules("has_come", "The other side was served by electronic filing."
 assert plain_rules("let_out", "5. सह-अभियुक्त पप्पू को 12.10.2026 को ही छोड़ दिया गया था।") and plain_rules("let_out", "co-accused Ramesh was released on 02.03.2026") and not plain_rules("in_jail", "The applicant and co-accused were arrested on 02.03.2026.")
 assert plain_rules("no_police_report", "थाने से केस डायरी प्राप्त हुई, शामिल पत्रावली की गई।") and not plain_rules("no_police_report", "आरोप पत्र अभी तक पेश नहीं हुआ है।") and not plain_rules("no_police_report", "The charge sheet is still awaited.")
 print("plain rules: all correct")
+assert plain_rules("has_come", "3. Exhibit C is a true copy of a letter I received on April 21, 2025.") and plain_rules("has_come", "CERTIFICATE of service by the government.") and not plain_rules("has_come", "Birth certificate received from the county clerk.")

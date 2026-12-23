@@ -60,8 +60,9 @@ def case_numbers(text):
     return out
 
 
-# Three plain rules for mistakes a small AI makes. They only ever set a line aside, never add one, and the screen says why.
+# Plain rules for mistakes a small AI makes. They only ever set a line aside, never add one, and the screen says why.
 SENT_ONLY = re.compile(r"\bserved (?:by|via) (?:electronic|e-?fil|post|mail|e-?mail)", re.I)
+ATTACHMENT = re.compile(r"\bexhibit \w+ is a true (?:and correct )?copy\b|\bcertificate of service\b", re.I)
 CO_ACCUSED = re.compile(r"co-?accused|सह[- ]?अभियुक्त", re.I)
 SOMETHING_MISSING = re.compile(r"\bnot\b|\bno\b|\bnever\b|yet to|await|pending|absent|unserved|without|नहीं|लंबित|अप्राप्त|शेष|बाकी", re.I)
 
@@ -69,6 +70,7 @@ SOMETHING_MISSING = re.compile(r"\bnot\b|\bno\b|\bnever\b|yet to|await|pending|a
 def plain_rules(label, text):
     """-> why this line does not count, or None"""
     if label == "has_come" and SENT_ONLY.search(text): return "it only says that a paper was sent to the other side"
+    if label == "has_come" and ATTACHMENT.search(text): return "it is about a paper attached or sent, not one the court was waiting for"
     if label in ("let_out", "bail_given") and CO_ACCUSED.search(text): return "it is about another accused person"
     if label == "no_police_report" and not SOMETHING_MISSING.search(text): return "the line does not say that anything is missing"
     return None
