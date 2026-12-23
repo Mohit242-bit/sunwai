@@ -4,9 +4,9 @@ import hashlib, hmac, json, os, re, secrets, sys, time
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 
-import night, planner, state
+import ai, clocks, night, planner, state, tricks
 from log import Log, first_broken
-from pages import picture
+from pages import from_text, picture
 
 ROOT = night.ROOT
 WEB = os.path.join(ROOT, "web")
@@ -97,6 +97,26 @@ async def approve(request: Request):
     pay = planner.who_pays(base, p)
     e = diary.add(u["name"], u["role"], "List approved", dict(court=s["court"], day=p["day"], list=[c["number"] for c in p["list"]], minutes=p["used"], waits_longer=[dict(case=number[m["case"]], days=m["days"]) for m in pay["later"]]))
     return dict(seal=e["seal"], n=e["n"], day=p["day"])
+
+
+@app.get("/tricks/{name}.webp")
+def trick_page(name: str, request: Request):
+    who(request); path = os.path.join(night.COURT, "tricks", name + ".pdf")
+    if not re.match(r"^[a-z]+$", name) or not os.path.exists(path): raise HTTPException(404)
+    return Response(PICTURES.setdefault(("trick", name), picture(path, 1, 90)), media_type="image/png")
+
+
+@app.post("/api/try")
+def try_it(body: dict, request: Request):
+    """Someone types a letter, and the real AI on this computer reads it. Nothing of it is kept."""
+    who(request); text = str(body.get("text", ""))[:600].strip()
+    if not text: raise HTTPException(400, "Write something first")
+    with tricks.ONE_AT_A_TIME:
+        try: ai.start()
+        except RuntimeError as e: raise HTTPException(503, str(e))
+        court = STATES.get("tricks") or STATES.setdefault("tricks", tricks.Court())
+        page = from_text("Respected Judge,\n" + text, court.next)
+        return clocks.plain(dict(words=text, usual=tricks.usual_way(court.name, text), **court.send(page, tricks.NoStore())))
 
 
 @app.post("/api/sent")

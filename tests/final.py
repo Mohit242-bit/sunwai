@@ -1,0 +1,44 @@
+"""The exam. 40 files that nobody looked at while building, scored once the design was fixed. Needs the saved answers of engine/night.py.
+Compares three ways of reading the same pages: the word search alone, the AI Reader alone, and everything together with the Challenger.
+Run: python3 tests/final.py            writes results/tests.json
+     python3 tests/final.py --practice the same on the 20 practice files, for our own eyes"""
+import json, os, sys
+import score, night, state, words
+from expected_places import places
+
+HINDI = lambda t: any("\u0900" <= ch <= "\u097f" for ch in t)
+
+
+def ways(rows, page):
+    """The three answers for one page, as [(line text, label)]"""
+    mine = [x for x in rows if x["page"] == page.n]; text = {x.n: x.text for x in page.lines}
+    return {"words": [(text[n], l) for n, l in words.search(page.lines)], "reader": [(x["text"], x["label"]) for x in mine if x["by"] != "words" and x["who"] == "this_case"], "all": [(x["text"], x["label"]) for x in mine if x["verdict"] == "right"]}
+
+
+def exam(files):
+    reg, store, pages = night.register(), night.Store(), state.all_pages()
+    tot = {w: dict(found=0, wrong=0, fell=0) for w in ("words", "reader", "all")}; facts = traps = count = 0; missed, false, by_kind = [], [], {}
+    for cid in files:
+        a = score.ANSWERS[cid]; rows = night.read_case(reg[cid], store, pages[cid]); traps += len(a["traps"])
+        for p in pages[cid]:
+            count += 1
+            for way, found in ways(rows, p).items():
+                hit, miss, fell, wrong = score.judge_page(cid, p.n, found); t = tot[way]; t["found"] += len(hit); t["wrong"] += len(wrong); t["fell"] += len({x["line"] for x, _ in fell})
+                if way != "all": continue
+                facts += len(hit) + len(miss)
+                missed += [dict(case=cid, page=p.n, label=f["label"], line=f["line"]) for f in miss]
+                false += [dict(case=cid, page=p.n, label=l, line=t_) for t_, l in wrong] + [dict(case=cid, page=p.n, label=l, line=x["line"], trap=x["why"]) for x, l in fell]
+                for f in hit + miss:
+                    k = "United States" if cid.startswith("US") else "India, Hindi" if HINDI(f["line"]) else "India, English"; b = by_kind.setdefault(k, [0, 0]); b[1] += 1; b[0] += f in hit
+    seconds = [r for r in store.seen.values() if r.get("job") in ("read", "check") and r.get("case") in files]
+    return dict(files=len(files), pages=count, facts=facts, traps=traps, ways=tot, by_kind=by_kind, missed=missed, false=false, seconds_a_page=round(sum(r["seconds"] for r in seconds) / max(1, count), 1), **places(files))
+
+
+if __name__ == "__main__":
+    practice = "--practice" in sys.argv; r = exam(score.PRACTICE if practice else score.TEST)
+    print(json.dumps({k: v for k, v in r.items() if k not in ("missed", "false")}, ensure_ascii=False, indent=1))
+    for k in ("missed", "false"):
+        print(k.upper()); [print("  ", x["case"], "p", x["page"], x["label"], "|", x["line"][:120]) for x in r[k]]
+    if not practice:
+        r["practice"] = {k: v for k, v in exam(score.PRACTICE).items() if k in ("files", "facts", "ways")}
+        json.dump(r, open(os.path.join(night.ROOT, "results", "tests.json"), "w"), ensure_ascii=False, indent=1)

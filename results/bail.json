@@ -1,0 +1,41 @@
+{
+ "orders": 1564,
+ "courts": [
+  {
+   "name": "Allahabad",
+   "orders": 144,
+   "least": 62.0,
+   "most": 84.0,
+   "over_two_weeks": 0.9305555555555556
+  },
+  {
+   "name": "Chhattisgarh",
+   "orders": 243,
+   "least": 34.0,
+   "most": 6.5,
+   "over_two_weeks": 0.551440329218107
+  },
+  {
+   "name": "Jharkhand",
+   "orders": 308,
+   "least": 6.0,
+   "most": 10.5,
+   "over_two_weeks": 0.45454545454545453
+  },
+  {
+   "name": "Patna",
+   "orders": 743,
+   "least": 10.5,
+   "most": 42.5,
+   "over_two_weeks": 0.5262449528936743
+  },
+  {
+   "name": "Rajasthan (Jodhpur)",
+   "orders": 126,
+   "least": 18.5,
+   "most": 78.0,
+   "over_two_weeks": 0.7222222222222222
+  }
+ ],
+ "over_two_weeks": 0.5690537084398977
+}

@@ -121,7 +121,8 @@ function proof() {
     if (look.date) steps.push(`Plain code, not the AI, read the date ${nice(look.date, true)}${look.date_from === 'entry' ? ' of this entry' : ' from the line itself'}${look.age ? ` and the age ${look.age}` : ''}.`);
     else if (look.age) steps.push(`Plain code, not the AI, read the age ${look.age} from the line itself.`);
   }
-  const said = look && look.page === open && look.source ? `<p class="says"><b>${esc(look.source)}</b>${look.official ? ' says so.' : look.label === 'in_jail' ? ' says so. No office has confirmed it yet, so ask the jail.' : ' says so.'}${look.english ? `<br>In English: <b>${esc(look.english)}</b> (translated by the AI, only to help. The original line counts)` : ''}</p>` : '';
+  const doubt = look && !look.official && !look.why ? { in_jail: ' No office has confirmed it yet, so the clerk is asked to check with the jail.', ill_or_old: ' No paper proves it yet, so the clerk is asked to get one.' }[look.label] || ' Only one side says so.' : '';
+  const said = look && look.page === open && look.source ? `<p class="says"><b>${esc(look.source)}</b> says so.${doubt}${look.english ? `<br>In English: <b>${esc(look.english)}</b> <small>Translated by the AI, only to help. The original line counts.</small>` : ''}</p>` : '';
   const item = (f, i, cls, text) => `<button class="line ${cls}" data-look="${cls || 'fact'}:${i}"><i>${text}</i>page ${f.page}<span class="q">${esc(gist(f.text, 190))}</span>${f.why ? `<small>Set aside: ${esc(f.why)}</small>` : ''}</button>`;
   const later = p.later.find(x => x.id === c.id) || p.off.find(x => x.id === c.id);
   return `<button class="shut" data-act="shut">Back to the list</button><div class="head"><span class="flagline ${c.level}">${LEVEL[c.level]}</span><h2>${sides(c)}</h2><p>${esc(c.number)}, ${esc(c.type.toLowerCase())}, filed ${nice(c.filed, true)}. Date given before: ${c.next_date ? nice(c.next_date, true) : 'none, it was forgotten'}</p></div>
@@ -220,7 +221,7 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', async () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h) && h !== S.tab) { S.tab = h; await before(h); draw(true); } });
 
 async function load(country) { S.data[country] ??= await get(`data/${country}.json`); }
-async function before(tab) { for (const n of { cheat: ['cheats'], year: ['year'], tests: ['tests'], log: ['diary'], fix: [] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
+async function before(tab) { for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests'], log: ['diary'] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
 function signIn(err) {
   $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button></form>`;
   $('.sign').addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(e.target); try { S.about.user = await post('api/sign-in', { name: f.get('name'), password: f.get('password') }); begin(); } catch (x) { signIn(x.message); } });

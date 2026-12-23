@@ -40,18 +40,20 @@ def key(*parts): return hashlib.sha256("\n".join(map(str, parts)).encode()).hexd
 def describe(r): return f'{r["side_1"]} vs {r["side_2"]}, {r["type"].lower()}'
 
 
-def read_case(r, store, pages=None, only=None):
-    """-> one row per line the AI pointed at: page, number, label, who, and what the Challenger said"""
-    out, name = [], describe(r)
-    for p in pages or read_pdf(os.path.join(COURT, r["file"])):
-        if (only and p.n not in only) or not p.lines: continue
-        text = reader.show(p.lines)
-        got = store.get(key(reader.VERSION, name, text), lambda: reader.read_page(name, p), dict(job="read", case=r["id"], page=p.n))
-        for number, label, who in got["answer"]:
-            line = next(x for x in p.lines if x.n == number)
-            verdict = "someone_else" if who != "this_case" else store.get(key(reader.CHECK_VERSION, name, text, number, label), lambda: reader.challenge(name, p, number, label), dict(job="check", case=r["id"], page=p.n))["answer"]
-            out.append(dict(case=r["id"], page=p.n, n=number, label=label, who=who, verdict=verdict, text=line.text, row_date=line.row_date, boxes=line.boxes))
+def read_page_rows(r, p, store):
+    """One page -> one row for each line the AI pointed at: page, number, label, who, and what the Challenger said"""
+    if not p.lines: return []
+    name, text, out = describe(r), reader.show(p.lines), []
+    got = store.get(key(reader.VERSION, name, text), lambda: reader.read_page(name, p), dict(job="read", case=r["id"], page=p.n))
+    for number, label, who in got["answer"]:
+        line = next(x for x in p.lines if x.n == number)
+        verdict = "someone_else" if who != "this_case" else store.get(key(reader.CHECK_VERSION, name, text, number, label), lambda: reader.challenge(name, p, number, label), dict(job="check", case=r["id"], page=p.n))["answer"]
+        out.append(dict(case=r["id"], page=p.n, n=number, label=label, who=who, verdict=verdict, text=line.text, row_date=line.row_date, boxes=line.boxes))
     return out
+
+
+def read_case(r, store, pages=None, only=None):
+    return [row for p in pages or read_pdf(os.path.join(COURT, r["file"])) if not only or p.n in only for row in read_page_rows(r, p, store)]
 
 
 def is_hindi(text): return any("\u0900" <= ch <= "\u097f" for ch in text)

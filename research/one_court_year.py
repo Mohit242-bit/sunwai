@@ -2,8 +2,8 @@
 
 This is a SIMULATION, not a real court. How long hearings take, how often they work and why they fail
 come from PUCAR's court data (data/, MIT licence). Everything marked GUESS is our own assumption.
-Run: python3 one_court_year.py     (needs numpy, about 20 seconds)"""
-import csv
+Run: python3 one_court_year.py     (needs numpy, about 20 seconds). Also writes ../results/year.json for the One year page."""
+import csv, json, os
 from datetime import date
 import numpy as np
 
@@ -46,7 +46,7 @@ start_step = np.array([ix[r['purpose_of_next_hearing'].upper().replace(' ', '_')
 start_age = np.array([(date(2026, 9, 22) - date.fromisoformat(r['filing_date'])).days for r in roster])
 
 
-def one_year(order='date', check_ready=False, urgent_first=False, misread=0., false_alarms=0., judge_corrects=False, for_oldest=FOR_OLDEST, seed=0):
+def one_year(order='date', check_ready=False, urgent_first=False, misread=0., false_alarms=0., judge_corrects=False, for_oldest=FOR_OLDEST, seed=0, detail=False):
     g = np.random.default_rng(seed)
     pick = g.integers(0, len(roster), CASES)
     step, age = start_step[pick].copy(), start_age[pick].astype(float)
@@ -58,7 +58,7 @@ def one_year(order='date', check_ready=False, urgent_first=False, misread=0., fa
     blocked = g.random(CASES) < blocked_rate[step]
     looks_blocked = blocked ^ (g.random(CASES) < misread)
     last, moved, first = np.full(CASES, -20.), np.zeros(CASES), np.full(CASES, np.nan)
-    called = closed = 0
+    called = closed = 0; home = []
     old = age > 1460
     for t in range(DAYS):
         ready = due <= t
@@ -108,8 +108,9 @@ def one_year(order='date', check_ready=False, urgent_first=False, misread=0., fa
                 used += FAILED_SHARE * length[s]; due[i] = t + gap[s]
             blocked[i] = g.random() < blocked_rate[step[i]]
             looks_blocked[i] = blocked[i] ^ (g.random() < misread)
-        age += CAL
+        age += CAL; home.append(called - int(moved.sum()))
     wait = np.where(np.isnan(first), 365, first)
+    if detail: return dict(first=[-1 if np.isnan(x) else int(x) for x in first], jail=np.where(jail)[0].tolist(), home=home)
     return dict(called=called / DAYS, moved=moved.sum() / DAYS, closed=closed, jail_wait=np.median(wait[jail]),
                 urgent_wait=np.median(wait[urgent]), other_wait=np.median(wait[~urgent]),
                 jail_never=np.isnan(first[jail]).mean(), old_moved=(moved[old] > 0).mean(), never=np.isnan(first).mean())
@@ -131,13 +132,17 @@ ROWS = [('Today: by date, 60 a day', {}),
         ('50% and 20%, judge can correct', dict(BOTH, misread=.5, false_alarms=.2, judge_corrects=True))]
 
 
-def row(job, runs=80):
-    label, settings = job
+def averages(settings, runs=80):
     r = [one_year(seed=s, **settings) for s in range(runs)]
-    m = {k: np.mean([x[k] for x in r]) for k in r[0]}
-    v = (f"{m['called']:.0f}", f"{m['moved']:.1f}", f"{m['called'] - m['moved']:.0f}", f"{m['closed']:.0f}", f"{m['jail_wait']:.0f}",
-         f"{m['urgent_wait']:.0f}", f"{m['other_wait']:.0f}", f"{m['jail_never']:.0%}", f"{m['old_moved']:.0%}", f"{m['never']:.0%}")
-    return f'{label:38s}' + ''.join(f'{x:>15s}' for x in v)
+    return {k: float(np.mean([x[k] for x in r])) for k in r[0]}
+
+
+def race(means):
+    """One single run for the moving picture: the seed whose two courts are closest to the averages of all 80."""
+    def miss(seed):
+        return sum(abs(one_year(seed=seed, **o)[k] - m[k]) / m[k] for o, m in means for k in ("jail_wait", "other_wait", "closed"))
+    seed = min(range(80), key=miss)
+    return dict(seed=seed, cases=CASES, today=one_year(seed=seed, detail=True), sunwai=one_year(seed=seed, detail=True, **BOTH))
 
 
 if __name__ == '__main__':
@@ -145,6 +150,12 @@ if __name__ == '__main__':
     print(f'Real failed hearings: {real_failed}. Failed for something the file already showed: {real_known} ({real_known / real_failed:.0%})')
     print("'days' = days until the first hearing that moves the case (half of the people wait less, half wait more; 365 = none all year)\n")
     print(f"{'(averages of 80 simulated years)':38s}" + ''.join(f'{c:>15s}' for c in COLUMNS))
-    with Pool(6) as pool:
-        for line in pool.imap(row, ROWS):
-            print(line, flush=True)
+    with Pool(6) as pool: all_rows = list(zip([l for l, _ in ROWS], pool.map(averages, [o for _, o in ROWS])))
+    for label, m in all_rows:
+        v = (f"{m['called']:.0f}", f"{m['moved']:.1f}", f"{m['called'] - m['moved']:.0f}", f"{m['closed']:.0f}", f"{m['jail_wait']:.0f}",
+             f"{m['urgent_wait']:.0f}", f"{m['other_wait']:.0f}", f"{m['jail_never']:.0%}", f"{m['old_moved']:.0%}", f"{m['never']:.0%}")
+        print(f'{label:38s}' + ''.join(f'{x:>15s}' for x in v))
+    by = dict(all_rows); out = race([({}, by['Today: by date, 60 a day']), (BOTH, by['Sunwai: both'])])
+    out.update(rows=[dict(name=l, **{k: round(v, 3) for k, v in m.items()}) for l, m in all_rows], failed=real_failed, failed_known=real_known)
+    os.makedirs('../results', exist_ok=True); json.dump(out, open('../results/year.json', 'w'), separators=(',', ':'))
+    print(f"\nWrote ../results/year.json (the moving picture uses run {out['seed']}, the one closest to the averages)")
