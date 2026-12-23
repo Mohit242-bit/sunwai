@@ -177,6 +177,7 @@ function frame() {
   $('#country').innerHTML = [['india', 'India'], ['us', 'United States']].map(([k, n]) => `<button data-country="${k}" aria-pressed="${S.country === k}">${n}</button>`).join('');
   $('#status').innerHTML = `<b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v8H3zM5 7V4.5a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${S.about.live ? 'Runs on this computer only' : 'Public demo with saved results'}</b>${u ? `<span>${esc(u.name)}</span><button data-act="out">Sign out</button>` : ''}`;
   $('#tabs').innerHTML = TABS.filter(([k]) => k !== 'log' || !u || u.role !== 'clerk').map(([k, n]) => `<a href="#${k}"${S.tab === k ? ' aria-current="page"' : ''}>${n}${k === 'fix' ? `<i>${fixes}</i>` : ''}</a>`).join('');
+  const nav = $('#tabs'), here = $('#tabs [aria-current]'); if (here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
   $('#foot').innerHTML = `<p><b>Every file here is made up. No real person, no real case.</b> Sunwai suggests an order and shows its proof. The judge decides. It never suggests bail, a punishment or a winner, and no person ever gets a score.${S.about.live ? '' : ' This public page has no server: the files were read by the AI on a laptop beforehand, and nothing you do here is sent anywhere.'}</p>`;
 }
 function draw(moveFocus) {
