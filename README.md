@@ -39,10 +39,14 @@ A judge cannot read 3,000 files every night. The reason a case cannot wait is of
 
 ## Run it
 
-You need Python 3.12 or newer on Linux. The results of the night's reading are included, so you can open the screen without downloading the AI.
+Tested on Linux with Python 3.12. You also need poppler. The results of the night's reading are included, so you can open the screen without downloading the AI.
 
 ```bash
-pip install -r requirements.txt
+sudo apt install poppler-utils
+```
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 ```
 
 ```bash

@@ -1,8 +1,9 @@
 fastapi>=0.110
 uvicorn>=0.29
-pymupdf>=1.24
+numpy>=1.26
 PyYAML>=6.0
 Pillow>=10.0
 
-# Only to make the files again (court/make_files.py): pycairo, PyGObject and numpy, from your system's packages.
+# Also needed: poppler (pdftotext and pdftoppm), from your system's packages.
+# Only to make the files again (court/make_files.py): pycairo and PyGObject, from your system's packages.
 # Only for the research scripts: scipy. Only for the tests: httpx (test_server.py) and Node.js (test_planner_twins.py).
