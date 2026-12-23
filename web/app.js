@@ -3,13 +3,13 @@
 const $ = (s, root = document) => root.querySelector(s), $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const esc = t => String(t ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const MONTHS = 'January February March April May June July August September October November December'.split(' '), DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
-const S = { country: 'india', tab: 'tomorrow', view: 'new', sel: null, page: null, focus: null, taps: { india: [], us: [] }, data: {}, plans: {}, about: {}, sealed: {}, extra: {} };
+const S = { country: 'india', tab: 'demo', view: 'new', sel: null, page: null, focus: null, taps: { india: [], us: [], mine: [] }, data: {}, plans: {}, about: {}, sealed: {}, extra: {} };
 const LEVEL = { right: 'Time is running out', harm: 'Someone is hurt by waiting', normal: 'No time limit has passed' };
 
 const nice = (iso, year) => { if (!iso) return 'no date'; const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}${year || y < 2026 ? ' ' + y : ''}`; };
 const weekday = iso => DAYS[new Date(iso + 'T00:00:00Z').getUTCDay()];
 const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
-const sides = c => `${esc(c.sides[0])} ${S.country === 'us' ? 'v.' : 'vs'} ${esc(c.sides[1])}`;
+const sides = c => `${esc(c.sides[0])} ${court().id === 'us' ? 'v.' : 'vs'} ${esc(c.sides[1])}`;
 const court = () => S.data[S.country], caseOf = id => court().cases.find(c => c.id === id), num = id => esc(caseOf(id)?.number || id);
 const get = async path => { const r = await fetch(path, { cache: 'no-store' }); if (!r.ok) throw Object.assign(new Error(path), { status: r.status }); return r.json(); };
 const post = async (path, body) => { const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.detail || 'Something went wrong'), { status: r.status }); return j; };
@@ -76,7 +76,7 @@ views.tomorrow = () => {
   const d = court(), p = planNow(), base = planBase(), old = Planner.oldWay(d.cases, p.day).map(c => ({ ...c, minutes: d.rules.hearings[c.purpose][1], wasted: !c.ready }));
   const urgent = d.cases.filter(c => c.level === 'right'), isOld = S.view === 'old', onNew = new Set(p.list.map(c => c.id)), onOld = new Set(old.map(c => c.id));
   const heard = urgent.filter(c => (isOld ? onOld : onNew).has(c.id)).length, lost = old.filter(c => c.wasted).length;
-  const pressed = v => `data-view="${v}" aria-pressed="${S.view === v}"`;
+  const pressed = v => `data-view="${v}" aria-pressed="${S.view === v}"`, eyes = d.cases.filter(c => c.look.length);
   let body, at = 0;
   if (isOld) {
     body = old.map((c, i) => row(c, i + 1 + '.', c.wasted ? missing(c) : c.why.length ? reason(c) : 'Ready.')).join('') +
@@ -92,17 +92,29 @@ views.tomorrow = () => {
   const better = p.later.filter(c => c.date_why);
   return `<div class="top"><div><h1>${weekday(p.day)} ${nice(p.day)}</h1><p>${esc(d.rules.room)}, ${esc(d.rules.court)}</p></div>
     <div class="pick" role="group" aria-label="Which list"><button ${pressed('old')}>The old list</button><button ${pressed('new')}>Sunwai’s list</button></div></div>
-  <div class="score"><div><b>${isOld ? old.length : p.list.length}</b><span>cases called tomorrow</span></div>
+  <div class="score four"><div><b>${isOld ? old.length : p.list.length}</b><span>cases called tomorrow</span></div>
     <div class="${isOld && lost ? 'bad' : ''}"><b>${isOld ? lost : p.list.filter(c => !c.ready && !c.push && c.level !== 'right').length}</b><span>called for nothing, and the file already shows it</span></div>
-    <div class="${heard < urgent.length ? 'bad' : ''}"><b>${heard}<small>of ${urgent.length}</small></b><span>cases that cannot wait are heard</span></div></div>
+    <div class="${heard < urgent.length ? 'bad' : ''}"><b>${heard}<small>of ${urgent.length}</small></b><span>urgent cases proved by a line are on this list</span></div>
+    <button class="tile" data-act="eyes"${isOld || !eyes.length ? ' disabled' : ''}><b>${eyes.length}</b><span>cases for your own eyes before you approve</span></button></div>
   ${dayBar(isOld ? old : p.list, d.rules.minutes_a_day)}
   <div class="desk"><section aria-label="List"><div class="ledger" id="ledger">${body}</div>
-    ${isOld ? '' : `<div class="approve">${sealBox()}</div>
+    ${isOld ? '' : `${eyesBox(eyes, onNew)}<div class="approve">${sealBox()}</div>
     ${p.off.length ? `<details class="more" ${S.extra.off ?? true ? 'open' : ''}><summary>Not called tomorrow: ${many(p.off.length, 'hearing')} that would be wasted</summary><div class="ledger">${p.off.map(c => less(c, missing(c))).join('')}</div></details>` : ''}
     ${better.length ? `<details class="more"><summary>Given a better date: ${many(better.length, 'case')}</summary><div class="ledger">${better.map(c => less(c, esc(c.date_why) + (c.next_date ? `. It was ${nice(c.next_date)}` : ''))).join('')}</div></details>` : ''}
     ${(rest => rest.length ? `<details class="more"><summary>No change: ${many(rest.length, 'case')}</summary><div class="ledger">${rest.map(c => less(c, c.ready ? 'Keeps its date' : missing(c))).join('')}</div></details>` : '')(p.later.filter(c => !c.date_why))}`}
   </section><aside class="proof${S.up ? ' up' : ''}" id="proof" aria-label="The file">${proof()}</aside></div>`;
 };
+/* The two AI steps disagree, or a page cannot be read: Sunwai does not guess. The judge sees the line and decides. */
+const SERIOUS = new Set(['in_jail', 'no_police_report', 'cannot_undo', 'violence', 'child_waiting', 'ill_or_old']);
+const disputed = c => c.aside.map((a, i) => ({ ...a, i })).filter(a => a.why === 'the line does not really say it' && SERIOUS.has(a.label));
+function eyesBox(eyes, onNew) {
+  if (!eyes.length) return '';
+  const item = c => { const lines = disputed(c), a = lines[lines.length - 1], on = onNew.has(c.id);
+    return `<article class="eyecase"><h3>${esc(c.number)} <em>${sides(c)}</em></h3>${a ? `<p>${esc(a.name)}? The two AI steps disagree about page ${a.page}:</p><p class="q">“${esc(gist(a.english || a.text, 170))}”</p>` : `<p>${esc(c.look[0])}.</p>`}
+    <div class="acts2"><button class="btn" data-act="peek" data-id="${c.id}" data-i="${a ? a.i : ''}">See the page</button>${on ? '<span class="held">On tomorrow’s list</span>' : `<button class="btn" data-act="mark" data-id="${c.id}">Put on tomorrow’s list</button>`}</div></article>`; };
+  eyes = [...eyes].sort((a, b) => onNew.has(a.id) - onNew.has(b.id));                // those not on the list yet come first
+  return `<section class="eyesbox" id="eyes"><h2>Look at these before you approve</h2><p class="lead2">Where the AI is not sure, it does not guess. It shows you the line, and you decide.</p>${eyes.map(item).join('')}</section>`;
+}
 function sealBox() {
   const s = S.sealed[S.country];
   if (s) return `<div class="sealed">Approved for ${nice(s.day)}<small>Seal ${esc(s.seal.slice(0, 16))}</small></div><p>The full list and this seal are in the log. Print the list so the seal also exists on paper.</p><button class="btn" data-act="print">Print</button>`;
@@ -113,7 +125,7 @@ function proof() {
   const c = caseOf(S.sel); if (!c) return '<div class="head"><h2>Choose a case</h2></div>';
   const p = planNow(), here = p.list.findIndex(x => x.id === c.id), top = c.why[0], fact = top && top.fact != null ? c.facts[top.fact] : null, look = S.focus || fact || (c.blocked[0] && c.facts[c.blocked[0].fact]) || c.facts[0], open = S.page || look?.page || 1;
   const marks = [...c.facts, ...c.aside.map(a => ({ ...a, grey: true })), ...c.tricks.filter(t => t.boxes)].filter(f => f.page === open && f.boxes && (!S.focus || S.focus.page !== open || f.line === S.focus.line || f === S.focus));
-  const box = f => f.boxes.map(([x0, y0, x1, y1]) => `<mark class="${f.grey ? 'grey' : ''}" style="left:${(x0 - 3) / c.size[0] * 100}%;top:${(y0 - 1) / c.size[1] * 100}%;width:${(x1 - x0 + 6) / c.size[0] * 100}%;height:${(y1 - y0 + 2) / c.size[1] * 100}%"></mark>`).join('');
+  const box = f => f.boxes.map(([x0, y0, x1, y1]) => `<mark class="${f.grey ? 'grey' : ''}${look && f.page === look.page && f.line === look.line ? ' key' : ''}" style="left:${(x0 - 3) / c.size[0] * 100}%;top:${(y0 - 1) / c.size[1] * 100}%;width:${(x1 - x0 + 6) / c.size[0] * 100}%;height:${(y1 - y0 + 2) / c.size[1] * 100}%"></mark>`).join('');
   const kind = c.kinds[open - 1], can = !S.about.live || S.about.user?.role === 'judge';
   const src = [...c.facts, ...c.aside].find(f => f.page === open), steps = [];
   if (look && look.page === open && !look.why && look.label) {
@@ -123,14 +135,15 @@ function proof() {
     else if (look.age) steps.push(`Plain code, not the AI, read the age ${look.age} from the line itself.`);
   }
   const doubt = look && !look.official && !look.why ? { in_jail: ' No office has confirmed it yet, so the clerk is asked to check with the jail.', ill_or_old: ' No paper proves it yet, so the clerk is asked to get one.' }[look.label] || ' Only one side says so.' : '';
-  const said = look && look.page === open && look.source ? `<p class="says"><b>${esc(look.source)}</b> says so.${doubt}${look.english ? `<br>In English: <b>${esc(look.english)}</b> <small>Translated by the AI, only to help. The original line counts.</small>` : ''}</p>` : '';
+  if (look && look.page === open && look.why === 'the line does not really say it') steps.push(`${look.by === 'words' ? 'A plain word search stopped at' : 'The AI Reader pointed at'} line ${look.line} of page ${look.page}.`, 'The AI Challenger doubts it. So it changes nothing until you decide.');
+  const said = look && look.page === open && look.source ? `<p class="says">${look.why === 'the line does not really say it' ? `This line is from <b>${esc(look.source)}</b>.` : `<b>${esc(look.source)}</b> says so.`}${doubt}${look.english ? `<br>In English: <b>${esc(look.english)}</b> <small>Translated by the AI, only to help. The original line counts.</small>` : ''}</p>` : '';
   const item = (f, i, cls, text) => `<button class="line ${cls}" data-look="${cls || 'fact'}:${i}"><i>${text}</i>page ${f.page}<span class="q">${esc(gist(f.text, 190))}</span>${f.why ? `<small>Set aside: ${esc(f.why)}</small>` : ''}</button>`;
   const later = p.later.find(x => x.id === c.id) || p.off.find(x => x.id === c.id);
   return `<button class="shut" data-act="shut">Back to the list</button><div class="head"><span class="flagline ${c.level}">${LEVEL[c.level]}</span><h2>${sides(c)}</h2><p>${esc(c.number)}, ${esc(c.type.toLowerCase())}, filed ${nice(c.filed, true)}. Date given before: ${c.next_date ? nice(c.next_date, true) : 'none, it was forgotten'}</p></div>
   <div class="why">${top ? esc(top.say) : c.freed_by ? `It was waiting for ${esc(c.freed_by.number)}. That was decided on ${nice(c.freed_by.date, true)}, says page ${c.freed_by.page} of ${num(c.freed_by.case)}.` : c.ready ? 'No time limit has passed and nobody in the file is being hurt by the wait.' : missing(c) + '.'}${top?.law ? `<small>The rule: <a href="${esc(top.link)}" target="_blank" rel="noopener noreferrer">${esc(top.law)}</a></small>` : ''}${top && !c.ready ? `<small>${missing(c)}. That does not stop this question from being heard.</small>` : ''}</div>
   <div class="strip" id="strip">${bigEdge(c, open)}</div>
   <div class="sheet" id="sheet"><figure><img src="pages/${c.id}-${open}.webp" width="${c.size[0]}" height="${c.size[1]}" alt="Page ${open} of the file ${esc(c.number)}">${marks.map(box).join('')}</figure></div>
-  ${said || (kind === 'scan' ? '<p class="says"><b>This page is a scanned picture.</b> The AI cannot read it, so a person has to.</p>' : src ? '' : `<p class="says">Page ${open} of ${c.pages}. The AI found nothing here that changes the list.</p>`)}
+  ${said || (kind === 'scan' ? '<p class="says"><b>This page is a scanned picture.</b> Please read it yourself.</p>' : src ? '' : `<p class="says">Page ${open} of ${c.pages}. The AI found nothing here that changes the list.</p>`)}
   ${steps.length ? `<ol class="steps">${steps.map(s => `<li>${s}</li>`).join('')}${c.look.map(l => `<li class="warn">${esc(l)}.</li>`).join('')}</ol>` : c.look.length ? `<ol class="steps">${c.look.map(l => `<li class="warn">${esc(l)}.</li>`).join('')}</ol>` : ''}
   <div class="file">${c.tricks.length ? `<h3>Trick found</h3>${c.tricks.map((t, i) => `<button class="line trick" data-look="trick:${i}"><i>${t.kind === 'hidden' ? 'Hidden text' : 'A line written to the AI'}</i>page ${t.page}<span class="q">${esc(t.text)}</span><small>It had no effect on the list. Only the judge and the registrar can see this.</small></button>`).join('')}` : ''}
   ${c.facts.length ? `<h3>What the file shows</h3>${c.facts.map((f, i) => { const o = c.overtaken.find(x => x.fact === i); return item(f, i, '', esc(f.name) + (o ? `, but ${esc(o.how)}` : '')); }).join('')}` : ''}
@@ -141,7 +154,7 @@ function proof() {
 }
 function toLine() {                                        // brings the marked line into view, a third of the way down
   const sheet = $('#sheet'), m = $('#sheet mark'), img = $('#sheet img'); if (!sheet) return;
-  const go = () => { const mk = $('#sheet mark'); sheet.scrollTop = mk ? Math.max(0, mk.offsetTop - sheet.clientHeight * .38) : 0; };
+  const go = () => { const mk = $('#sheet mark.key') || $('#sheet mark'); sheet.scrollTop = mk ? Math.max(0, mk.offsetTop - sheet.clientHeight * .38) : 0; };
   if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
 }
 
@@ -171,10 +184,10 @@ async function approve() {
 }
 
 /* ---------- drawing ---------- */
-const TABS = [['tomorrow', 'Tomorrow'], ['fix', 'Fix list'], ['cheat', 'Try to cheat'], ['year', 'One year'], ['tests', 'Tests'], ['log', 'Log'], ['files', 'All files']];
+const TABS = [['demo', 'Start here'], ['tomorrow', 'Tomorrow'], ['fix', 'Fix list'], ['cheat', 'Try to cheat'], ['year', 'One year'], ['tests', 'Tests'], ['log', 'Log'], ['files', 'All files']];
 function frame() {
   const d = court(), fixes = d.cases.filter(c => !c.ready).length, u = S.about.user;
-  $('#country').innerHTML = [['india', 'India'], ['us', 'United States']].map(([k, n]) => `<button data-country="${k}" aria-pressed="${S.country === k}">${n}</button>`).join('');
+  $('#country').innerHTML = [['india', 'India'], ['us', 'United States'], ...(S.data.mine ? [['mine', 'Your files']] : [])].map(([k, n]) => `<button data-country="${k}" aria-pressed="${S.country === k}">${n}</button>`).join('');
   $('#status').innerHTML = `<b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v8H3zM5 7V4.5a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${S.about.live ? 'Runs on this computer only' : S.about.sample ? 'Demo with sample data' : 'Public demo with saved results'}</b>${u ? `<span>${esc(u.name)}</span><button data-act="out">Sign out</button>` : ''}`;
   $('#tabs').innerHTML = TABS.filter(([k]) => (k !== 'log' || !u || u.role !== 'clerk') && !(S.about.sample && (k === 'cheat' || k === 'tests'))).map(([k, n]) => `<a href="#${k}"${S.tab === k ? ' aria-current="page"' : ''}>${n}${k === 'fix' ? `<i>${fixes}</i>` : ''}</a>`).join('');
   const nav = $('#tabs'), here = $('#tabs [aria-current]'); if (here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
@@ -210,6 +223,9 @@ document.addEventListener('click', async e => {
   else if (d.act === 'approve') approve();
   else if (d.act === 'print') print();
   else if (d.act === 'shut') { S.up = false; draw(); }
+  else if (d.act === 'eyes') $('#eyes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else if (d.act === 'peek') { select(d.id); if (d.i !== '') { S.focus = caseOf(d.id).aside[+d.i]; S.page = S.focus.page; draw(); } if (!S.up) $('#proof')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  else if (d.act === 'mark') { S.sel = d.id; S.page = S.focus = null; tap('on'); }
   else if (d.act === 'undo') { S.taps[S.country].pop(); S.last = null; draw(); }
   else if (d.act === 'reset') { S.taps[S.country] = []; S.last = null; draw(); }
   else if (d.act === 'out') { await post('api/sign-out', {}); location.reload(); }
@@ -223,15 +239,15 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', async () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h) && h !== S.tab) { S.tab = h; await before(h); draw(true); } });
 
 async function load(country) { S.data[country] ??= await get(`data/${country}.json`); }
-async function before(tab) { for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests', 'blindfold', 'cheats'], log: ['diary'] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
+async function before(tab) { if (tab === 'demo') return demoOpen(); for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests', 'blindfold', 'cheats'], log: ['diary'] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
 function signIn(err) {
   document.body.classList.add('door');
-  $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button><p class="hint">Trying the demo? The names and passwords are in the file seed_users.json.</p></form>`;
+  $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button><p class="hint">Demo sign-in: name <b>judge</b>, password <b>gavel-demo</b>.</p></form>`;
   $('.sign').addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(e.target); try { S.about.user = await post('api/sign-in', { name: f.get('name'), password: f.get('password') }); document.body.classList.remove('door'); begin(); } catch (x) { signIn(x.message); } });
   $('.sign input').focus();
 }
 async function begin() {
-  const h = location.hash.slice(1), q = new URLSearchParams(location.search); if (TABS.some(([k]) => k === h)) S.tab = h;
+  const h = location.hash.slice(1), q = new URLSearchParams(location.search); if (TABS.some(([k]) => k === h)) S.tab = h; else if (q.get('case')) S.tab = 'tomorrow';
   if (q.get('country') === 'us') S.country = 'us';
   await load(S.country); await before(S.tab); if (q.get('case')) S.sel = q.get('case'); draw();
 }

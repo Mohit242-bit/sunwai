@@ -42,5 +42,5 @@ if __name__ == "__main__":
     for k in ("missed", "false"):
         print(k.upper()); [print("  ", x["case"], "p", x["page"], x["label"], "|", x["line"][:120]) for x in r[k]]
     if not practice:
-        r["practice"] = {k: v for k, v in exam(score.PRACTICE).items() if k in ("files", "facts", "ways")}
-        json.dump(r, open(os.path.join(night.ROOT, "results", "tests.json"), "w"), ensure_ascii=False, indent=1)
+        shown = ("files", "pages", "facts", "traps", "by_kind", "seconds_a_page", "cases", "right_place")   # what the Tests screen shows
+        json.dump({**{k: r[k] for k in shown}, "ways": {"all": {"found": r["ways"]["all"]["found"]}}}, open(os.path.join(night.ROOT, "results", "tests.json"), "w"), ensure_ascii=False, indent=1)

@@ -4,7 +4,7 @@ import hashlib, hmac, json, os, re, secrets, sys, time
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 
-import ai, clocks, night, planner, state, tricks
+import ai, clocks, night, planner, state, tricks, upload
 from log import Log, first_broken
 from pages import from_text, picture
 
@@ -35,6 +35,9 @@ def who(request, need="see"):
 
 
 def current(country):
+    if country == "mine":                                   # the files somebody handed in on the screen
+        if not upload.job.result: raise HTTPException(404, "No files have been read yet")
+        return upload.job.result
     if country not in ("india", "us"): raise HTTPException(404)
     if country not in STATES: STATES[country] = state.load(country)
     return STATES[country]
@@ -65,7 +68,7 @@ def about(request: Request):
 @app.get("/data/{name}.json")
 def data(name: str, request: Request):
     u = who(request)
-    if name in ("india", "us"):
+    if name in ("india", "us", "mine"):
         s = current(name)
         if u["role"] not in CAN["tricks"]: s = {**s, "cases": [{**c, "tricks": []} for c in s["cases"]]}
         return s
@@ -79,11 +82,48 @@ def data(name: str, request: Request):
 @app.get("/pages/{case}-{page}.webp")
 def page(case: str, page: int, request: Request):
     who(request); r = night.register().get(case)
-    if not r or not 1 <= page <= int(r["pages"]): raise HTTPException(404)
+    mine = upload.job.paths.get(case)
+    if mine: count = next((c["pages"] for c in (upload.job.result or {}).get("cases", []) if c["id"] == case), 0)
+    else: count = int(r["pages"]) if r else 0
+    if not 1 <= page <= count: raise HTTPException(404)
     if (case, page) not in PICTURES:
         if len(PICTURES) > 60: PICTURES.pop(next(iter(PICTURES)))
-        PICTURES[case, page] = picture(os.path.join(night.COURT, r["file"]), page)
+        PICTURES[case, page] = picture(mine or os.path.join(night.COURT, r["file"]), page)
     return Response(PICTURES[case, page], media_type="image/png")
+
+
+@app.post("/api/demo/clear")
+def demo_clear(request: Request):
+    who(request, "fix")
+    try: upload.job.clear()
+    except ValueError as e: raise HTTPException(409, str(e))
+    for key in [k for k in PICTURES if str(k[0]).startswith("u")]: PICTURES.pop(key)
+    return {}
+
+
+@app.post("/api/demo/file")
+async def demo_file(name: str, request: Request):
+    """One dropped file, sent as it is. It stays on this computer."""
+    who(request, "fix")
+    if int(request.headers.get("content-length") or 0) > upload.MOST_BYTES: raise HTTPException(413, "These files are too big")
+    try: upload.job.add(name[:200], await request.body())
+    except ValueError as e: raise HTTPException(400, str(e))
+    return {}
+
+
+@app.post("/api/demo/start")
+def demo_start(body: dict, request: Request):
+    u = who(request, "fix")
+    try: upload.job.start("us" if body.get("country") == "us" else "india", bool(body.get("again")))
+    except ValueError as e: raise HTTPException(400, str(e))
+    diary.add(u["name"], u["role"], "Case files handed in", dict(to=f"{upload.job.status['cases']} cases"))
+    return {}
+
+
+@app.get("/api/demo/status")
+def demo_status(request: Request):
+    who(request)
+    return upload.job.status
 
 
 @app.post("/api/approve")

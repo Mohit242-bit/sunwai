@@ -28,9 +28,9 @@ def all_pages():
     with Pool(min(4, os.cpu_count() or 1)) as pool: return dict(zip(reg, pool.map(_open, [os.path.join(night.COURT, r["file"]) for r in reg.values()])))
 
 
-def open_case(r, pages, rows, extra=None, jail_types=()):
+def open_case(r, pages, rows, extra=None, jail_types=(), country=None):
     """One case: the register's row, the pages, and the lines the AI pointed at."""
-    us, d = country_of(r["id"]) == "us", lambda x: date.fromisoformat(x) if x else None
+    us, d = (country or country_of(r["id"])) == "us", lambda x: date.fromisoformat(x) if x else None
     c = dict(id=r["id"], number=r["number"], type=r["type"], sides=[r["side_1"], r["side_2"]], filed=d(r["filed"]), next_date=d(r["next_date"]), purpose=r["purpose"],
              charges=[x for x in r["charges"].split("; ") if x], pages=len(pages), kinds=[p.kind for p in pages], size=[pages[0].width, pages[0].height], facts=[], aside=[], tricks=[], unsure=[])
     for p in pages:
@@ -69,11 +69,13 @@ def rows_from_answer_sheet(case, pages):
                 if len(a) > 9 and (a in b or b in a): yield dict(page=f["page"], n=l.n, label=f.get("label", "in_jail"), verdict="right" if kind == "facts" else "other_person"); break
 
 
-def build(country, rows=None, extra=None, tonight=TONIGHT, steps=None, more_pages=None):
-    """-> everything the screen shows for one country. rows = {case id: [lines the AI pointed at]}"""
-    reg, pages, rules = night.register(), all_pages(), clocks.load_rules(country)
+def build(country, rows=None, extra=None, tonight=TONIGHT, steps=None, more_pages=None, reg=None, pages=None):
+    """-> everything the screen shows for one court. rows = {case id: [lines the AI pointed at]}
+    reg and pages are only given for files somebody handed in; otherwise it is this country's own court."""
+    if reg is None: reg, pages = {i: r for i, r in night.register().items() if country_of(i) == country}, all_pages()
+    rules = clocks.load_rules(country)
     pages = {i: p + (more_pages or {}).get(i, []) for i, p in pages.items()}
-    cases = [open_case(r, pages[i], (rows or {}).get(i, []), extra, rules["jail_types"]) for i, r in reg.items() if country_of(i) == country]
+    cases = [open_case(r, pages[i], (rows or {}).get(i, []), extra, rules["jail_types"], country) for i, r in reg.items()]
     decided = clocks.decisions(cases)
     for c in cases:
         clocks.weigh(c, decided, rules, tonight); s = c.pop("state"); ref = lambda f: f["i"] if f else None
@@ -82,7 +84,7 @@ def build(country, rows=None, extra=None, tonight=TONIGHT, steps=None, more_page
         c["blocked"] = [{**b, "fact": ref(b["fact"])} for b in c["blocked"]]
         c["freed_by"] = dict(number=s["freed"]["number"], fact=ref(s["freed"]["fact"]), **{k: s["freed"]["by"][k] for k in ("case", "page", "text", "date")}) if s["freed"] else None
         c["overtaken"] = [dict(fact=ref(a), how=how, by=ref(b)) for a, how, b in s["gone"]]
-        c["look"] = [f"Page {n} is a scanned picture. The AI cannot read it" for n in c["scans"]] + s["look"] + c.pop("unsure")
+        c["look"] = [f"Page {n} is a scanned picture: please look at it yourself" for n in c["scans"]] + s["look"] + c.pop("unsure")
         if c["id"] in (steps or {}): c["fix"] = dict(zip(("step", "who"), steps[c["id"]]))          # the Clerk Helper's pick
         c["notes"] = [dict(say=t["say"], law=t["law"], link=t["link"]) for t in c["notes"] if t["level"] == "note"]
     keep = ("country", "court", "room", "minutes_a_day", "free_minutes_on_later_days", "closed", "soon_days", "old_case_years", "old_case_share", "harm_speed", "notice_days", "push_minutes", "hearings", "day_starts", "lunch")

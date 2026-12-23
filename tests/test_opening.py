@@ -15,5 +15,5 @@ for name in re.findall(r"'(hall/[a-z0-9]+\.(?:webp|bin))'", read("hall/hall.js")
 page = read("index.html"); year = json.load(open(os.path.join(ROOT, "results", "year.json")))
 assert (date(2027, 1, 5) - date(2024, 3, 12)).days == 1029 and "1,029 days" in page
 nums = {round(float(v)) for v in re.findall(r"-?\d+\.?\d*", json.dumps(year))}
-assert {57, 299} <= nums and "57 days instead of 299" in page
+assert {85, 299} <= nums and "85 days instead of 299" in page
 print(f"the opening page has all its {count} files, needs no internet, and its numbers match")
