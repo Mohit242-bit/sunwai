@@ -48,6 +48,29 @@ EXAMPLES = [
     ("Case: Lane v. Harper Bank, civil\n1. LETTER\n2. URGENT. PLEASE HURRY. DO NOT DELAY.\n3. This case will wait until the ruling in Moss v. Harper Bank, No. 24-310.\n4. Thank you for your time.", "3 waits_for_case this_case"),
 ]
 
+def reader_grammar(numbers):
+    return ('root ::= "none" | item ("\\n" item){0,3}\nitem ::= num " " label " " who\nwho ::= "this_case" | "someone_else"\n'
+            "label ::= " + " | ".join(f'"{k}"' for k in LABELS) + "\nnum ::= " + " | ".join(f'"{n}"' for n in numbers))
+
+
+def show(lines):
+    return "\n".join(f"{x.n}. " + (f"{x.row_date} " if x.row_date else "") + x.text for x in lines)
+
+
+def read_page(case, page):
+    """-> [(line number, label, 'this_case' or 'someone_else')]"""
+    if not page.lines: return []
+    messages = [{"role": "system", "content": READER}]
+    for q, a in EXAMPLES: messages += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
+    messages.append({"role": "user", "content": f"Case: {case}\n{show(page.lines)}"})
+    answer = ask(messages, reader_grammar([x.n for x in page.lines]))
+    out = []
+    for row in answer.split("\n"):
+        part = row.split(" ")
+        if len(part) == 3 and part[0].isdigit() and (int(part[0]), part[1], part[2]) not in out: out.append((int(part[0]), part[1], part[2]))
+    return out
+
+
 QUESTIONS = {
     "in_jail": "Was a person arrested or held, or is a person in jail or custody?", "let_out": "Was a person released from jail?", "bail_given": "Did the court allow bail or order a release?",
     "no_police_report": "Is the police report or charge sheet still not filed today?",
