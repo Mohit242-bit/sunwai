@@ -46,7 +46,7 @@ clocks:
     minutes: 15
     hearing: Review of time already spent in jail
     short: In jail {passed} days. The longest sentence for this charge is {longest}.
-    say: In jail for {passed} days without a verdict. The longest sentence for this charge is {longest}, and the law asks for a review at half of it, {limit} days.
+    say: In jail for {passed} days without a verdict. The longest sentence for this charge is {longest}. At half of it, {limit} days, the law says bail, unless the court writes down why not.
     law: BNSS 479
     link: https://blog.ipleaders.in/maximum-detention-of-an-undertrial-and-release-section-479-bnss/
 
@@ -87,7 +87,7 @@ clocks:
     minutes: 30
     hearing: Child's evidence, first thing in the morning
     short: A child has waited {passed} days to give evidence. The target is {limit}.
-    say: The child's evidence should be recorded within {limit} days. It has been {passed}.
+    say: The child's evidence should be recorded within {limit} days of the court taking up the case. It was filed {passed} days ago.
     law: POCSO 35(1)
     link: https://lawgist.in/protection-of-children-from-sexual-offences-act/35
 

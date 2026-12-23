@@ -95,7 +95,7 @@ async def approve(request: Request):
     number = {c["id"]: c["number"] for c in s["cases"]}
     for t in taps: diary.add(u["name"], u["role"], {"not_urgent": "Marked not urgent", "urgent": "Marked urgent", "on": "Put on the list", "off": "Taken off the list", "place": "Moved on the list"}[t["do"]], dict(case=number[t["case"]], **({"why": t["why"]} if t.get("why") else {})))
     pay = planner.who_pays(base, p)
-    e = diary.add(u["name"], u["role"], "List approved", dict(court=s["court"], day=p["day"], list=[c["number"] for c in p["list"]], minutes=p["used"], waits_longer=[dict(case=number[m["case"]], days=m["days"]) for m in pay["later"]]))
+    e = diary.add(u["name"], u["role"], "List approved", dict(court=s["rules"]["court"], day=p["day"], list=[c["number"] for c in p["list"]], minutes=p["used"], waits_longer=[dict(case=number[m["case"]], days=m["days"]) for m in pay["later"]]))
     return dict(seal=e["seal"], n=e["n"], day=p["day"])
 
 

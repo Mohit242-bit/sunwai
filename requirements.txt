@@ -5,4 +5,4 @@ PyYAML>=6.0
 Pillow>=10.0
 
 # Only to make the files again (court/make_files.py): pycairo, PyGObject and numpy, from your system's packages.
-# Only for the research scripts: scipy. Only for tests/test_planner_twins.py: Node.js.
+# Only for the research scripts: scipy. Only for the tests: httpx (test_server.py) and Node.js (test_planner_twins.py).

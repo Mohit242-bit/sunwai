@@ -12,6 +12,7 @@ from pages import read_pdf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COURT, WORK = os.path.join(ROOT, "court"), os.path.join(ROOT, "work")
 STORE = os.path.join(WORK, "answers.jsonl")
+SHIPPED = os.path.join(ROOT, "results", "answers.jsonl")      # our laptop's answers, so anyone can rebuild and test without the AI
 
 
 def register():
@@ -23,8 +24,9 @@ class Store:
     def __init__(s, path=STORE):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         s.path, s.seen = path, {}
-        if os.path.exists(path):
-            for row in open(path):
+        for name in ([SHIPPED] if path == STORE else []) + [path]:
+            if not os.path.exists(name): continue
+            for row in open(name):
                 try: r = json.loads(row); s.seen[r["key"]] = r
                 except ValueError: pass                     # half a line, if the power went off
     def get(s, key, work, note):

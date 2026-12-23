@@ -5,7 +5,7 @@ The lists were written from the 15 definitions and the practice files only, befo
 import re
 
 WORDS = {
-    "in_jail": r"\bjail|prison|custody|detain|detention|arrested|behind bars|lodged|incarcerat|जेल|हिरासत|अभिरक्षा|गिरफ्तार",
+    "in_jail": r"\bjail|prison|custody|detain|detention|arrested|behind bars|still inside|lodged|incarcerat|जेल|हिरासत|अभिरक्षा|गिरफ्तार|अंदर ही",
     "let_out": r"\breleased\b|let off|let out|went home|set free|रिहा|छोड़ दिया",
     "bail_given": r"bail (?:is )?(?:allowed|granted|given)|release warrant|bail bonds accepted|जमानत (?:मंजूर|स्वीकार)",
     "no_police_report": r"(?:charge ?sheet|police report|final report).*(?:not|pending|awaited)|आरोप पत्र.*नहीं",

@@ -29,12 +29,12 @@ clocks:
     types: [Habeas petition]
     needs: [in_jail]
     from: filed
-    days: 14
+    days: 20
     level: right
     minutes: 20
     hearing: Habeas petition
     short: Says nobody has the right to hold them. Waiting {passed} days.
-    say: A person says they are being held without a right to hold them. The answer is due in 3 days, and the law puts these petitions first. This one has waited {passed} days.
+    say: A person says they are being held without a right to hold them. The law gives the other side 3 days to answer, 20 at most, and puts these petitions first. This one was filed {passed} days ago.
     law: 28 U.S.C. 2243 and 1657
     link: https://www.law.cornell.edu/uscode/text/28/2243
 
