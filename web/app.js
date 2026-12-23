@@ -237,5 +237,5 @@ async function begin() {
 }
 (async () => {
   try { S.about = await get('data/about.json'); if (S.about.live && !S.about.user) return signIn(); await begin(); }
-  catch (e) { $('#main').innerHTML = `<p class="loading">The files could not be opened. ${esc(e.message)}</p>`; }
+  catch (e) { $('#main').innerHTML = `<div class="loading"><p>${e.status === 404 ? 'The AI has not read the files on this computer yet. Run <b>python3 engine/night.py</b>, then open this page again.' : 'The files could not be opened. Check that the Sunwai server is running, then try again.'}</p><p><a class="btn" href="court.html">Try again</a> <a class="btn" href="./">Opening page</a></p></div>`; }
 })();

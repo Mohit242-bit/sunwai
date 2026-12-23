@@ -18,6 +18,8 @@ def small(job):
 
 
 if __name__ == "__main__":
+    for c in ("india", "us"):
+        if not os.path.exists(os.path.join(ROOT, "results", c + ".json")) and "--few" not in sys.argv: sys.exit("The AI has not read the files yet. Run engine/night.py first.")
     shutil.rmtree(SITE, ignore_errors=True); shutil.copytree(os.path.join(ROOT, "web"), SITE)
     for d in ("data", "pages", "tricks"): os.makedirs(os.path.join(SITE, d))
     open(os.path.join(SITE, ".nojekyll"), "w").close()
