@@ -3,25 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunwai court list</title>
-<meta name="description" content="A private AI for judges. It reads every case file, finds the line that matters, and shows which case should be heard first and why.">
+<title>Sunwai: the court list that hears the right case first</title>
+<meta name="description" content="A local AI for judges. It reads every waiting case file and shows who cannot wait, with the line that proves it.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/NotoSerifDisplay-CondensedBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hall/hall.css">
 </head>
 <body>
-<header class="cover">
-  <a class="brand" href="#tomorrow"><b>Sunwai</b><span>The court list that hears the right case first</span></a>
-  <div class="country" id="country" role="group" aria-label="Country"></div>
-  <p class="status" id="status"></p>
-</header>
-<div class="tape" aria-hidden="true"><svg viewBox="0 0 120 56" width="120" height="56"><path d="M60 28C38 2 6 6 10 26s34 14 50 2c-14 18-26 22-34 26M60 28c22-26 54-22 50-2s-34 14-50 2c14 18 26 22 34 26" fill="none" stroke="#7d1713" stroke-width="13" stroke-linejoin="round"/><path d="M60 28C38 2 6 6 10 26s34 14 50 2c-14 18-26 22-34 26M60 28c22-26 54-22 50-2s-34 14-50 2c14 18 26 22 34 26" fill="none" stroke="#b3261e" stroke-width="9" stroke-linejoin="round"/><rect x="49" y="17" width="22" height="22" rx="5" fill="#a11f19" stroke="#7d1713" stroke-width="2"/></svg></div>
-<nav class="tabs" id="tabs" aria-label="Pages"></nav>
-<main id="main" tabindex="-1"><p class="loading">Opening the files…</p></main>
-<div id="bar" class="bar" aria-live="polite" hidden></div>
-<footer id="foot"></footer>
-<script src="planner.js"></script>
-<script src="app.js"></script>
-<script src="more.js"></script>
+<canvas id="hall" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<header class="top"><a class="name" href="#start">Sunwai</a><a class="btn" href="court.html">Open the court</a></header>
+<div class="thread" aria-hidden="true"><i></i></div>
+<main>
+  <section class="scene hero" id="start" data-tall="130">
+    <div class="say">
+      <h1 aria-label="Sunwai"><span aria-hidden="true">Sun</span><span aria-hidden="true">wai</span></h1>
+      <div class="foot"><p class="big">The court list that hears the right case first.</p><p>An AI for judges. It reads every waiting file on the court’s own computer and shows who cannot wait. <a href="#pile" class="down">Scroll to walk in</a></p></div>
+    </div>
+  </section>
+  <section class="scene" id="pile" data-tall="170">
+    <div class="say"><h2>60 million cases are waiting in India.</h2><p>Courts mostly go by date. The reason one case cannot wait can be a single line, deep inside a file nobody has time to open.</p></div>
+  </section>
+  <section class="scene" id="page" data-tall="230">
+    <div class="say"><h2>It was on page 37.</h2><p>This man has been in jail for 1,029 days. The longest sentence for his charge is 3 years. His next date was six weeks away.</p><p class="note">The file is made up, like every file here. The problem is real.</p></div>
+  </section>
+  <section class="scene" id="list" data-tall="190">
+    <div class="say"><h2>Those who cannot wait go first.</h2><p>The AI points at the line. Plain code checks the date and the law. The judge decides.</p>
+      <ul class="flags"><li><i class="r"></i>A legal time limit has passed</li><li><i class="o"></i>Someone is hurt by waiting</li></ul>
+      <p class="note">In our one-year simulation, a person in jail got a useful hearing after 57 days instead of 299.</p></div>
+  </section>
+  <section class="scene end" id="morning" data-tall="230">
+    <div class="say"><h2>Now she can see.</h2><p>In 2024 India’s Supreme Court unveiled a Lady Justice with open eyes. Sunwai shows her which file to open first.</p><p class="go"><a class="btn main" href="court.html">Open the court</a><a href="court.html#tests">See the tests</a></p>
+      <p class="note">A student project for ForgeHacks, December 2026. Every person and file is made up.</p></div>
+  </section>
+</main>
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+<script src="hall/hall.js" type="module"></script>
 </body>
 </html>

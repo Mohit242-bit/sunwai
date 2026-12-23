@@ -178,7 +178,7 @@ function frame() {
   $('#status').innerHTML = `<b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v8H3zM5 7V4.5a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${S.about.live ? 'Runs on this computer only' : 'Public demo with saved results'}</b>${u ? `<span>${esc(u.name)}</span><button data-act="out">Sign out</button>` : ''}`;
   $('#tabs').innerHTML = TABS.filter(([k]) => k !== 'log' || !u || u.role !== 'clerk').map(([k, n]) => `<a href="#${k}"${S.tab === k ? ' aria-current="page"' : ''}>${n}${k === 'fix' ? `<i>${fixes}</i>` : ''}</a>`).join('');
   const nav = $('#tabs'), here = $('#tabs [aria-current]'); if (here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
-  $('#foot').innerHTML = `<p><b>Every file here is made up. No real person, no real case.</b> Sunwai suggests an order and shows its proof. The judge decides. It never suggests bail, a punishment or a winner, and no person ever gets a score.${S.about.live ? '' : ' This public page has no server: the files were read by the AI on a laptop beforehand, and nothing you do here is sent anywhere.'}</p>`;
+  $('#foot').innerHTML = `<p><b>Every file here is made up. No real person, no real case.</b> Sunwai suggests an order and shows its proof. The judge decides. It never suggests bail, a punishment or a winner, and no person ever gets a score. <a href="./">Opening page</a>${S.about.live ? '' : ' This public page has no server: the files were read by the AI on a laptop beforehand, and nothing you do here is sent anywhere.'}</p>`;
 }
 function draw(moveFocus) {
   if (!court()) return;
@@ -225,8 +225,9 @@ addEventListener('hashchange', async () => { const h = location.hash.slice(1); i
 async function load(country) { S.data[country] ??= await get(`data/${country}.json`); }
 async function before(tab) { for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests', 'blindfold', 'cheats'], log: ['diary'] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
 function signIn(err) {
-  $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button></form>`;
-  $('.sign').addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(e.target); try { S.about.user = await post('api/sign-in', { name: f.get('name'), password: f.get('password') }); begin(); } catch (x) { signIn(x.message); } });
+  document.body.classList.add('door');
+  $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button><p class="hint">Trying the demo? The names and passwords are in the file seed_users.json.</p></form>`;
+  $('.sign').addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(e.target); try { S.about.user = await post('api/sign-in', { name: f.get('name'), password: f.get('password') }); document.body.classList.remove('door'); begin(); } catch (x) { signIn(x.message); } });
   $('.sign input').focus();
 }
 async function begin() {

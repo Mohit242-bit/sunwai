@@ -53,7 +53,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 python3 engine/server.py 8000
 ```
 
-Open http://127.0.0.1:8000 and sign in with a name from `seed_users.json` (demo accounts, this computer only).
+Open http://127.0.0.1:8000, scroll through the hall, press **Open the court** and sign in with a name from `seed_users.json` (demo accounts, this computer only).
 
 To run the AI yourself (one download of about 2.7 GB, then no internet):
 
@@ -92,7 +92,8 @@ python3 engine/night.py
 | `engine/` | Reading, proof, clocks, planner, log, local web server |
 | `rules/` | Time limits for India and the US, as two small files |
 | `court/` | The made-up court: files, answer sheet, trick letters |
-| `web/` | The judge's screen (no framework, no build step) |
+| `web/` | The 3D opening page (`index.html`, `hall/`) and the judge's screen (`court.html`). No framework, no build step |
+| `tools/` | Makes the diagram, the public demo, the statue and the still pictures |
 | `tests/` | Checks and the exam on unseen files |
 | `research/` | The real-data checks and the one-year simulation |
 | `results/` | What the screen opens |
@@ -102,6 +103,7 @@ python3 engine/night.py
 - Bail order dates: [Indian High Court Judgments](https://registry.opendata.aws/indian-high-court-judgments/), AWS Open Data (CC BY 4.0). Only dates and outcomes, no names.
 - Hearing data: [PUCAR court scheduling data](https://github.com/Poojahprabhu/foss-scheduling-hackathon) (MIT, see `research/data/LICENSE-PUCAR.txt`).
 - Pending case numbers: Know More India, from National Judicial Data Grid data (CC BY 4.0).
+- Opening page: [three.js](https://threejs.org) (MIT) and [GSAP](https://gsap.com) (GreenSock's free "no charge" licence, not MIT), both kept in `web/lib/`. Lady Justice and the whole hall are our own work: she is sculpted in maths in `tools/statue/justice.glsl`. A computer without 3D, or a person who asks for less motion, gets still pictures instead.
 - Fonts: Noto (SIL Open Font License, see `web/fonts/OFL.txt`).
 - Built from 22 to 27 December 2026. Claude Code was used as a coding assistant.
 - Code: MIT (see `LICENSE`).

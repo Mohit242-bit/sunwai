@@ -1,0 +1,65 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#222}canvas{display:block}</style><canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('webgl2', {preserveDrawingBuffer: true}); g.getExtension('EXT_color_buffer_float');
+const VS = `#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0,1);}`;
+let SDF;
+function program(fs) {
+  const p = g.createProgram();
+  for (const [t, s] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, fs]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(h)); g.attachShader(p, h); }
+  g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); g.useProgram(p); return p;
+}
+const HEADER = () => `#version 300 es
+precision highp float;precision highp sampler2D;out vec4 o;
+${SDF}
+uniform int part;
+float map(vec3 p){float d=part==1?head(p):part==0?body(p):min(body(p),head(p));return d;}
+vec3 nor(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e));}
+float occ(vec3 p,vec3 n){float a=0.,w=0.;for(int i=1;i<=9;i++){float h=.0035*float(i*i);float s=1./(1.+float(i)*.35);a+=s*clamp(map(p+n*h)/h,0.,1.);w+=s;}return a/w;}`;
+window.ready = (async () => { SDF = await (await fetch('justice.glsl?' + Math.random())).text(); return true; })();
+window.look = async (o) => {                  // ray-march preview: {w,h,yaw,pitch,dist,at,fov,part}
+  await ready; c.width = o.w; c.height = o.h; g.viewport(0, 0, o.w, o.h);
+  const p = program(HEADER() + `
+uniform vec2 size;uniform vec3 eye,at;uniform float fov;
+float shade(vec3 p,vec3 l){float t=.012,r=1.;for(int i=0;i<34;i++){float d=map(p+l*t);r=min(r,9.*d/t);t+=clamp(d,.006,.06);if(d<.0004||t>1.4)break;}return clamp(r,0.,1.);}
+void main(){vec2 u=(gl_FragCoord.xy*2.-size)/size.y;vec3 f=normalize(at-eye),r=normalize(cross(f,vec3(0,1,0))),v=cross(r,f);vec3 d=normalize(f*fov+u.x*r+u.y*v);
+ float t=0.;bool hit=false;for(int i=0;i<260;i++){float s=map(eye+d*t);if(s<.0003*t){hit=true;break;}t+=s*.62;if(t>9.)break;}
+ vec3 col=mix(vec3(.055,.075,.066),vec3(.10,.13,.115),gl_FragCoord.y/size.y);
+ if(hit){vec3 p=eye+d*t,n=nor(p,.0006);vec3 l=normalize(vec3(-.55,.75,.55)),b=normalize(vec3(.8,.3,-.55));float a=occ(p,n);
+  col=vec3(.86,.84,.80)*(1.35*max(dot(n,l),0.)*shade(p+n*.002,l)*vec3(1.,.96,.9)+.42*a*a*vec3(.62,.72,.70)*(.6+.4*n.y)+.55*pow(max(dot(n,b),0.),1.5)*a*vec3(.7,.85,.9));}
+ o=vec4(pow(col/(1.+col*.35),vec3(1./2.2)),1.);}`);
+  const u = n => g.getUniformLocation(p, n), at = o.at || [0, .9, 0], y = o.yaw || 0, x = o.pitch || 0, D = o.dist || 4;
+  g.uniform1i(u('part'), o.part ?? 2); g.uniform2f(u('size'), o.w, o.h); g.uniform3fv(u('at'), at); g.uniform1f(u('fov'), o.fov || 3.2);
+  g.uniform3f(u('eye'), at[0] + D * Math.sin(y) * Math.cos(x), at[1] + D * Math.sin(x), at[2] + D * Math.cos(y) * Math.cos(x));
+  g.drawArrays(g.TRIANGLES, 0, 3); const e = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, e); return g.getError();
+};
+
+function target(w, h, fmt) { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texStorage2D(g.TEXTURE_2D, 1, fmt, w, h); const f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); g.viewport(0, 0, w, h); return f; }
+function b64(a) { const b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(s); }
+// four slices of the solid at a time, so python can wrap a surface round it
+window.slices = async (part, lo, step, nx, ny, z0) => {
+  await ready; if (window.key !== 'S' + part + nx + ny) { window.key = 'S' + part + nx + ny; target(nx, ny, g.RGBA32F); window.prog = program(HEADER() + `uniform vec3 lo;uniform float step_,z0;void main(){vec3 p=lo+vec3(floor(gl_FragCoord.xy),z0)*step_;vec3 k=vec3(0,0,step_);o=vec4(map(p),map(p+k),map(p+2.*k),map(p+3.*k));}`); }
+  const u = n => g.getUniformLocation(prog, n); g.uniform1i(u('part'), part); g.uniform3fv(u('lo'), lo); g.uniform1f(u('step_'), step); g.uniform1f(u('z0'), z0);
+  g.drawArrays(g.TRIANGLES, 0, 3); const a = new Float32Array(nx * ny * 4); g.readPixels(0, 0, nx, ny, g.RGBA, g.FLOAT, a); return b64(a);
+};
+// pulls every corner onto the true surface, then measures its direction and how hidden it is
+window.finish = async (part, data, count) => {
+  await ready; window.key = ''; const W = 512, H = Math.ceil(count / W), bin = Uint8Array.from(atob(data), x => x.charCodeAt(0)), src = new Float32Array(W * H * 4); src.set(new Float32Array(bin.buffer));
+  const t = g.createTexture(); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA32F, W, H, 0, g.RGBA, g.FLOAT, src); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST); g.activeTexture(g.TEXTURE0);
+  target(W, H, g.RGBA32F); const out = [];
+  for (const mode of [0, 1]) {
+    const p = program(HEADER() + `uniform sampler2D src;uniform int mode;uniform float lim;float whole(vec3 p){return min(body(p),head(p));}
+void main(){vec4 s=texelFetch(src,ivec2(gl_FragCoord.xy),0);vec3 p=s.xyz,q=p;for(int i=0;i<4;i++){float d=map(p);p-=nor(p,.0008)*d*.7;}if(length(p-q)>lim)p=q;vec3 n=nor(p,mode==1?s.w:.001);
+if(mode==0){o=vec4(p,1);return;}float a=0.,w=0.;for(int i=1;i<=9;i++){float h=.0035*float(i*i),k=1./(1.+float(i)*.35);a+=k*clamp(whole(p+n*h)/h,0.,1.);w+=k;}o=vec4(n,a/w);}`);
+    const u = n => g.getUniformLocation(p, n); g.uniform1i(u('part'), part); g.uniform1i(u('src'), 1); g.uniform1i(u('mode'), mode); g.uniform1f(u('lim'), part ? .002 : .004);
+    g.drawArrays(g.TRIANGLES, 0, 3); const a = new Float32Array(W * H * 4); g.readPixels(0, 0, W, H, g.RGBA, g.FLOAT, a); out.push(b64(a.subarray(0, count * 4)));
+  }
+  return out;
+};
+// how far the face and hair stand out at eye level, for the cloth that covers the eyes
+window.girth = async (angles, levels, lo, hi) => {
+  await ready; window.key = ''; target(angles, levels, g.RGBA32F); const p = program(HEADER() + `uniform vec2 n,y;void main(){vec2 k=floor(gl_FragCoord.xy);float a=k.x/n.x*6.2831853,h=mix(y.x,y.y,k.y/(n.y-1.)),r=1.7;vec2 d=vec2(sin(a),cos(a));
+for(int i=0;i<160;i++){vec3 q=vec3(d.x*r,h,d.y*r-.1)/9.6;q.xz=q.xz*rot(-.10);q.yz=q.yz*rot(.13);r-=head(q+HEAD)*9.6*.5;}o=vec4(r);}`);
+  const u = n => g.getUniformLocation(p, n); g.uniform2f(u('n'), angles, levels); g.uniform2f(u('y'), lo, hi); g.drawArrays(g.TRIANGLES, 0, 3); const a = new Float32Array(angles * levels * 4); g.readPixels(0, 0, angles, levels, g.RGBA, g.FLOAT, a); return Array.from(a).filter((v, i) => i % 4 === 0);
+};
+</script>
