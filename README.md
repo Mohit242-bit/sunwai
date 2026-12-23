@@ -4,7 +4,7 @@ Courts mostly hear cases by date, not by need. **Sunwai is a local AI for judges
 
 *Sunwai* is the Hindi word for a court hearing. It also means being heard.
 
-ForgeHacks December 2026, track: **AI for Social Good**.
+ForgeHacks December 2026, track: **AI for Social Good**. Sunwai is an early warning system for the people a long queue hides: someone in jail, a woman asking for protection, a child waiting to give evidence, a family about to lose its home, an old or ill person.
 
 ![How Sunwai works](pictures/how_it_works.png)
 
@@ -68,7 +68,7 @@ python3 engine/night.py
 ## What the AI is
 
 - **Model:** Qwen3.5 4B, 4-bit (Apache 2.0), run by [llama.cpp](https://github.com/ggml-org/llama.cpp) on a laptop processor. No graphics card needed.
-- **Four jobs:** Reader, Challenger, Clerk Helper, Translator (Hindi to English, only to help; the original line stays the proof).
+- **Four AI agents, one job each:** the Reader finds lines, the Challenger tries to prove the Reader wrong, the Clerk Helper picks the next step from a fixed list, and the Translator puts Hindi into English (only to help; the original line stays the proof).
 - **Plain code** does the proof check, the dates, the legal clocks and the planner.
 
 ## Test results
