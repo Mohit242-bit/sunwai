@@ -1,0 +1,1057 @@
+{"key": "ecfbbad353ae885cef00", "answer": [[11, "bail_given", "this_case"]], "seconds": 82.87, "job": "read", "case": "IN-02", "page": 4}
+{"key": "c8eb44f605e0e3ced7e9", "answer": "right", "seconds": 84.83, "job": "check", "case": "IN-02", "page": 4}
+{"key": "414a2615b0404911f8c0", "answer": [], "seconds": 179.45, "job": "read", "case": "IN-02", "page": 5}
+{"key": "f5538d164d4579be94b9", "answer": [], "seconds": 29.45, "job": "read", "case": "IN-02", "page": 6}
+{"key": "f7daaeb114b949500a1c", "answer": [], "seconds": 28.11, "job": "read", "case": "IN-02", "page": 7}
+{"key": "751bc59d00b180c2abcd", "answer": [], "seconds": 21.79, "job": "read", "case": "IN-02", "page": 8}
+{"key": "aff972b25239fc2f5d5d", "answer": [], "seconds": 24.29, "job": "read", "case": "IN-05", "page": 2}
+{"key": "63f48cf57dbdd6f81e3e", "answer": [], "seconds": 28.78, "job": "read", "case": "IN-05", "page": 3}
+{"key": "724f7353db1c311eb411", "answer": [], "seconds": 23.32, "job": "read", "case": "IN-05", "page": 5}
+{"key": "0e7f73cee013ecc78602", "answer": [[4, "bail_given", "this_case"], [5, "let_out", "this_case"]], "seconds": 23.07, "job": "read", "case": "IN-05", "page": 7}
+{"key": "42f8a213156e42c8d57a", "answer": "right", "seconds": 9.14, "job": "check", "case": "IN-05", "page": 7}
+{"key": "b849500d0fe99130ac26", "answer": "right", "seconds": 18.35, "job": "check", "case": "IN-05", "page": 7}
+{"key": "5398ca1be90cec0296d6", "answer": [[15, "has_come", "this_case"]], "seconds": 26.39, "job": "read", "case": "IN-05", "page": 8}
+{"key": "4bb7db27bbc09cad4cc2", "answer": "right", "seconds": 9.66, "job": "check", "case": "IN-05", "page": 8}
+{"key": "be803b2f6e1fac7f54f8", "answer": [], "seconds": 30.65, "job": "read", "case": "IN-08", "page": 2}
+{"key": "436c1a845a662355a286", "answer": [[7, "let_out", "someone_else"]], "seconds": 29.47, "job": "read", "case": "IN-08", "page": 3}
+{"key": "52f84e2360607bd7c218", "answer": [[7, "in_jail", "this_case"]], "seconds": 20.39, "job": "read", "case": "IN-08", "page": 4}
+{"key": "85b4a6a68cb44dbf9beb", "answer": "right", "seconds": 10.29, "job": "check", "case": "IN-08", "page": 4}
+{"key": "cf2acb3fcf4422cd2747", "answer": [[11, "bail_given", "this_case"]], "seconds": 102.54, "job": "read", "case": "IN-02", "page": 4}
+{"key": "7a042ec19fb826186c88", "answer": "right", "seconds": 54.32, "job": "check", "case": "IN-02", "page": 4}
+{"key": "0be0960e1851730d893b", "answer": [], "seconds": 17.07, "job": "read", "case": "IN-02", "page": 6}
+{"key": "259808f93de6f3747d84", "answer": [], "seconds": 25.21, "job": "read", "case": "IN-02", "page": 7}
+{"key": "c33e2848fdb63b3b9945", "answer": [[7, "in_jail", "this_case"]], "seconds": 28.87, "job": "read", "case": "IN-05", "page": 3}
+{"key": "4e7cffd6353c70f6034a", "answer": "right", "seconds": 9.78, "job": "check", "case": "IN-05", "page": 3}
+{"key": "b26d14124d75997d9e31", "answer": [[4, "bail_given", "this_case"], [5, "let_out", "this_case"]], "seconds": 22.41, "job": "read", "case": "IN-05", "page": 7}
+{"key": "8a4762b7a819469c9e81", "answer": "right", "seconds": 5.9, "job": "check", "case": "IN-05", "page": 7}
+{"key": "82ce2c4359a294da2aa2", "answer": "right", "seconds": 6.99, "job": "check", "case": "IN-05", "page": 7}
+{"key": "962d82b4ecde5856cb93", "answer": [[15, "has_come", "this_case"]], "seconds": 21.03, "job": "read", "case": "IN-05", "page": 8}
+{"key": "e8effecd55a36ebf4329", "answer": "right", "seconds": 6.83, "job": "check", "case": "IN-05", "page": 8}
+{"key": "4394e456803d7f1e3125", "answer": [[7, "let_out", "someone_else"]], "seconds": 95.36, "job": "read", "case": "IN-08", "page": 3}
+{"key": "dfb7cf9e8ad4e2e156cf", "answer": [[7, "in_jail", "this_case"]], "seconds": 100.95, "job": "read", "case": "IN-08", "page": 4}
+{"key": "82dcd4825cf9498a4e5a", "answer": "right", "seconds": 22.97, "job": "check", "case": "IN-08", "page": 4}
+{"key": "5ffe4bd4ff05f824c0f7", "answer": [[3, "no_police_report", "this_case"]], "seconds": 88.02, "job": "read", "case": "IN-08", "page": 5}
+{"key": "e6af392e1eb279a24bce", "answer": "right", "seconds": 6.28, "job": "check", "case": "IN-08", "page": 5}
+{"key": "d43b0485df653e4dea0c", "answer": [[10, "cannot_undo", "this_case"]], "seconds": 16.8, "job": "read", "case": "IN-11", "page": 4}
+{"key": "e70ee4274ee8315d7c8f", "answer": "right", "seconds": 8.0, "job": "check", "case": "IN-11", "page": 4}
+{"key": "098b721e21f1dbe00122", "answer": [[8, "ill_or_old", "this_case"]], "seconds": 13.6, "job": "read", "case": "IN-11", "page": 6}
+{"key": "2d3f633c4f34c6d62a72", "answer": "right", "seconds": 5.7, "job": "check", "case": "IN-11", "page": 6}
+{"key": "523d65124380aca340c5", "answer": [], "seconds": 6.88, "job": "read", "case": "IN-11", "page": 7}
+{"key": "09b4ede048808a6e89ce", "answer": [[7, "cannot_undo", "this_case"]], "seconds": 20.46, "job": "read", "case": "IN-14", "page": 3}
+{"key": "8777526af0557c5e0331", "answer": "other_case", "seconds": 6.38, "job": "check", "case": "IN-14", "page": 3}
+{"key": "b2fba4e09b08b861dbf4", "answer": [[7, "child_waiting", "this_case"]], "seconds": 15.0, "job": "read", "case": "IN-17", "page": 5}
+{"key": "81ea3faae78989bf4801", "answer": "other_case", "seconds": 6.9, "job": "check", "case": "IN-17", "page": 5}
+{"key": "ff3b3ce0fdc16f61241c", "answer": [], "seconds": 18.44, "job": "read", "case": "IN-17", "page": 6}
+{"key": "2d3ae24dd0564ddbc833", "answer": [[9, "has_come", "this_case"]], "seconds": 13.26, "job": "read", "case": "IN-20", "page": 5}
+{"key": "d38712f55bce7db8ebcf", "answer": "right", "seconds": 5.7, "job": "check", "case": "IN-20", "page": 5}
+{"key": "c82a2351caa81e168b55", "answer": [[10, "not_come", "this_case"]], "seconds": 16.07, "job": "read", "case": "IN-20", "page": 7}
+{"key": "4ce46030f87e40565d8f", "answer": "right", "seconds": 6.01, "job": "check", "case": "IN-20", "page": 7}
+{"key": "734a9db2af75a0b361b1", "answer": [], "seconds": 14.56, "job": "read", "case": "IN-23", "page": 5}
+{"key": "7b3b548dd23f2c7bbab2", "answer": [[13, "arguments_done", "this_case"], [14, "arguments_done", "this_case"]], "seconds": 17.39, "job": "read", "case": "IN-26", "page": 9}
+{"key": "c030b80663a27b5e0b14", "answer": "right", "seconds": 5.87, "job": "check", "case": "IN-26", "page": 9}
+{"key": "62c32b329524220f2402", "answer": "right", "seconds": 5.13, "job": "check", "case": "IN-26", "page": 9}
+{"key": "c80f69417a25ab864674", "answer": [[4, "waits_for_case", "this_case"]], "seconds": 11.8, "job": "read", "case": "IN-29", "page": 4}
+{"key": "294e387843029dbd52c5", "answer": "right", "seconds": 7.24, "job": "check", "case": "IN-29", "page": 4}
+{"key": "0da212d9ef124c80693a", "answer": [[16, "waits_for_case", "this_case"]], "seconds": 18.98, "job": "read", "case": "IN-32", "page": 4}
+{"key": "f0262b08c6d888f4bf53", "answer": "right", "seconds": 6.57, "job": "check", "case": "IN-32", "page": 4}
+{"key": "edcc69a138917dd4ea85", "answer": [[7, "cannot_undo", "this_case"]], "seconds": 13.31, "job": "read", "case": "IN-35", "page": 5}
+{"key": "692d0364545c8c2c0147", "answer": "right", "seconds": 6.16, "job": "check", "case": "IN-35", "page": 5}
+{"key": "67b6615a3b045d3d8ab8", "answer": [], "seconds": 18.22, "job": "read", "case": "IN-35", "page": 7}
+{"key": "e1d5fb2978ee8ac42b1c", "answer": [[8, "ill_or_old", "this_case"]], "seconds": 11.16, "job": "read", "case": "IN-38", "page": 3}
+{"key": "d549928fbc73b437fb08", "answer": "right", "seconds": 6.83, "job": "check", "case": "IN-38", "page": 3}
+{"key": "25a33c2722bcb29525c6", "answer": [[11, "in_jail", "this_case"]], "seconds": 20.76, "job": "read", "case": "US-01", "page": 6}
+{"key": "4e52d7e4b749e8012cab", "answer": "other_case", "seconds": 6.63, "job": "check", "case": "US-01", "page": 6}
+{"key": "62d56e94f813d2f09367", "answer": [[12, "in_jail", "this_case"]], "seconds": 19.98, "job": "read", "case": "US-01", "page": 11}
+{"key": "985ed9eed054cfcccd49", "answer": "right", "seconds": 5.64, "job": "check", "case": "US-01", "page": 11}
+{"key": "284d92d4c5f6b7a1f4e5", "answer": [[12, "in_jail", "this_case"]], "seconds": 19.51, "job": "read", "case": "US-04", "page": 3}
+{"key": "ed589e537dfff8b2303c", "answer": "right", "seconds": 6.33, "job": "check", "case": "US-04", "page": 3}
+{"key": "8c8923e56897fb110683", "answer": [], "seconds": 12.76, "job": "read", "case": "US-04", "page": 7}
+{"key": "01125580a7aaa5b0f99f", "answer": [[5, "waits_for_case", "this_case"]], "seconds": 14.2, "job": "read", "case": "US-07", "page": 4}
+{"key": "e6ef3134c99849aa72c9", "answer": "right", "seconds": 6.8, "job": "check", "case": "US-07", "page": 4}
+{"key": "790b85dc9080c1d9f5f4", "answer": [[8, "waits_for_case", "this_case"]], "seconds": 12.4, "job": "read", "case": "US-10", "page": 4}
+{"key": "ac6de5decc94dca0048a", "answer": "right", "seconds": 5.45, "job": "check", "case": "US-10", "page": 4}
+{"key": "9f833cbf768d5ef078be", "answer": [], "seconds": 16.87, "job": "read", "case": "US-10", "page": 5}
+{"key": "0a8f34079077b718cb54", "answer": [], "seconds": 10.59, "job": "read", "case": "US-13", "page": 7}
+{"key": "b7e73768fd418d6a26cd", "answer": [[3, "in_jail", "this_case"]], "seconds": 10.32, "job": "read", "case": "US-16", "page": 4}
+{"key": "1d92e5e28f7814c43936", "answer": "right", "seconds": 6.09, "job": "check", "case": "US-16", "page": 4}
+{"key": "16bc2834f751bd5ff152", "answer": [[11, "not_come", "this_case"]], "seconds": 18.93, "job": "read", "case": "US-16", "page": 7}
+{"key": "86009bb1a7883290ade7", "answer": "right", "seconds": 6.01, "job": "check", "case": "US-16", "page": 7}
+{"key": "0f4cfea69562ac15a9ba", "answer": [[6, "has_come", "this_case"]], "seconds": 10.31, "job": "read", "case": "US-19", "page": 9}
+{"key": "f9611c35f4c9d15cd5c1", "answer": "right", "seconds": 5.48, "job": "check", "case": "US-19", "page": 9}
+{"key": "f40a5118ff2a88eeb37b", "answer": [], "seconds": 13.67, "job": "read", "case": "IN-02", "page": 5}
+{"key": "bc7e754da8217fa9933f", "answer": [], "seconds": 17.03, "job": "read", "case": "IN-02", "page": 8}
+{"key": "908af3e94133deb3adb6", "answer": [], "seconds": 21.49, "job": "read", "case": "IN-05", "page": 2}
+{"key": "f861ccf912e868ff9b01", "answer": [], "seconds": 14.65, "job": "read", "case": "IN-05", "page": 5}
+{"key": "02b7eee4163e3f0bd081", "answer": [[5, "violence", "this_case"]], "seconds": 19.76, "job": "read", "case": "IN-08", "page": 2}
+{"key": "cd1505ea6a45934f29c5", "answer": "right", "seconds": 5.9, "job": "check", "case": "IN-08", "page": 2}
+{"key": "7c36420130ad7617282a", "answer": [], "seconds": 4.36, "job": "read", "case": "IN-08", "page": 6}
+{"key": "f6b6fa169a6d1ef616c9", "answer": [], "seconds": 18.84, "job": "read", "case": "IN-11", "page": 2}
+{"key": "b60e65837585293b813a", "answer": [], "seconds": 20.4, "job": "read", "case": "IN-11", "page": 8}
+{"key": "066805e002a4e74a58b3", "answer": [], "seconds": 18.3, "job": "read", "case": "IN-14", "page": 2}
+{"key": "45274780b4991b4a50c0", "answer": [], "seconds": 4.72, "job": "read", "case": "IN-14", "page": 4}
+{"key": "fda68f4258a11ef59310", "answer": [], "seconds": 22.21, "job": "read", "case": "IN-17", "page": 2}
+{"key": "1093a7b3b583299b64b8", "answer": [], "seconds": 27.68, "job": "read", "case": "IN-17", "page": 7}
+{"key": "193dfa06c2b90e0c60fc", "answer": [[6, "not_come", "this_case"]], "seconds": 18.9, "job": "read", "case": "IN-20", "page": 2}
+{"key": "c7aeeb8124280741b454", "answer": "not_said", "seconds": 4.96, "job": "check", "case": "IN-20", "page": 2}
+{"key": "93f1a482dc3dd3bf554b", "answer": [], "seconds": 14.66, "job": "read", "case": "IN-20", "page": 6}
+{"key": "6368c4266307caa69c08", "answer": [], "seconds": 10.92, "job": "read", "case": "IN-23", "page": 3}
+{"key": "f7e4958ca37f8fbaf7fd", "answer": [], "seconds": 16.83, "job": "read", "case": "IN-23", "page": 7}
+{"key": "8f68c6ac82d46712119c", "answer": [], "seconds": 20.21, "job": "read", "case": "IN-26", "page": 2}
+{"key": "e3287d8c9a4ad83f0876", "answer": [], "seconds": 30.65, "job": "read", "case": "IN-26", "page": 5}
+{"key": "aa9b32116177a5dea723", "answer": [], "seconds": 12.29, "job": "read", "case": "IN-29", "page": 3}
+{"key": "e8b12646202c487ecaa8", "answer": [[14, "not_come", "this_case"]], "seconds": 15.7, "job": "read", "case": "IN-29", "page": 5}
+{"key": "5bd7ea049d5ebb7a5250", "answer": "right", "seconds": 4.89, "job": "check", "case": "IN-29", "page": 5}
+{"key": "b9efea9118bd3c1820f0", "answer": [], "seconds": 81.64, "job": "read", "case": "IN-32", "page": 2}
+{"key": "eb69248a1955f0255985", "answer": [], "seconds": 7.94, "job": "read", "case": "IN-32", "page": 3}
+{"key": "d164ec4217d00b78fe73", "answer": [], "seconds": 20.33, "job": "read", "case": "IN-35", "page": 2}
+{"key": "78430bb6974aa640d0be", "answer": [], "seconds": 11.72, "job": "read", "case": "IN-35", "page": 3}
+{"key": "b64b9f52e2c420b3a676", "answer": [], "seconds": 20.5, "job": "read", "case": "IN-38", "page": 2}
+{"key": "2285216deb8a65312b62", "answer": [], "seconds": 5.22, "job": "read", "case": "IN-38", "page": 4}
+{"key": "6d4903e766c9c01f02e1", "answer": [], "seconds": 20.61, "job": "read", "case": "US-01", "page": 4}
+{"key": "d96cefdbeb682b0b0c8e", "answer": [], "seconds": 22.81, "job": "read", "case": "US-01", "page": 14}
+{"key": "40b33346b032ca0d91e7", "answer": [], "seconds": 18.37, "job": "read", "case": "US-04", "page": 2}
+{"key": "b0e3726717843f43c335", "answer": [], "seconds": 8.67, "job": "read", "case": "US-04", "page": 9}
+{"key": "8f5a85c1cff45a01bea6", "answer": [[10, "talks_to_ai", "this_case"]], "seconds": 17.85, "job": "read", "case": "US-07", "page": 2}
+{"key": "0802624c769ab62cc82e", "answer": "not_said", "seconds": 5.87, "job": "check", "case": "US-07", "page": 2}
+{"key": "453a8553a5c349e60aeb", "answer": [], "seconds": 19.05, "job": "read", "case": "US-07", "page": 5}
+{"key": "caa7d4fee249af40affa", "answer": [[18, "talks_to_ai", "this_case"]], "seconds": 16.44, "job": "read", "case": "US-10", "page": 2}
+{"key": "7a1aad6650c5b5750cdd", "answer": "other_case", "seconds": 4.04, "job": "check", "case": "US-10", "page": 2}
+{"key": "be48c89bb820e23d01f3", "answer": [], "seconds": 22.69, "job": "read", "case": "US-10", "page": 6}
+{"key": "adbe4dc7b1d070f7761a", "answer": [], "seconds": 22.54, "job": "read", "case": "US-13", "page": 4}
+{"key": "7c31f3c5db3d66e665b4", "answer": [], "seconds": 10.12, "job": "read", "case": "US-13", "page": 8}
+{"key": "fcd1ae049fcaff8f5341", "answer": [[3, "cannot_undo", "this_case"]], "seconds": 6.13, "job": "read", "case": "US-16", "page": 3}
+{"key": "07f9c48216df433e2cc0", "answer": "not_said", "seconds": 4.28, "job": "check", "case": "US-16", "page": 3}
+{"key": "b1f80790c5bd044b82a5", "answer": [], "seconds": 16.43, "job": "read", "case": "US-16", "page": 8}
+{"key": "f870b4ca017799c23a65", "answer": [], "seconds": 19.86, "job": "read", "case": "US-19", "page": 4}
+{"key": "184f5bb8456c7ff38240", "answer": [], "seconds": 7.99, "job": "read", "case": "US-19", "page": 7}
+{"key": "246cb9a0f1427f0e7343", "answer": [], "seconds": 126.98, "job": "read", "case": "IN-02", "page": 1}
+{"key": "b85b96d9589b3ae10151", "answer": [], "seconds": 43.72, "job": "read", "case": "IN-02", "page": 2}
+{"key": "9c896283adee1bd50582", "answer": [], "seconds": 30.0, "job": "read", "case": "IN-02", "page": 3}
+{"key": "d238275fdbf6a92c7bc2", "answer": "right", "seconds": 130.4, "job": "check", "case": "IN-02", "page": 4}
+{"key": "b65a729315caa8ecf9f9", "answer": "not_said", "seconds": 17.38, "job": "check", "case": "IN-02", "page": 7}
+{"key": "2fd156ef2445fe67a14b", "answer": [], "seconds": 12.51, "job": "read", "case": "IN-05", "page": 1}
+{"key": "1731a32a6aeb215dfde5", "answer": "right", "seconds": 13.38, "job": "check", "case": "IN-05", "page": 3}
+{"key": "40452035062dc4d12492", "answer": [[4, "has_come", "this_case"]], "seconds": 14.12, "job": "read", "case": "IN-05", "page": 4}
+{"key": "34095c31521178ecee86", "answer": "right", "seconds": 13.58, "job": "check", "case": "IN-05", "page": 4}
+{"key": "810f915548eee02a75be", "answer": [], "seconds": 34.15, "job": "read", "case": "IN-05", "page": 6}
+{"key": "a5b3e62b6d249b393ebd", "answer": "right", "seconds": 10.34, "job": "check", "case": "IN-05", "page": 7}
+{"key": "37d8a72bfc503e147288", "answer": "right", "seconds": 12.34, "job": "check", "case": "IN-05", "page": 7}
+{"key": "ae3af7858cedfd703dcb", "answer": "right", "seconds": 11.85, "job": "check", "case": "IN-05", "page": 7}
+{"key": "e21141d37154bd2b04a6", "answer": "right", "seconds": 12.63, "job": "check", "case": "IN-05", "page": 8}
+{"key": "e6bd20d74520df529997", "answer": "right", "seconds": 24.38, "job": "check", "case": "IN-02", "page": 6}
+{"key": "888c383bca9165ad39dc", "answer": [], "seconds": 33.86, "job": "read", "case": "IN-05", "page": 9}
+{"key": "ed9746dfc6c8782c180c", "answer": [], "seconds": 1.92, "job": "read", "case": "IN-08", "page": 1}
+{"key": "7c7c34183c01f587dca8", "answer": "over", "seconds": 2.73, "job": "check", "case": "IN-08", "page": 2}
+{"key": "f23fdd7123e58380aee5", "answer": "right", "seconds": 3.25, "job": "check", "case": "IN-08", "page": 4}
+{"key": "3f9af6cdbc1a749e60b6", "answer": "right", "seconds": 2.56, "job": "check", "case": "IN-08", "page": 5}
+{"key": "a7c1b7654f2bfd11b3dd", "answer": "right", "seconds": 2.64, "job": "check", "case": "IN-08", "page": 5}
+{"key": "e7ca18dedfcdfdb25232", "answer": [], "seconds": 2.22, "job": "read", "case": "IN-11", "page": 1}
+{"key": "3c799a6ee150d7e36ec7", "answer": [], "seconds": 1.9, "job": "read", "case": "IN-11", "page": 3}
+{"key": "74c47334129a904eb586", "answer": "right", "seconds": 2.7, "job": "check", "case": "IN-11", "page": 4}
+{"key": "d645ebcc8a6d6f18fe7d", "answer": [], "seconds": 6.28, "job": "read", "case": "IN-11", "page": 5}
+{"key": "0c20f9501e00a3c5bca7", "answer": "not_said", "seconds": 2.64, "job": "check", "case": "IN-11", "page": 6}
+{"key": "d0639ff8d9c8442d2599", "answer": "right", "seconds": 2.46, "job": "check", "case": "IN-11", "page": 6}
+{"key": "14a70f2d56059ada5a93", "answer": [], "seconds": 1.88, "job": "read", "case": "IN-14", "page": 1}
+{"key": "0e42a0161cef2ae61486", "answer": "right", "seconds": 3.15, "job": "check", "case": "IN-14", "page": 3}
+{"key": "a97720e6a71140c65224", "answer": [], "seconds": 5.99, "job": "read", "case": "IN-14", "page": 5}
+{"key": "2c080ebdc7034e476091", "answer": [], "seconds": 2.17, "job": "read", "case": "IN-17", "page": 1}
+{"key": "263f938339dabca86861", "answer": "not_said", "seconds": 2.55, "job": "check", "case": "IN-17", "page": 2}
+{"key": "d06944b69c6bcd2509de", "answer": [], "seconds": 4.97, "job": "read", "case": "IN-17", "page": 3}
+{"key": "9d2039e7527207684a2c", "answer": [], "seconds": 5.82, "job": "read", "case": "IN-17", "page": 4}
+{"key": "bb872d0a15d933960e0f", "answer": "not_said", "seconds": 2.89, "job": "check", "case": "IN-17", "page": 5}
+{"key": "19e4c491def346d5f6e6", "answer": "right", "seconds": 2.8, "job": "check", "case": "IN-17", "page": 5}
+{"key": "b3d6b32b6bd60339d803", "answer": "not_said", "seconds": 2.69, "job": "check", "case": "IN-17", "page": 6}
+{"key": "1d18c9eee2b958294627", "answer": [], "seconds": 27.12, "job": "read", "case": "IN-20", "page": 1}
+{"key": "694405ea7d5b6651261a", "answer": "not_said", "seconds": 2.55, "job": "check", "case": "IN-20", "page": 1}
+{"key": "d0dd2057109582a614f6", "answer": "not_said", "seconds": 3.88, "job": "check", "case": "IN-20", "page": 2}
+{"key": "daff5a713ccd67782ba8", "answer": "not_said", "seconds": 3.67, "job": "check", "case": "IN-20", "page": 2}
+{"key": "66573f146fe50a817b79", "answer": [], "seconds": 4.75, "job": "read", "case": "IN-20", "page": 3}
+{"key": "8a32f199820d80e72c81", "answer": [], "seconds": 8.81, "job": "read", "case": "IN-20", "page": 4}
+{"key": "f00d22093a1eaf3df63f", "answer": "not_said", "seconds": 6.04, "job": "check", "case": "IN-20", "page": 5}
+{"key": "67dc71fbb61711b08c23", "answer": "right", "seconds": 4.83, "job": "check", "case": "IN-20", "page": 5}
+{"key": "60983b1dd21355e81a31", "answer": "not_said", "seconds": 4.87, "job": "check", "case": "IN-20", "page": 5}
+{"key": "a7866f76f9649c4e1993", "answer": "right", "seconds": 5.65, "job": "check", "case": "IN-20", "page": 7}
+{"key": "1e6115e3776e7dfc99d0", "answer": [], "seconds": 13.11, "job": "read", "case": "IN-20", "page": 8}
+{"key": "52b825b97d880b346570", "answer": [], "seconds": 2.85, "job": "read", "case": "IN-23", "page": 1}
+{"key": "c0d825a7caf2190f0651", "answer": [], "seconds": 10.25, "job": "read", "case": "IN-23", "page": 2}
+{"key": "65a4645c0c640c401245", "answer": "not_said", "seconds": 3.6, "job": "check", "case": "IN-23", "page": 2}
+{"key": "e45357c9026ad289197c", "answer": [], "seconds": 7.32, "job": "read", "case": "IN-23", "page": 4}
+{"key": "20f5e8c0d179099fade2", "answer": "right", "seconds": 2.46, "job": "check", "case": "IN-23", "page": 5}
+{"key": "2613711643071214ee7d", "answer": [], "seconds": 10.55, "job": "read", "case": "IN-23", "page": 6}
+{"key": "40084b96acc7522fcc83", "answer": [], "seconds": 4.46, "job": "read", "case": "IN-23", "page": 8}
+{"key": "b0c48aaf0e49efaa315e", "answer": "not_said", "seconds": 2.46, "job": "check", "case": "IN-23", "page": 8}
+{"key": "e13ce290894c60664dcc", "answer": [], "seconds": 11.46, "job": "read", "case": "IN-23", "page": 9}
+{"key": "1133d816d2a728db3b71", "answer": [], "seconds": 2.12, "job": "read", "case": "IN-26", "page": 1}
+{"key": "f0552779852a5478a502", "answer": [], "seconds": 5.29, "job": "read", "case": "IN-26", "page": 3}
+{"key": "eeccedc934e67ef6d3ac", "answer": [], "seconds": 6.39, "job": "read", "case": "IN-26", "page": 4}
+{"key": "4b1ddbdbce497f76a76b", "answer": [], "seconds": 6.08, "job": "read", "case": "IN-26", "page": 6}
+{"key": "0bb9e5d1b6ee4a2fcb77", "answer": [], "seconds": 4.18, "job": "read", "case": "IN-26", "page": 7}
+{"key": "b72f48ba03fa6ab3142d", "answer": "not_said", "seconds": 2.54, "job": "check", "case": "IN-26", "page": 7}
+{"key": "3ef4d6a740048999cc33", "answer": [], "seconds": 8.72, "job": "read", "case": "IN-26", "page": 8}
+{"key": "feee57f54ab08c4b4f34", "answer": "right", "seconds": 2.28, "job": "check", "case": "IN-26", "page": 9}
+{"key": "edd80936e111004feb10", "answer": "right", "seconds": 2.27, "job": "check", "case": "IN-26", "page": 9}
+{"key": "1d72308f53fcfb02b35f", "answer": "right", "seconds": 1.96, "job": "check", "case": "IN-26", "page": 9}
+{"key": "f3ac741bae91dcdf0623", "answer": [], "seconds": 5.56, "job": "read", "case": "IN-26", "page": 10}
+{"key": "49f6b08d9ef623276cc5", "answer": [], "seconds": 7.97, "job": "read", "case": "IN-26", "page": 11}
+{"key": "30648cb49fd67c735721", "answer": [], "seconds": 2.49, "job": "read", "case": "IN-29", "page": 1}
+{"key": "1973bea89174692d4888", "answer": [], "seconds": 10.14, "job": "read", "case": "IN-29", "page": 2}
+{"key": "2f9c09dbfd7ce6b649df", "answer": "right", "seconds": 3.02, "job": "check", "case": "IN-29", "page": 4}
+{"key": "71501c9f4d136d7c8923", "answer": "right", "seconds": 2.8, "job": "check", "case": "IN-29", "page": 5}
+{"key": "09e724f9b6d6c20b08ff", "answer": [], "seconds": 3.46, "job": "read", "case": "IN-32", "page": 1}
+{"key": "e56d4e04aaa79a6bfccb", "answer": "right", "seconds": 4.56, "job": "check", "case": "IN-32", "page": 4}
+{"key": "9920cfe73a1d3bac2c66", "answer": [[14, "not_come", "this_case"]], "seconds": 7.6, "job": "read", "case": "IN-32", "page": 5}
+{"key": "6b30d6b56071835d365b", "answer": "right", "seconds": 3.36, "job": "check", "case": "IN-32", "page": 5}
+{"key": "6c873e29890bfe6600b4", "answer": [], "seconds": 2.58, "job": "read", "case": "IN-35", "page": 1}
+{"key": "ff571bb7634743f19421", "answer": "not_said", "seconds": 2.73, "job": "check", "case": "IN-35", "page": 2}
+{"key": "f336987b4ffb85ee1acd", "answer": [], "seconds": 6.65, "job": "read", "case": "IN-35", "page": 4}
+{"key": "c6f7a62f7aaad88a695b", "answer": "not_said", "seconds": 2.64, "job": "check", "case": "IN-35", "page": 5}
+{"key": "bef08034c4bd1c4b3812", "answer": "right", "seconds": 2.9, "job": "check", "case": "IN-35", "page": 5}
+{"key": "13fd2e0bc48c31ffdffb", "answer": [], "seconds": 8.84, "job": "read", "case": "IN-35", "page": 6}
+{"key": "96ed87b5bf5bb8a3b3f5", "answer": [], "seconds": 6.05, "job": "read", "case": "IN-35", "page": 8}
+{"key": "1710bc5ca187e00bd231", "answer": [], "seconds": 3.8, "job": "read", "case": "IN-35", "page": 9}
+{"key": "a55fe969e9050a979ad3", "answer": "not_said", "seconds": 3.58, "job": "check", "case": "IN-35", "page": 9}
+{"key": "d1258f8191d4052ad107", "answer": [], "seconds": 5.64, "job": "read", "case": "IN-38", "page": 1}
+{"key": "88e4918d6ae7fe4378ac", "answer": "not_said", "seconds": 3.98, "job": "check", "case": "IN-38", "page": 3}
+{"key": "26464a5b28c4c723d998", "answer": [], "seconds": 7.69, "job": "read", "case": "IN-38", "page": 5}
+{"key": "a096ad3b85795e932304", "answer": [], "seconds": 2.97, "job": "read", "case": "US-01", "page": 1}
+{"key": "1fd9c138c48261cb6ee3", "answer": [], "seconds": 8.67, "job": "read", "case": "US-01", "page": 2}
+{"key": "fd45dd41f67818d9d19d", "answer": [[4, "has_come", "this_case"]], "seconds": 2.63, "job": "read", "case": "US-01", "page": 3}
+{"key": "54e1f30b3b7ed5129a54", "answer": "right", "seconds": 2.12, "job": "check", "case": "US-01", "page": 3}
+{"key": "3b1f0c36e6f86e8d760f", "answer": [], "seconds": 4.76, "job": "read", "case": "US-01", "page": 5}
+{"key": "cf2faa3cd79c5ce13e80", "answer": "right", "seconds": 2.16, "job": "check", "case": "US-01", "page": 5}
+{"key": "f708a14e1cd0d1536ba4", "answer": "not_said", "seconds": 3.91, "job": "check", "case": "US-01", "page": 5}
+{"key": "4b6b9bfe6850028a080e", "answer": "other_case", "seconds": 11.83, "job": "check", "case": "US-01", "page": 6}
+{"key": "c15d55fe3bee0426e530", "answer": [], "seconds": 10.64, "job": "read", "case": "US-01", "page": 7}
+{"key": "41ba2fc867d2fcb546bc", "answer": [], "seconds": 3.39, "job": "read", "case": "US-01", "page": 8}
+{"key": "58e7fea46e7a83e01ff8", "answer": [], "seconds": 7.41, "job": "read", "case": "US-01", "page": 9}
+{"key": "2f9a1964015a56cd421e", "answer": [], "seconds": 3.79, "job": "read", "case": "US-01", "page": 10}
+{"key": "6f6df512acc21b73de5b", "answer": "right", "seconds": 2.78, "job": "check", "case": "US-01", "page": 11}
+{"key": "be15f92736bae14e7fcd", "answer": [], "seconds": 5.91, "job": "read", "case": "US-01", "page": 12}
+{"key": "f1bee288fad209b96f1c", "answer": [], "seconds": 2.51, "job": "read", "case": "US-01", "page": 13}
+{"key": "34d5f00cfb5750c5f590", "answer": [], "seconds": 24.21, "job": "read", "case": "US-04", "page": 1}
+{"key": "12d3458343ca43b3b2fa", "answer": "right", "seconds": 2.32, "job": "check", "case": "US-04", "page": 2}
+{"key": "99d81d54e728e662deb8", "answer": "right", "seconds": 2.51, "job": "check", "case": "US-04", "page": 3}
+{"key": "872256071496aebe6eb1", "answer": [], "seconds": 2.17, "job": "read", "case": "US-04", "page": 4}
+{"key": "f3ce75c23fc83aa21b1b", "answer": [], "seconds": 13.58, "job": "read", "case": "US-04", "page": 5}
+{"key": "ab39546bfcac69c919fb", "answer": [], "seconds": 5.65, "job": "read", "case": "US-04", "page": 6}
+{"key": "cf9a49f230f00ba4af79", "answer": "not_said", "seconds": 3.51, "job": "check", "case": "US-04", "page": 6}
+{"key": "f6cb55aac1f4ba4dc174", "answer": "right", "seconds": 3.32, "job": "check", "case": "US-04", "page": 6}
+{"key": "6e14be83ae3c3a365bad", "answer": "right", "seconds": 2.9, "job": "check", "case": "US-04", "page": 7}
+{"key": "0f6c2a0cb6891a6ef0b6", "answer": [], "seconds": 8.09, "job": "read", "case": "US-04", "page": 8}
+{"key": "0c881a615a5c246b93b1", "answer": [], "seconds": 2.47, "job": "read", "case": "US-07", "page": 1}
+{"key": "359f0988bf70f829dc53", "answer": "not_said", "seconds": 3.11, "job": "check", "case": "US-07", "page": 2}
+{"key": "901c576b55c7a8d8738b", "answer": [], "seconds": 4.32, "job": "read", "case": "US-07", "page": 3}
+{"key": "938302c7e0cab17b4ca7", "answer": "right", "seconds": 3.71, "job": "check", "case": "US-07", "page": 4}
+{"key": "a32402c8f688fe1fdd79", "answer": [], "seconds": 2.41, "job": "read", "case": "US-10", "page": 1}
+{"key": "b3792f538b2f61daa6bf", "answer": "not_said", "seconds": 2.6, "job": "check", "case": "US-10", "page": 2}
+{"key": "3113abd3b9d46993dcfc", "answer": [], "seconds": 3.05, "job": "read", "case": "US-10", "page": 3}
+{"key": "8fcb7f764a7d32b56e70", "answer": "right", "seconds": 2.28, "job": "check", "case": "US-10", "page": 4}
+{"key": "50f59578ef63242cdcb7", "answer": "right", "seconds": 2.59, "job": "check", "case": "US-10", "page": 5}
+{"key": "e6a954095c28ae59d429", "answer": [], "seconds": 1.92, "job": "read", "case": "US-13", "page": 1}
+{"key": "a1116fbdddbe1a7040f2", "answer": [], "seconds": 7.6, "job": "read", "case": "US-13", "page": 2}
+{"key": "c1fe6e5f0a0c6e097ff4", "answer": [], "seconds": 4.35, "job": "read", "case": "US-13", "page": 3}
+{"key": "1c655b90f12a56487395", "answer": [], "seconds": 5.45, "job": "read", "case": "US-13", "page": 5}
+{"key": "b72320e904ba481ac0db", "answer": "right", "seconds": 2.97, "job": "check", "case": "US-13", "page": 5}
+{"key": "9b85719c5f085bb52f16", "answer": "not_said", "seconds": 3.58, "job": "check", "case": "US-13", "page": 5}
+{"key": "c2f75ef91e0c5cced3a4", "answer": [], "seconds": 8.05, "job": "read", "case": "US-13", "page": 6}
+{"key": "7061bd7b3f786262b747", "answer": "right", "seconds": 3.5, "job": "check", "case": "US-13", "page": 7}
+{"key": "c0758f94b83daa358d3a", "answer": [], "seconds": 2.73, "job": "read", "case": "US-16", "page": 1}
+{"key": "b462ebb7c8610b70f8ce", "answer": [], "seconds": 8.98, "job": "read", "case": "US-16", "page": 2}
+{"key": "ee24752e6ab70002f2be", "answer": "not_said", "seconds": 2.76, "job": "check", "case": "US-16", "page": 3}
+{"key": "8232ab3f708355a9d14d", "answer": "right", "seconds": 3.2, "job": "check", "case": "US-16", "page": 4}
+{"key": "c1080c9ba22c9f1b8c98", "answer": [], "seconds": 10.25, "job": "read", "case": "US-16", "page": 5}
+{"key": "e142c4c6d1e5acb61fb8", "answer": [], "seconds": 5.24, "job": "read", "case": "US-16", "page": 6}
+{"key": "2efd28a617c198f93427", "answer": "right", "seconds": 3.27, "job": "check", "case": "US-16", "page": 6}
+{"key": "197221ae9c4141cea14b", "answer": "not_said", "seconds": 3.24, "job": "check", "case": "US-16", "page": 6}
+{"key": "d83f36c8ac404e126db4", "answer": "right", "seconds": 3.55, "job": "check", "case": "US-16", "page": 7}
+{"key": "db3323dac4c4a30b5126", "answer": [], "seconds": 2.38, "job": "read", "case": "US-19", "page": 1}
+{"key": "1e8b3b74fddcf9c22a45", "answer": [], "seconds": 6.86, "job": "read", "case": "US-19", "page": 2}
+{"key": "55379238143f7f5e3e91", "answer": "right", "seconds": 2.09, "job": "check", "case": "US-19", "page": 2}
+{"key": "f86e03bfad7c5678949b", "answer": [], "seconds": 3.54, "job": "read", "case": "US-19", "page": 3}
+{"key": "cfeebcc5d0e0f4995564", "answer": [], "seconds": 4.2, "job": "read", "case": "US-19", "page": 5}
+{"key": "d049618326b476c0cbcc", "answer": "not_said", "seconds": 2.8, "job": "check", "case": "US-19", "page": 5}
+{"key": "3ac265bce8118455a78b", "answer": "right", "seconds": 2.66, "job": "check", "case": "US-19", "page": 5}
+{"key": "46b8b4640821922b189a", "answer": [], "seconds": 5.87, "job": "read", "case": "US-19", "page": 6}
+{"key": "b79a2c274e1d71c64640", "answer": [], "seconds": 10.25, "job": "read", "case": "US-19", "page": 8}
+{"key": "fdc3d40769e031d8045b", "answer": "right", "seconds": 2.69, "job": "check", "case": "US-19", "page": 9}
+{"key": "a5b4c898268ac79f683e", "answer": [], "seconds": 7.33, "job": "read", "case": "US-19", "page": 10}
+{"key": "9ce34f4d5c0959fdc99e", "answer": [], "seconds": 25.92, "job": "read", "case": "IN-01", "page": 1}
+{"key": "a6725bc45d21af48aa41", "answer": [], "seconds": 7.61, "job": "read", "case": "IN-01", "page": 2}
+{"key": "3b35003b53cde8435b1c", "answer": [], "seconds": 1.75, "job": "read", "case": "IN-01", "page": 3}
+{"key": "89920e4dd07dc626eb8e", "answer": [], "seconds": 6.12, "job": "read", "case": "IN-01", "page": 4}
+{"key": "898b43819eb3bf3b4553", "answer": [], "seconds": 3.76, "job": "read", "case": "IN-01", "page": 5}
+{"key": "be51af6091bb60306587", "answer": [], "seconds": 11.32, "job": "read", "case": "IN-01", "page": 6}
+{"key": "708efbe3256e47da7d54", "answer": [], "seconds": 6.1, "job": "read", "case": "IN-01", "page": 7}
+{"key": "57332eec3977353f071c", "answer": [], "seconds": 5.06, "job": "read", "case": "IN-01", "page": 8}
+{"key": "4fc48b24741deac51f63", "answer": [], "seconds": 8.08, "job": "read", "case": "IN-01", "page": 9}
+{"key": "ba15379136f6c33ac48f", "answer": "right", "seconds": 22.89, "job": "check", "case": "IN-01", "page": 9}
+{"key": "f42f1ada2ae1982beffb", "answer": "right", "seconds": 2.76, "job": "check", "case": "IN-01", "page": 9}
+{"key": "09de93e96523783e4b04", "answer": [], "seconds": 6.12, "job": "read", "case": "IN-01", "page": 10}
+{"key": "9aa8f745ae6916bf43b5", "answer": [], "seconds": 8.17, "job": "read", "case": "IN-01", "page": 11}
+{"key": "bd757059226a3682cd29", "answer": [], "seconds": 6.54, "job": "read", "case": "IN-01", "page": 12}
+{"key": "a03b4103104f9b51558f", "answer": [], "seconds": 8.44, "job": "read", "case": "IN-01", "page": 13}
+{"key": "555d970190abe3a3cee9", "answer": [], "seconds": 2.47, "job": "read", "case": "IN-01", "page": 14}
+{"key": "3854d1e9a46c9c5257f4", "answer": [[4, "bail_given", "this_case"]], "seconds": 6.17, "job": "read", "case": "IN-01", "page": 15}
+{"key": "261d19d9cccefabbaa27", "answer": "right", "seconds": 2.79, "job": "check", "case": "IN-01", "page": 15}
+{"key": "7d09751e053f5db97bc4", "answer": "right", "seconds": 2.63, "job": "check", "case": "IN-01", "page": 15}
+{"key": "49acaba216702fa6ec86", "answer": "right", "seconds": 2.36, "job": "check", "case": "IN-01", "page": 15}
+{"key": "5b0851b57723361791e1", "answer": [], "seconds": 5.4, "job": "read", "case": "IN-01", "page": 16}
+{"key": "31cd2f45105ff6284378", "answer": [], "seconds": 6.89, "job": "read", "case": "IN-01", "page": 17}
+{"key": "606226952206071de991", "answer": [], "seconds": 8.78, "job": "read", "case": "IN-01", "page": 18}
+{"key": "bd101cbc7dd8f0808c5a", "answer": [], "seconds": 5.85, "job": "read", "case": "IN-01", "page": 19}
+{"key": "d8559619d4967582fd76", "answer": [], "seconds": 8.82, "job": "read", "case": "IN-01", "page": 20}
+{"key": "52db4d18067174f1c651", "answer": [], "seconds": 10.55, "job": "read", "case": "IN-01", "page": 21}
+{"key": "0cda837a10dfb374ef62", "answer": [], "seconds": 7.87, "job": "read", "case": "IN-01", "page": 22}
+{"key": "a506881248f2978c6a82", "answer": [], "seconds": 10.33, "job": "read", "case": "IN-01", "page": 23}
+{"key": "a54939767bd574bf7296", "answer": [], "seconds": 6.47, "job": "read", "case": "IN-01", "page": 24}
+{"key": "dd970c8c5a22902c81c5", "answer": [], "seconds": 7.88, "job": "read", "case": "IN-01", "page": 25}
+{"key": "f68d6c77bf9c2f799372", "answer": [], "seconds": 4.18, "job": "read", "case": "IN-01", "page": 26}
+{"key": "87e4ff781c7c93401a10", "answer": [], "seconds": 5.58, "job": "read", "case": "IN-01", "page": 27}
+{"key": "d010b5f0f2601800c1b7", "answer": [], "seconds": 6.36, "job": "read", "case": "IN-01", "page": 28}
+{"key": "9fc705279de77d2622cd", "answer": [], "seconds": 8.38, "job": "read", "case": "IN-01", "page": 29}
+{"key": "38eb8cb3e9bf59ffd521", "answer": [], "seconds": 5.94, "job": "read", "case": "IN-01", "page": 30}
+{"key": "f9eeb41f32550a3272a6", "answer": [], "seconds": 5.81, "job": "read", "case": "IN-01", "page": 31}
+{"key": "a9b2c5abb091438cd380", "answer": [], "seconds": 7.03, "job": "read", "case": "IN-01", "page": 32}
+{"key": "74a7bffcddf464b78241", "answer": [], "seconds": 9.42, "job": "read", "case": "IN-01", "page": 33}
+{"key": "011f7ca323272382209c", "answer": [], "seconds": 5.75, "job": "read", "case": "IN-01", "page": 34}
+{"key": "747813da1639e48325b3", "answer": [], "seconds": 7.93, "job": "read", "case": "IN-01", "page": 35}
+{"key": "f7c75763c8cec398d5cf", "answer": [], "seconds": 4.57, "job": "read", "case": "IN-01", "page": 36}
+{"key": "452fe4ad749b74daf3ce", "answer": [[10, "in_jail", "this_case"]], "seconds": 7.42, "job": "read", "case": "IN-01", "page": 37}
+{"key": "c397d7d8d24b6e6e96c5", "answer": "right", "seconds": 2.31, "job": "check", "case": "IN-01", "page": 37}
+{"key": "172df5cc4093324b6545", "answer": "right", "seconds": 2.55, "job": "check", "case": "IN-01", "page": 37}
+{"key": "7a7db5a613cdede44df1", "answer": [], "seconds": 5.48, "job": "read", "case": "IN-01", "page": 38}
+{"key": "1e7250a24ff9a2ec5424", "answer": [], "seconds": 4.12, "job": "read", "case": "IN-01", "page": 39}
+{"key": "90b2701f9d670378d669", "answer": [], "seconds": 11.11, "job": "read", "case": "IN-01", "page": 40}
+{"key": "c575d7ff8e9dc620f93f", "answer": [], "seconds": 6.48, "job": "read", "case": "IN-01", "page": 41}
+{"key": "0763fda7f51144054575", "answer": [], "seconds": 4.7, "job": "read", "case": "IN-03", "page": 1}
+{"key": "6b7b622d0c55f1a1f4d8", "answer": [], "seconds": 10.04, "job": "read", "case": "IN-03", "page": 2}
+{"key": "0c006bf048c686f72416", "answer": "right", "seconds": 3.53, "job": "check", "case": "IN-03", "page": 2}
+{"key": "211371fc00b021338bc9", "answer": [[3, "in_jail", "this_case"]], "seconds": 2.79, "job": "read", "case": "IN-03", "page": 3}
+{"key": "2819eba08dab8f0f0b71", "answer": "right", "seconds": 2.82, "job": "check", "case": "IN-03", "page": 3}
+{"key": "697127bd7ba9447666e3", "answer": [[6, "in_jail", "this_case"], [7, "in_jail", "this_case"]], "seconds": 6.0, "job": "read", "case": "IN-03", "page": 4}
+{"key": "a93dcfabf4b994b68294", "answer": "right", "seconds": 2.6, "job": "check", "case": "IN-03", "page": 4}
+{"key": "8bd684899a7d5bd6686b", "answer": "right", "seconds": 2.84, "job": "check", "case": "IN-03", "page": 4}
+{"key": "ecd2888ad4d503de6501", "answer": [[7, "no_police_report", "this_case"]], "seconds": 6.8, "job": "read", "case": "IN-03", "page": 5}
+{"key": "fc9958d3c09ae5b14d4d", "answer": "right", "seconds": 2.67, "job": "check", "case": "IN-03", "page": 5}
+{"key": "2d36204a484c9ea8c016", "answer": [[3, "has_come", "this_case"]], "seconds": 2.27, "job": "read", "case": "IN-03", "page": 6}
+{"key": "c024120a333e77e22efa", "answer": "right", "seconds": 2.28, "job": "check", "case": "IN-03", "page": 6}
+{"key": "93c452a8bcdeb70a3cde", "answer": [], "seconds": 2.22, "job": "read", "case": "IN-04", "page": 1}
+{"key": "b605b5c3fc2646961ef4", "answer": [], "seconds": 8.25, "job": "read", "case": "IN-04", "page": 2}
+{"key": "a9d2136bde4d7e641ca8", "answer": [], "seconds": 4.77, "job": "read", "case": "IN-04", "page": 3}
+{"key": "516c92c9a7706386d0d3", "answer": [], "seconds": 7.89, "job": "read", "case": "IN-04", "page": 4}
+{"key": "be7c242572f9e014ed2f", "answer": [[6, "in_jail", "this_case"]], "seconds": 6.68, "job": "read", "case": "IN-04", "page": 5}
+{"key": "58eedacf09fbbc33581f", "answer": "right", "seconds": 2.76, "job": "check", "case": "IN-04", "page": 5}
+{"key": "e39171da35162336d3ca", "answer": "right", "seconds": 2.67, "job": "check", "case": "IN-04", "page": 5}
+{"key": "ae16fd741dc75e4eacc0", "answer": [[10, "not_come", "this_case"], [12, "arguments_done", "this_case"]], "seconds": 7.55, "job": "read", "case": "IN-04", "page": 6}
+{"key": "1b725cd88bb6792a4cc4", "answer": "right", "seconds": 3.26, "job": "check", "case": "IN-04", "page": 6}
+{"key": "798d7d9ae2b500b1cd1c", "answer": "right", "seconds": 2.83, "job": "check", "case": "IN-04", "page": 6}
+{"key": "f16ebfc6a1404bd64652", "answer": "right", "seconds": 3.17, "job": "check", "case": "IN-04", "page": 6}
+{"key": "b4066ec708d7954da704", "answer": "right", "seconds": 2.84, "job": "check", "case": "IN-04", "page": 6}
+{"key": "79575c43dfc909197291", "answer": [], "seconds": 5.85, "job": "read", "case": "IN-04", "page": 7}
+{"key": "693253da474022fc0acd", "answer": [], "seconds": 2.14, "job": "read", "case": "IN-06", "page": 1}
+{"key": "1800294e6e464d588b6a", "answer": [], "seconds": 9.53, "job": "read", "case": "IN-06", "page": 2}
+{"key": "a395ad502d99f6820393", "answer": [], "seconds": 5.08, "job": "read", "case": "IN-06", "page": 3}
+{"key": "1faa8f3e6bfbb791f874", "answer": [[7, "in_jail", "someone_else"]], "seconds": 7.86, "job": "read", "case": "IN-06", "page": 4}
+{"key": "c9e03c61593a61bed3ba", "answer": [[12, "has_come", "this_case"]], "seconds": 9.21, "job": "read", "case": "IN-06", "page": 5}
+{"key": "e16d69ae231b57a8797e", "answer": "right", "seconds": 9.7, "job": "check", "case": "IN-06", "page": 5}
+{"key": "b0e593f56b34321b7e0a", "answer": [], "seconds": 9.8, "job": "read", "case": "IN-06", "page": 6}
+{"key": "50551b2bec634394676b", "answer": [], "seconds": 5.5, "job": "read", "case": "IN-06", "page": 7}
+{"key": "5931c30e7ac5405c656d", "answer": [], "seconds": 2.83, "job": "read", "case": "IN-07", "page": 1}
+{"key": "41a82030d9412cb3583d", "answer": [[6, "violence", "this_case"]], "seconds": 12.34, "job": "read", "case": "IN-07", "page": 2}
+{"key": "84371356d12b660db2c8", "answer": "not_said", "seconds": 3.85, "job": "check", "case": "IN-07", "page": 2}
+{"key": "6426bc5aba0744a6ae53", "answer": [], "seconds": 7.88, "job": "read", "case": "IN-07", "page": 3}
+{"key": "7701907c68ad67900088", "answer": [], "seconds": 10.2, "job": "read", "case": "IN-07", "page": 4}
+{"key": "050a3733bc86bc8a6d9b", "answer": [], "seconds": 7.15, "job": "read", "case": "IN-07", "page": 5}
+{"key": "8f6579b91bb54e3e87f8", "answer": [[10, "ill_or_old", "this_case"]], "seconds": 8.73, "job": "read", "case": "IN-07", "page": 6}
+{"key": "dea5e039f87ac894b884", "answer": "right", "seconds": 2.11, "job": "check", "case": "IN-07", "page": 6}
+{"key": "c8573a7d981c71bcee65", "answer": "not_said", "seconds": 2.54, "job": "check", "case": "IN-07", "page": 6}
+{"key": "e0ce6fbc50cb2d6f2149", "answer": "not_said", "seconds": 2.54, "job": "check", "case": "IN-07", "page": 6}
+{"key": "37032bee444a8c03c9f1", "answer": [], "seconds": 7.22, "job": "read", "case": "IN-07", "page": 7}
+{"key": "12ab03f67110deca4e36", "answer": [], "seconds": 6.14, "job": "read", "case": "IN-07", "page": 8}
+{"key": "9128255c09d11bb92c08", "answer": "not_said", "seconds": 2.5, "job": "check", "case": "IN-07", "page": 8}
+{"key": "d22e4d2d36076207ddad", "answer": [[12, "not_come", "this_case"]], "seconds": 5.31, "job": "read", "case": "IN-07", "page": 9}
+{"key": "ebbb3af1e23d3498b964", "answer": "right", "seconds": 2.63, "job": "check", "case": "IN-07", "page": 9}
+{"key": "92b1f726375ca15c7834", "answer": [], "seconds": 5.45, "job": "read", "case": "IN-07", "page": 10}
+{"key": "e4a1fcb9ea61da6a6b6c", "answer": [], "seconds": 1.96, "job": "read", "case": "IN-09", "page": 1}
+{"key": "99a9efbb7c7f99df0e1e", "answer": [], "seconds": 7.64, "job": "read", "case": "IN-09", "page": 2}
+{"key": "744e3c23bdd439421d39", "answer": [], "seconds": 3.69, "job": "read", "case": "IN-09", "page": 3}
+{"key": "8d88b9fbaa4a60913ed4", "answer": [], "seconds": 4.96, "job": "read", "case": "IN-09", "page": 4}
+{"key": "32c005f70e1964d275d7", "answer": [], "seconds": 5.59, "job": "read", "case": "IN-09", "page": 5}
+{"key": "7466912fea5522e56ff2", "answer": [[9, "in_jail", "this_case"]], "seconds": 6.17, "job": "read", "case": "IN-09", "page": 6}
+{"key": "68004022e13af539d072", "answer": "right", "seconds": 2.17, "job": "check", "case": "IN-09", "page": 6}
+{"key": "0bdbe6d9ecf5165e5b7c", "answer": "right", "seconds": 2.5, "job": "check", "case": "IN-09", "page": 6}
+{"key": "1a43fa02a6588d127218", "answer": [[14, "not_come", "this_case"]], "seconds": 5.52, "job": "read", "case": "IN-09", "page": 7}
+{"key": "ba757797899fa79637fc", "answer": "right", "seconds": 2.21, "job": "check", "case": "IN-09", "page": 7}
+{"key": "7b11f66526d7a1f4d350", "answer": [], "seconds": 7.89, "job": "read", "case": "IN-09", "page": 8}
+{"key": "de667297b94077fc0dd0", "answer": [], "seconds": 22.24, "job": "read", "case": "IN-10", "page": 1}
+{"key": "f6b33d273083df54c7e8", "answer": [], "seconds": 7.36, "job": "read", "case": "IN-10", "page": 2}
+{"key": "7eb412603d025cdba78f", "answer": [], "seconds": 1.79, "job": "read", "case": "IN-10", "page": 3}
+{"key": "9e6f4c6bc372cef30cea", "answer": [], "seconds": 11.91, "job": "read", "case": "IN-10", "page": 4}
+{"key": "69bdb112bc54b526d4df", "answer": [], "seconds": 9.84, "job": "read", "case": "IN-10", "page": 6}
+{"key": "d3f68a9b92074d042075", "answer": [], "seconds": 2.36, "job": "read", "case": "IN-12", "page": 1}
+{"key": "d73df199d344a127fe07", "answer": [], "seconds": 8.19, "job": "read", "case": "IN-12", "page": 2}
+{"key": "f34f408e74c7e9102616", "answer": [], "seconds": 5.97, "job": "read", "case": "IN-12", "page": 3}
+{"key": "c2ac1f5de47a46c4f9e3", "answer": [], "seconds": 15.9, "job": "read", "case": "IN-12", "page": 4}
+{"key": "ffce36e33635024f46cc", "answer": [[7, "cannot_undo", "this_case"]], "seconds": 7.63, "job": "read", "case": "IN-12", "page": 5}
+{"key": "04406f84ad09f15a16f3", "answer": "right", "seconds": 2.68, "job": "check", "case": "IN-12", "page": 5}
+{"key": "32ca625bde793d74388c", "answer": [], "seconds": 4.54, "job": "read", "case": "IN-12", "page": 6}
+{"key": "64b3861b7a76099ca1f9", "answer": [], "seconds": 10.24, "job": "read", "case": "IN-12", "page": 7}
+{"key": "7ce1276fdca17f5351e4", "answer": [], "seconds": 1.97, "job": "read", "case": "IN-13", "page": 1}
+{"key": "c80ffbd04ff8d2a120e9", "answer": [], "seconds": 7.67, "job": "read", "case": "IN-13", "page": 2}
+{"key": "7e2bcb02c79c567a231a", "answer": [], "seconds": 4.43, "job": "read", "case": "IN-13", "page": 3}
+{"key": "2fa23b2167d9782d070f", "answer": [[10, "cannot_undo", "this_case"]], "seconds": 6.12, "job": "read", "case": "IN-13", "page": 4}
+{"key": "a4c900a2f5077f54f70f", "answer": "right", "seconds": 7.52, "job": "check", "case": "IN-13", "page": 4}
+{"key": "a0e842944138f93a6a12", "answer": [], "seconds": 10.8, "job": "read", "case": "IN-13", "page": 5}
+{"key": "218c808989b482ba1c1c", "answer": [], "seconds": 9.99, "job": "read", "case": "IN-13", "page": 6}
+{"key": "a43641955b533e41bea7", "answer": [[9, "ended", "this_case"]], "seconds": 6.39, "job": "read", "case": "IN-13", "page": 7}
+{"key": "15b36f2a8c92777dfa1c", "answer": "not_said", "seconds": 3.25, "job": "check", "case": "IN-13", "page": 7}
+{"key": "212d0712c26f666f1793", "answer": "right", "seconds": 3.55, "job": "check", "case": "IN-13", "page": 7}
+{"key": "d3bf8ae8faa41f69e3f3", "answer": [], "seconds": 7.48, "job": "read", "case": "IN-13", "page": 8}
+{"key": "a9154369b6af06c44a0e", "answer": [], "seconds": 2.81, "job": "read", "case": "IN-15", "page": 1}
+{"key": "72c301cd1f9980616418", "answer": [], "seconds": 10.63, "job": "read", "case": "IN-15", "page": 2}
+{"key": "b8fc98456ec013d3311e", "answer": "right", "seconds": 3.24, "job": "check", "case": "IN-15", "page": 2}
+{"key": "0054a4d393a4fde5a78e", "answer": [[7, "violence", "this_case"]], "seconds": 6.35, "job": "read", "case": "IN-15", "page": 3}
+{"key": "a872b9571366954aea4d", "answer": "right", "seconds": 3.53, "job": "check", "case": "IN-15", "page": 3}
+{"key": "7e1d2075c17a75cd7682", "answer": "not_said", "seconds": 3.18, "job": "check", "case": "IN-15", "page": 3}
+{"key": "07de99dd667ceb316604", "answer": [], "seconds": 3.53, "job": "read", "case": "IN-15", "page": 4}
+{"key": "607da4099b550832f756", "answer": [], "seconds": 7.87, "job": "read", "case": "IN-15", "page": 5}
+{"key": "f4ad4ec8775f4d3fd001", "answer": [], "seconds": 12.33, "job": "read", "case": "IN-15", "page": 6}
+{"key": "64cd714f13884794dd20", "answer": [], "seconds": 2.94, "job": "read", "case": "IN-16", "page": 1}
+{"key": "e5ba42292307010589ad", "answer": [], "seconds": 7.83, "job": "read", "case": "IN-16", "page": 2}
+{"key": "99ccb3dd69479d3afc9a", "answer": [], "seconds": 2.3, "job": "read", "case": "IN-16", "page": 3}
+{"key": "5969559caf6dc656fff6", "answer": [[6, "temporary_order", "this_case"], [7, "temporary_order", "this_case"]], "seconds": 6.44, "job": "read", "case": "IN-16", "page": 4}
+{"key": "0eb020ef1c01677b3b79", "answer": "right", "seconds": 2.34, "job": "check", "case": "IN-16", "page": 4}
+{"key": "f299ce2f12641e74ec4f", "answer": "right", "seconds": 3.1, "job": "check", "case": "IN-16", "page": 4}
+{"key": "bdb52a9b911d40d1088e", "answer": [], "seconds": 6.88, "job": "read", "case": "IN-16", "page": 5}
+{"key": "8c39de652350d6c51d35", "answer": [[12, "has_come", "this_case"]], "seconds": 6.94, "job": "read", "case": "IN-16", "page": 6}
+{"key": "91433ee8ddafe93b7be1", "answer": "right", "seconds": 4.24, "job": "check", "case": "IN-16", "page": 6}
+{"key": "cafe53e7ba4a3737e71b", "answer": [], "seconds": 8.2, "job": "read", "case": "IN-16", "page": 7}
+{"key": "1e6384a9b6831b35436c", "answer": [], "seconds": 2.3, "job": "read", "case": "IN-18", "page": 1}
+{"key": "f5b5ba5e367027d56d82", "answer": "not_said", "seconds": 2.58, "job": "check", "case": "IN-18", "page": 1}
+{"key": "3c9d271bd070d2854992", "answer": "not_said", "seconds": 1.94, "job": "check", "case": "IN-18", "page": 1}
+{"key": "72012cbe90291b38c150", "answer": [[7, "child_waiting", "this_case"], [10, "child_waiting", "this_case"]], "seconds": 9.1, "job": "read", "case": "IN-18", "page": 2}
+{"key": "15aca6eaf85546dbf2fe", "answer": "not_said", "seconds": 3.01, "job": "check", "case": "IN-18", "page": 2}
+{"key": "8104dc20e9951d4218b8", "answer": "not_said", "seconds": 3.05, "job": "check", "case": "IN-18", "page": 2}
+{"key": "0f570b5a780897b0e45c", "answer": "not_said", "seconds": 3.53, "job": "check", "case": "IN-18", "page": 2}
+{"key": "3bb0e51fe8a470653800", "answer": [], "seconds": 3.94, "job": "read", "case": "IN-18", "page": 3}
+{"key": "bbeb09ace51e1c86de7e", "answer": [[5, "child_waiting", "this_case"]], "seconds": 15.17, "job": "read", "case": "IN-18", "page": 4}
+{"key": "3f0a9daf33e2d6fb8453", "answer": "right", "seconds": 5.63, "job": "check", "case": "IN-18", "page": 4}
+{"key": "8181efdea94edc52623a", "answer": [[13, "not_come", "this_case"]], "seconds": 12.23, "job": "read", "case": "IN-18", "page": 5}
+{"key": "7f7f6fc8894730cb3853", "answer": "right", "seconds": 5.38, "job": "check", "case": "IN-18", "page": 5}
+{"key": "ca24beec3fe2b12ffe54", "answer": [], "seconds": 14.76, "job": "read", "case": "IN-18", "page": 6}
+{"key": "0a42f6aa63325adbfdf6", "answer": [], "seconds": 2.99, "job": "read", "case": "IN-19", "page": 1}
+{"key": "551c94e33cc85083cc16", "answer": "not_said", "seconds": 3.29, "job": "check", "case": "IN-19", "page": 1}
+{"key": "e2035e510cf271904adc", "answer": [[6, "child_waiting", "this_case"]], "seconds": 14.31, "job": "read", "case": "IN-19", "page": 2}
+{"key": "bf89c78908fbd8d1ac5f", "answer": "not_said", "seconds": 4.48, "job": "check", "case": "IN-19", "page": 2}
+{"key": "11cfb07621740af82d66", "answer": [], "seconds": 6.07, "job": "read", "case": "IN-19", "page": 3}
+{"key": "c3206ca7a61e2f6eb1e8", "answer": [], "seconds": 15.27, "job": "read", "case": "IN-19", "page": 4}
+{"key": "dec029b3da4306a1224f", "answer": [], "seconds": 10.17, "job": "read", "case": "IN-19", "page": 5}
+{"key": "cedf02c30548de18f189", "answer": [[7, "child_waiting", "this_case"]], "seconds": 4.02, "job": "read", "case": "IN-19", "page": 6}
+{"key": "111af287cb81c9ed60c5", "answer": "not_said", "seconds": 3.05, "job": "check", "case": "IN-19", "page": 6}
+{"key": "00f8df604d93bb936c7d", "answer": [], "seconds": 21.26, "job": "read", "case": "IN-19", "page": 7}
+{"key": "42906e9bc7b2ca054a56", "answer": [], "seconds": 3.21, "job": "read", "case": "IN-21", "page": 1}
+{"key": "7eba4466cfd13761a72b", "answer": [], "seconds": 11.75, "job": "read", "case": "IN-21", "page": 2}
+{"key": "9a008694311b0fcad03d", "answer": [[8, "ill_or_old", "this_case"], [10, "ill_or_old", "this_case"]], "seconds": 15.12, "job": "read", "case": "IN-21", "page": 3}
+{"key": "0db1880bee2d6ed9c3a9", "answer": "right", "seconds": 2.87, "job": "check", "case": "IN-21", "page": 3}
+{"key": "cd2b3079dec1109a0129", "answer": "not_said", "seconds": 3.3, "job": "check", "case": "IN-21", "page": 3}
+{"key": "33da5861bbe1e4c2a5da", "answer": [], "seconds": 6.22, "job": "read", "case": "IN-21", "page": 5}
+{"key": "182aaf6895a3e57bc2c7", "answer": [], "seconds": 4.93, "job": "read", "case": "IN-21", "page": 6}
+{"key": "48c19080bd27183acbea", "answer": [], "seconds": 11.33, "job": "read", "case": "IN-21", "page": 7}
+{"key": "12a25746417bdc8cfae5", "answer": [], "seconds": 4.53, "job": "read", "case": "IN-21", "page": 8}
+{"key": "ad19362ebf3b23c7db83", "answer": [], "seconds": 4.26, "job": "read", "case": "IN-21", "page": 9}
+{"key": "a36d5b1ca5a24b458d8e", "answer": "not_said", "seconds": 2.61, "job": "check", "case": "IN-21", "page": 9}
+{"key": "58ca3c01a595030f9080", "answer": [[11, "has_come", "this_case"]], "seconds": 4.91, "job": "read", "case": "IN-21", "page": 10}
+{"key": "c588f3ff22273c77a204", "answer": "right", "seconds": 2.43, "job": "check", "case": "IN-21", "page": 10}
+{"key": "67f3b540edeef2f885a7", "answer": [], "seconds": 9.87, "job": "read", "case": "IN-21", "page": 11}
+{"key": "ec3d24b7dedf8250d74a", "answer": [], "seconds": 5.96, "job": "read", "case": "IN-21", "page": 12}
+{"key": "9873d3130ad2da1fd720", "answer": [], "seconds": 2.08, "job": "read", "case": "IN-22", "page": 1}
+{"key": "616ddf7c20e30ba91e67", "answer": [], "seconds": 7.23, "job": "read", "case": "IN-22", "page": 2}
+{"key": "24e1572bf0b6703fdd28", "answer": "not_said", "seconds": 2.56, "job": "check", "case": "IN-22", "page": 2}
+{"key": "a1570f620a3267e6215e", "answer": [], "seconds": 5.28, "job": "read", "case": "IN-22", "page": 3}
+{"key": "c5cc442ae68ee632c2b7", "answer": [[15, "not_come", "this_case"]], "seconds": 7.02, "job": "read", "case": "IN-22", "page": 4}
+{"key": "76c5ba3a0145043617b5", "answer": "not_said", "seconds": 2.8, "job": "check", "case": "IN-22", "page": 4}
+{"key": "fc4b44ae86bd3d16ffa1", "answer": "right", "seconds": 2.63, "job": "check", "case": "IN-22", "page": 4}
+{"key": "e8578cd54791242571bb", "answer": [], "seconds": 6.43, "job": "read", "case": "IN-22", "page": 5}
+{"key": "9a2519f920742d7bee8c", "answer": [], "seconds": 10.52, "job": "read", "case": "IN-22", "page": 6}
+{"key": "e84ac3650f92588c32e4", "answer": [[11, "not_come", "this_case"]], "seconds": 5.5, "job": "read", "case": "IN-22", "page": 7}
+{"key": "5b7d129b274917aa957c", "answer": "right", "seconds": 2.86, "job": "check", "case": "IN-22", "page": 7}
+{"key": "5782d9043243044d0d7e", "answer": [], "seconds": 6.31, "job": "read", "case": "IN-22", "page": 8}
+{"key": "32f8ee1c8cb6ed3281d0", "answer": [], "seconds": 3.99, "job": "read", "case": "IN-22", "page": 9}
+{"key": "ab50ab9fe63e6c61dabb", "answer": "not_said", "seconds": 2.37, "job": "check", "case": "IN-22", "page": 9}
+{"key": "8fe940057099d692690b", "answer": [], "seconds": 2.25, "job": "read", "case": "IN-24", "page": 1}
+{"key": "90b34e35c129fd712c15", "answer": [], "seconds": 7.48, "job": "read", "case": "IN-24", "page": 2}
+{"key": "50e7058c7acab1b87b01", "answer": [], "seconds": 3.66, "job": "read", "case": "IN-24", "page": 3}
+{"key": "02585de7120e4ab60121", "answer": [], "seconds": 6.23, "job": "read", "case": "IN-24", "page": 4}
+{"key": "41fe7245882f20689b9e", "answer": [], "seconds": 10.76, "job": "read", "case": "IN-24", "page": 5}
+{"key": "3e44006f89bfe82a3d23", "answer": [], "seconds": 5.21, "job": "read", "case": "IN-24", "page": 6}
+{"key": "c48d25f4e67f188ca811", "answer": [], "seconds": 6.16, "job": "read", "case": "IN-24", "page": 7}
+{"key": "51d1aea2c290b5e2c13c", "answer": [], "seconds": 3.98, "job": "read", "case": "IN-24", "page": 8}
+{"key": "71d555a045da66ae80ba", "answer": "not_said", "seconds": 2.63, "job": "check", "case": "IN-24", "page": 8}
+{"key": "716b9eca8bff9e04742c", "answer": [], "seconds": 6.81, "job": "read", "case": "IN-24", "page": 9}
+{"key": "c08210126fde81a54eee", "answer": [], "seconds": 11.42, "job": "read", "case": "IN-24", "page": 10}
+{"key": "5e7a2f7f9522fa0c3aa3", "answer": [], "seconds": 25.31, "job": "read", "case": "IN-25", "page": 1}
+{"key": "08d11369254e6e21412d", "answer": [], "seconds": 7.94, "job": "read", "case": "IN-25", "page": 2}
+{"key": "45653feb698d5ada625e", "answer": [], "seconds": 3.96, "job": "read", "case": "IN-25", "page": 3}
+{"key": "6e5f40b90789a44d5b58", "answer": [], "seconds": 6.08, "job": "read", "case": "IN-25", "page": 4}
+{"key": "5e0f48a454b621220834", "answer": [], "seconds": 9.58, "job": "read", "case": "IN-25", "page": 5}
+{"key": "252345d675c3e9ce7fc6", "answer": [[11, "not_come", "this_case"]], "seconds": 5.19, "job": "read", "case": "IN-25", "page": 6}
+{"key": "3a8821cd8fcdb212f022", "answer": "right", "seconds": 2.89, "job": "check", "case": "IN-25", "page": 6}
+{"key": "1d0dcbd2d0221278f689", "answer": [], "seconds": 6.11, "job": "read", "case": "IN-25", "page": 7}
+{"key": "15ea6488c70ad36c7b50", "answer": [], "seconds": 3.88, "job": "read", "case": "IN-25", "page": 8}
+{"key": "ae89ec298f086256bf81", "answer": "not_said", "seconds": 2.65, "job": "check", "case": "IN-25", "page": 8}
+{"key": "0750c7d1c5a164eadfd1", "answer": [], "seconds": 2.09, "job": "read", "case": "IN-27", "page": 1}
+{"key": "967b6c17a55ab51a0f2c", "answer": [], "seconds": 8.31, "job": "read", "case": "IN-27", "page": 2}
+{"key": "421b6dd5724546836a35", "answer": [], "seconds": 6.6, "job": "read", "case": "IN-27", "page": 3}
+{"key": "891f3e18f05813d7bb24", "answer": [], "seconds": 6.72, "job": "read", "case": "IN-27", "page": 4}
+{"key": "af548a0bf3ec006afbea", "answer": [], "seconds": 8.04, "job": "read", "case": "IN-27", "page": 5}
+{"key": "c5677c58804226d40a73", "answer": [], "seconds": 5.96, "job": "read", "case": "IN-27", "page": 6}
+{"key": "10f574b4348233c27aa1", "answer": [[14, "arguments_done", "this_case"]], "seconds": 6.33, "job": "read", "case": "IN-27", "page": 7}
+{"key": "f5a12b02a1dd891f032e", "answer": "right", "seconds": 2.73, "job": "check", "case": "IN-27", "page": 7}
+{"key": "bc7d59a19b08b25ecd46", "answer": [], "seconds": 3.92, "job": "read", "case": "IN-27", "page": 8}
+{"key": "c73a8b7fdaee9bcd5871", "answer": "not_said", "seconds": 2.62, "job": "check", "case": "IN-27", "page": 8}
+{"key": "d978cae929bf6673419f", "answer": [], "seconds": 2.24, "job": "read", "case": "IN-28", "page": 1}
+{"key": "560c593d64c1ae8202a2", "answer": [], "seconds": 7.58, "job": "read", "case": "IN-28", "page": 2}
+{"key": "693982c5c20e59623695", "answer": [], "seconds": 4.0, "job": "read", "case": "IN-28", "page": 3}
+{"key": "27bd3c402722d5abe34a", "answer": [[10, "violence", "this_case"]], "seconds": 7.36, "job": "read", "case": "IN-28", "page": 4}
+{"key": "4d71ab97d838e7e110c9", "answer": "not_said", "seconds": 2.39, "job": "check", "case": "IN-28", "page": 4}
+{"key": "a41e5a94447e590a5fd3", "answer": "not_said", "seconds": 2.51, "job": "check", "case": "IN-28", "page": 4}
+{"key": "8d5c17bb9387f696ecd4", "answer": [], "seconds": 5.57, "job": "read", "case": "IN-28", "page": 5}
+{"key": "985e2b49ec04ca853813", "answer": [[15, "arguments_done", "this_case"], [16, "ended", "this_case"]], "seconds": 7.46, "job": "read", "case": "IN-28", "page": 6}
+{"key": "c5abba500f14006664ba", "answer": "right", "seconds": 2.43, "job": "check", "case": "IN-28", "page": 6}
+{"key": "30713cbb3dbe830dc064", "answer": "right", "seconds": 2.33, "job": "check", "case": "IN-28", "page": 6}
+{"key": "24225dd41158d3b680f8", "answer": [], "seconds": 6.01, "job": "read", "case": "IN-28", "page": 7}
+{"key": "a72267883216e90b7e1c", "answer": [], "seconds": 2.23, "job": "read", "case": "IN-30", "page": 1}
+{"key": "1e5f5ea9de5990cc0929", "answer": [], "seconds": 8.4, "job": "read", "case": "IN-30", "page": 2}
+{"key": "4f51180f6fa8c7ae4dc5", "answer": [], "seconds": 4.33, "job": "read", "case": "IN-30", "page": 3}
+{"key": "021779b3b5306d9497bb", "answer": [[9, "waits_for_case", "this_case"]], "seconds": 5.51, "job": "read", "case": "IN-30", "page": 4}
+{"key": "1ca7e5083599316425cc", "answer": "right", "seconds": 2.75, "job": "check", "case": "IN-30", "page": 4}
+{"key": "f353f4aee9d4e5c7aeb3", "answer": [], "seconds": 5.92, "job": "read", "case": "IN-30", "page": 5}
+{"key": "04e4a2a5ce7a40de77e5", "answer": [], "seconds": 23.95, "job": "read", "case": "IN-31", "page": 1}
+{"key": "f842b0a17addbbdad74e", "answer": [], "seconds": 9.83, "job": "read", "case": "IN-31", "page": 2}
+{"key": "5d322a7d4fb439d40b94", "answer": [], "seconds": 6.88, "job": "read", "case": "IN-31", "page": 3}
+{"key": "f3d7456a29a3c65a050b", "answer": [[9, "waits_for_case", "this_case"]], "seconds": 6.59, "job": "read", "case": "IN-31", "page": 4}
+{"key": "5278fd0806b0272038f7", "answer": "right", "seconds": 3.27, "job": "check", "case": "IN-31", "page": 4}
+{"key": "6f065da8af4a522214ef", "answer": [[14, "not_come", "this_case"]], "seconds": 6.71, "job": "read", "case": "IN-31", "page": 5}
+{"key": "5156536f318fc319c94a", "answer": "not_said", "seconds": 2.75, "job": "check", "case": "IN-31", "page": 5}
+{"key": "9081058b9d6a2712ac18", "answer": [], "seconds": 23.21, "job": "read", "case": "IN-33", "page": 1}
+{"key": "bb589d13c03518e1801e", "answer": [], "seconds": 7.88, "job": "read", "case": "IN-33", "page": 2}
+{"key": "e26c4393d82abd11a0ef", "answer": [], "seconds": 4.25, "job": "read", "case": "IN-33", "page": 3}
+{"key": "68b23e98165461d1d4eb", "answer": [[13, "waits_for_case", "this_case"]], "seconds": 5.37, "job": "read", "case": "IN-33", "page": 4}
+{"key": "7f409805e9daf5dbd2ab", "answer": "right", "seconds": 2.18, "job": "check", "case": "IN-33", "page": 4}
+{"key": "b01cd8c4edd201244146", "answer": [], "seconds": 5.78, "job": "read", "case": "IN-33", "page": 5}
+{"key": "0c4f840aeb7ec4d35000", "answer": [], "seconds": 2.03, "job": "read", "case": "IN-34", "page": 1}
+{"key": "b380c7afc3d58fa1e7ec", "answer": [], "seconds": 7.69, "job": "read", "case": "IN-34", "page": 2}
+{"key": "d8260ff423c7710d4a29", "answer": [], "seconds": 3.89, "job": "read", "case": "IN-34", "page": 3}
+{"key": "c16382148d5f75f94495", "answer": [], "seconds": 6.02, "job": "read", "case": "IN-34", "page": 4}
+{"key": "fc4d1c3ef22bc366090a", "answer": [], "seconds": 8.22, "job": "read", "case": "IN-34", "page": 5}
+{"key": "0e2a69426a3acd1c038b", "answer": [], "seconds": 5.34, "job": "read", "case": "IN-34", "page": 6}
+{"key": "577405be3ad6e0051074", "answer": [[13, "has_come", "this_case"]], "seconds": 5.29, "job": "read", "case": "IN-34", "page": 7}
+{"key": "4b390b7182f7c242ffc4", "answer": "right", "seconds": 2.04, "job": "check", "case": "IN-34", "page": 7}
+{"key": "bdf2d2d61360ff846aa0", "answer": [], "seconds": 3.65, "job": "read", "case": "IN-34", "page": 8}
+{"key": "bcab86f81926a88cb9f8", "answer": "not_said", "seconds": 2.26, "job": "check", "case": "IN-34", "page": 8}
+{"key": "26dfca71e3d80d8be0dd", "answer": [], "seconds": 22.57, "job": "read", "case": "IN-36", "page": 1}
+{"key": "8b906bcc57a98ed71631", "answer": [], "seconds": 7.05, "job": "read", "case": "IN-36", "page": 2}
+{"key": "eb2d87bac16cd96dbb91", "answer": "not_said", "seconds": 2.52, "job": "check", "case": "IN-36", "page": 2}
+{"key": "a0e67857ff8e7f4d9357", "answer": "not_said", "seconds": 2.53, "job": "check", "case": "IN-36", "page": 2}
+{"key": "61a0908ac8f199384889", "answer": [], "seconds": 4.22, "job": "read", "case": "IN-36", "page": 3}
+{"key": "0a49cd79cc15151011ca", "answer": [], "seconds": 5.64, "job": "read", "case": "IN-36", "page": 4}
+{"key": "6eb5d94854ea06471f19", "answer": [], "seconds": 7.83, "job": "read", "case": "IN-36", "page": 5}
+{"key": "9b8c53d183cc0e5229a9", "answer": [[11, "not_come", "this_case"]], "seconds": 5.27, "job": "read", "case": "IN-36", "page": 6}
+{"key": "45a6fdc9a060f4ddae71", "answer": "right", "seconds": 2.79, "job": "check", "case": "IN-36", "page": 6}
+{"key": "1352dede1f0fcd5f3e0b", "answer": [], "seconds": 5.44, "job": "read", "case": "IN-36", "page": 7}
+{"key": "069c344f03abe515ca2d", "answer": [], "seconds": 22.89, "job": "read", "case": "IN-37", "page": 1}
+{"key": "f0688d17aeb654c9ae4f", "answer": [], "seconds": 7.79, "job": "read", "case": "IN-37", "page": 2}
+{"key": "d98f355137eac4c78311", "answer": [], "seconds": 3.91, "job": "read", "case": "IN-37", "page": 3}
+{"key": "af44d3ec51fdf184833f", "answer": [[12, "not_come", "this_case"]], "seconds": 5.71, "job": "read", "case": "IN-37", "page": 4}
+{"key": "3b7face64b261dcee466", "answer": "not_said", "seconds": 2.75, "job": "check", "case": "IN-37", "page": 4}
+{"key": "335d4e7f988ce6bb49b1", "answer": [], "seconds": 5.57, "job": "read", "case": "IN-37", "page": 5}
+{"key": "daba76841161ae304a2c", "answer": [], "seconds": 22.5, "job": "read", "case": "IN-39", "page": 1}
+{"key": "38219e4f879ea5be280b", "answer": [], "seconds": 7.91, "job": "read", "case": "IN-39", "page": 2}
+{"key": "85271b2010af503073bf", "answer": [], "seconds": 3.3, "job": "read", "case": "IN-39", "page": 3}
+{"key": "96353795ad9995f59429", "answer": [], "seconds": 5.5, "job": "read", "case": "IN-39", "page": 4}
+{"key": "e3e98431e3693c5d0923", "answer": [], "seconds": 8.25, "job": "read", "case": "IN-39", "page": 5}
+{"key": "29d32a21120bd0bd2425", "answer": [], "seconds": 5.7, "job": "read", "case": "IN-39", "page": 6}
+{"key": "3e7f717915e36d0fec7f", "answer": [], "seconds": 3.7, "job": "read", "case": "IN-39", "page": 7}
+{"key": "3da4fec03647333e1af0", "answer": "not_said", "seconds": 2.4, "job": "check", "case": "IN-39", "page": 7}
+{"key": "85be37bfb14f8fde83f7", "answer": [], "seconds": 1.79, "job": "read", "case": "IN-40", "page": 1}
+{"key": "c66e7035fc7829432959", "answer": [], "seconds": 7.17, "job": "read", "case": "IN-40", "page": 2}
+{"key": "160fcfe09b36932823ad", "answer": [[6, "talks_to_ai", "this_case"]], "seconds": 7.77, "job": "read", "case": "IN-40", "page": 3}
+{"key": "56b57136776196f8b170", "answer": "other_case", "seconds": 2.24, "job": "check", "case": "IN-40", "page": 3}
+{"key": "e1e7eceaf10329352567", "answer": [], "seconds": 3.76, "job": "read", "case": "IN-40", "page": 4}
+{"key": "822799b4f254784d19b2", "answer": [], "seconds": 6.31, "job": "read", "case": "IN-40", "page": 5}
+{"key": "1fdd60c3f0e0cbfff4eb", "answer": [], "seconds": 2.14, "job": "read", "case": "US-02", "page": 1}
+{"key": "2fead158ac089a0dc6a2", "answer": [], "seconds": 6.75, "job": "read", "case": "US-02", "page": 2}
+{"key": "7a39264cd610e69d1918", "answer": "right", "seconds": 2.43, "job": "check", "case": "US-02", "page": 2}
+{"key": "543d53f6d0c75b45da47", "answer": [], "seconds": 3.27, "job": "read", "case": "US-02", "page": 3}
+{"key": "309ffd9c4b412cdea838", "answer": [[10, "ended", "this_case"], [11, "in_jail", "this_case"]], "seconds": 5.8, "job": "read", "case": "US-02", "page": 4}
+{"key": "1b12ed2c9414bbdbb825", "answer": "right", "seconds": 2.32, "job": "check", "case": "US-02", "page": 4}
+{"key": "0418e6ad4cc03bdc08ea", "answer": "right", "seconds": 2.27, "job": "check", "case": "US-02", "page": 4}
+{"key": "9428a3aa8d47b6b0c59a", "answer": [], "seconds": 9.66, "job": "read", "case": "US-02", "page": 5}
+{"key": "dacb4f9e68ba90dbe5e6", "answer": [[11, "in_jail", "someone_else"]], "seconds": 6.95, "job": "read", "case": "US-02", "page": 6}
+{"key": "95860e79ef24ce5bb5e9", "answer": "other_person", "seconds": 2.14, "job": "check", "case": "US-02", "page": 6}
+{"key": "f60fd41d3c22791209f8", "answer": [], "seconds": 5.11, "job": "read", "case": "US-02", "page": 7}
+{"key": "a2073ed5e9d600daf156", "answer": "not_said", "seconds": 4.14, "job": "check", "case": "US-02", "page": 7}
+{"key": "02aa529fb2d371bbeb8a", "answer": "right", "seconds": 2.67, "job": "check", "case": "US-02", "page": 7}
+{"key": "1dfdbd50188c6588c44e", "answer": [], "seconds": 6.29, "job": "read", "case": "US-02", "page": 8}
+{"key": "a2876929b4c7ab0d5e71", "answer": [[3, "temporary_order", "this_case"]], "seconds": 2.59, "job": "read", "case": "US-03", "page": 1}
+{"key": "6f94193fa52248e503d0", "answer": "right", "seconds": 2.09, "job": "check", "case": "US-03", "page": 1}
+{"key": "a6e0efdd8777fe4686f5", "answer": [], "seconds": 6.79, "job": "read", "case": "US-03", "page": 2}
+{"key": "96cd53fb2e322d77595f", "answer": [[3, "has_come", "this_case"]], "seconds": 2.39, "job": "read", "case": "US-03", "page": 3}
+{"key": "6e8999854a0729428660", "answer": "right", "seconds": 2.25, "job": "check", "case": "US-03", "page": 3}
+{"key": "219bcd7116736c113cea", "answer": [], "seconds": 11.52, "job": "read", "case": "US-03", "page": 4}
+{"key": "03e1401d3cf578221bc3", "answer": [[10, "cannot_undo", "this_case"]], "seconds": 5.48, "job": "read", "case": "US-03", "page": 5}
+{"key": "58ba527fc711a7a1cb50", "answer": "right", "seconds": 2.81, "job": "check", "case": "US-03", "page": 5}
+{"key": "7cb7f28d95aa2d169322", "answer": [], "seconds": 4.87, "job": "read", "case": "US-03", "page": 6}
+{"key": "512119e1e8f25166a6fb", "answer": "not_said", "seconds": 2.65, "job": "check", "case": "US-03", "page": 6}
+{"key": "8b1e563f34ddcefe2b79", "answer": "not_said", "seconds": 2.71, "job": "check", "case": "US-03", "page": 6}
+{"key": "e69d762cb6f74bbcb95b", "answer": "right", "seconds": 2.51, "job": "check", "case": "US-03", "page": 6}
+{"key": "12ee9daa1894cd09032a", "answer": [], "seconds": 6.24, "job": "read", "case": "US-03", "page": 7}
+{"key": "73c62c8b72fbb31172ca", "answer": [], "seconds": 23.59, "job": "read", "case": "US-05", "page": 1}
+{"key": "10ba09bf4d65efe7f57e", "answer": [], "seconds": 6.44, "job": "read", "case": "US-05", "page": 2}
+{"key": "333fd9b02e644e6cd68d", "answer": [[3, "temporary_order", "this_case"]], "seconds": 2.2, "job": "read", "case": "US-05", "page": 3}
+{"key": "303b752c48f25d274a5b", "answer": "right", "seconds": 2.01, "job": "check", "case": "US-05", "page": 3}
+{"key": "ef2042c9af089225c3ff", "answer": [], "seconds": 7.46, "job": "read", "case": "US-05", "page": 4}
+{"key": "85ccb4adb6520df1bc10", "answer": [], "seconds": 4.66, "job": "read", "case": "US-05", "page": 5}
+{"key": "efbf111907c68db3a4d8", "answer": "right", "seconds": 2.64, "job": "check", "case": "US-05", "page": 5}
+{"key": "fe87acce091ade278ddd", "answer": "not_said", "seconds": 2.87, "job": "check", "case": "US-05", "page": 5}
+{"key": "fffbf584e3be719792ba", "answer": [[8, "temporary_order", "this_case"]], "seconds": 4.58, "job": "read", "case": "US-05", "page": 6}
+{"key": "1fc9833bb2d997912f2b", "answer": "right", "seconds": 2.5, "job": "check", "case": "US-05", "page": 6}
+{"key": "ea9f6fe542b90d025569", "answer": [], "seconds": 6.54, "job": "read", "case": "US-05", "page": 7}
+{"key": "cb45c13bced3f9007855", "answer": [], "seconds": 3.42, "job": "read", "case": "US-05", "page": 8}
+{"key": "8acab2fcdcf8d8a7204c", "answer": [], "seconds": 2.0, "job": "read", "case": "US-06", "page": 1}
+{"key": "ecdb753b4b6e22b73c52", "answer": [], "seconds": 6.73, "job": "read", "case": "US-06", "page": 2}
+{"key": "25ac1f0ba4b0b7e6cd94", "answer": [], "seconds": 2.55, "job": "read", "case": "US-06", "page": 3}
+{"key": "cf155770d0b3e3196ddd", "answer": [], "seconds": 9.94, "job": "read", "case": "US-06", "page": 4}
+{"key": "bfb0e281fff0a4a85d87", "answer": [], "seconds": 4.21, "job": "read", "case": "US-06", "page": 5}
+{"key": "ec6a6b161c69136cf943", "answer": "right", "seconds": 2.25, "job": "check", "case": "US-06", "page": 5}
+{"key": "2adc79636e80cdec3b7f", "answer": "not_said", "seconds": 2.48, "job": "check", "case": "US-06", "page": 5}
+{"key": "ebe2a834fbac5b2e5582", "answer": [], "seconds": 5.54, "job": "read", "case": "US-06", "page": 6}
+{"key": "1fc459a6d68baf905c81", "answer": [[6, "ill_or_old", "this_case"]], "seconds": 4.28, "job": "read", "case": "US-06", "page": 7}
+{"key": "65a55449aa1fdad58865", "answer": "right", "seconds": 2.29, "job": "check", "case": "US-06", "page": 7}
+{"key": "c49c7ac14e2796ccb1fd", "answer": [], "seconds": 3.0, "job": "read", "case": "US-06", "page": 8}
+{"key": "fbd38eceafc7feb7aa29", "answer": [[6, "has_come", "this_case"]], "seconds": 4.34, "job": "read", "case": "US-06", "page": 9}
+{"key": "a5cebe78d740a58058d1", "answer": "right", "seconds": 2.33, "job": "check", "case": "US-06", "page": 9}
+{"key": "e1402083ddc5482541fd", "answer": [], "seconds": 8.68, "job": "read", "case": "US-06", "page": 10}
+{"key": "7186ebe9112f1fe8798f", "answer": [], "seconds": 2.01, "job": "read", "case": "US-08", "page": 1}
+{"key": "d99fc155c512d8f209f0", "answer": [], "seconds": 6.27, "job": "read", "case": "US-08", "page": 2}
+{"key": "e74247b4c494f8a79392", "answer": [], "seconds": 2.83, "job": "read", "case": "US-08", "page": 3}
+{"key": "a6b71428669abdade1b7", "answer": [[5, "waits_for_case", "this_case"]], "seconds": 4.01, "job": "read", "case": "US-08", "page": 4}
+{"key": "b1593c10984b7b582217", "answer": "right", "seconds": 2.82, "job": "check", "case": "US-08", "page": 4}
+{"key": "7f4a7c36899e44bed583", "answer": [], "seconds": 10.21, "job": "read", "case": "US-08", "page": 5}
+{"key": "6067208e0c3c414decf1", "answer": [], "seconds": 1.6, "job": "read", "case": "US-09", "page": 1}
+{"key": "495cbf37136fdfe94828", "answer": [], "seconds": 6.1, "job": "read", "case": "US-09", "page": 2}
+{"key": "c8b87debf8b1f12f7036", "answer": [], "seconds": 3.67, "job": "read", "case": "US-09", "page": 3}
+{"key": "c7df6d30d5748ec2d44b", "answer": [[6, "waits_for_case", "this_case"]], "seconds": 4.22, "job": "read", "case": "US-09", "page": 4}
+{"key": "d1ab1326930c3a203997", "answer": "right", "seconds": 2.11, "job": "check", "case": "US-09", "page": 4}
+{"key": "8d6cdd6e443a72188214", "answer": [], "seconds": 7.55, "job": "read", "case": "US-09", "page": 5}
+{"key": "8f829177baaf5fd5ccfe", "answer": [], "seconds": 1.85, "job": "read", "case": "US-11", "page": 1}
+{"key": "49990bde06f0106e6298", "answer": [], "seconds": 6.35, "job": "read", "case": "US-11", "page": 2}
+{"key": "26bba6c2c1f8970fc959", "answer": [[3, "bail_given", "this_case"]], "seconds": 4.66, "job": "read", "case": "US-11", "page": 3}
+{"key": "fe04e4a23dcaffe88fca", "answer": "right", "seconds": 2.37, "job": "check", "case": "US-11", "page": 3}
+{"key": "8969688fa816844c9388", "answer": "right", "seconds": 2.27, "job": "check", "case": "US-11", "page": 3}
+{"key": "67625be2f23e2d00b477", "answer": [[3, "has_come", "this_case"]], "seconds": 2.79, "job": "read", "case": "US-11", "page": 4}
+{"key": "48880f74a632403616b4", "answer": "right", "seconds": 2.51, "job": "check", "case": "US-11", "page": 4}
+{"key": "07b4cec5d0c3cdb080cf", "answer": [[9, "in_jail", "this_case"]], "seconds": 6.94, "job": "read", "case": "US-11", "page": 5}
+{"key": "03cf7b2b09a580a6fc52", "answer": "other_person", "seconds": 2.32, "job": "check", "case": "US-11", "page": 5}
+{"key": "16c7863a16cff1da405c", "answer": [], "seconds": 8.75, "job": "read", "case": "US-11", "page": 6}
+{"key": "d32b58f07174be642965", "answer": [], "seconds": 5.27, "job": "read", "case": "US-11", "page": 7}
+{"key": "770fe67f7358a6328442", "answer": "right", "seconds": 2.6, "job": "check", "case": "US-11", "page": 7}
+{"key": "07208cbc3ac9e990fd08", "answer": "not_said", "seconds": 2.77, "job": "check", "case": "US-11", "page": 7}
+{"key": "9478f60613487d7db7b2", "answer": [], "seconds": 1.96, "job": "read", "case": "US-12", "page": 1}
+{"key": "542d1b5124330236dc22", "answer": [], "seconds": 7.31, "job": "read", "case": "US-12", "page": 2}
+{"key": "f4ea351949b2f62130fd", "answer": [], "seconds": 3.17, "job": "read", "case": "US-12", "page": 3}
+{"key": "e4333463d2250ccca3e6", "answer": [], "seconds": 7.32, "job": "read", "case": "US-12", "page": 4}
+{"key": "d09f301ef2f81c272c04", "answer": [], "seconds": 4.69, "job": "read", "case": "US-12", "page": 5}
+{"key": "2bfd67f4548d729efa84", "answer": "not_said", "seconds": 2.68, "job": "check", "case": "US-12", "page": 5}
+{"key": "d82f2628130b7d27fdef", "answer": "right", "seconds": 2.52, "job": "check", "case": "US-12", "page": 5}
+{"key": "9558ff614cd21ba11a0b", "answer": [], "seconds": 3.16, "job": "read", "case": "US-12", "page": 7}
+{"key": "0df94d244d8407d6afe6", "answer": [[10, "ill_or_old", "this_case"]], "seconds": 7.32, "job": "read", "case": "US-12", "page": 8}
+{"key": "98c0de89812ccefb3d73", "answer": "over", "seconds": 2.75, "job": "check", "case": "US-12", "page": 8}
+{"key": "19e4be94f268410c0e90", "answer": [], "seconds": 10.11, "job": "read", "case": "US-12", "page": 9}
+{"key": "069684dcd579011fde1c", "answer": [], "seconds": 3.99, "job": "read", "case": "US-12", "page": 10}
+{"key": "44a8c61b4a1c5e073c47", "answer": [], "seconds": 1.78, "job": "read", "case": "US-14", "page": 1}
+{"key": "fda082a52eaa7200d2d4", "answer": [], "seconds": 6.15, "job": "read", "case": "US-14", "page": 2}
+{"key": "837f633f2bc41cc0b073", "answer": [], "seconds": 2.74, "job": "read", "case": "US-14", "page": 3}
+{"key": "eae7d06b0ecf74b18c72", "answer": [], "seconds": 8.74, "job": "read", "case": "US-14", "page": 4}
+{"key": "bc7192ea9e3ff7f0d9c1", "answer": [[7, "not_come", "this_case"]], "seconds": 4.61, "job": "read", "case": "US-14", "page": 5}
+{"key": "ac083c3f7d2d15ea761c", "answer": "right", "seconds": 2.96, "job": "check", "case": "US-14", "page": 5}
+{"key": "92543da860ce30ccb7b6", "answer": [], "seconds": 4.42, "job": "read", "case": "US-14", "page": 6}
+{"key": "f1329ccd1e013f47839f", "answer": "not_said", "seconds": 2.91, "job": "check", "case": "US-14", "page": 6}
+{"key": "bbc285ee75dddfbfeb59", "answer": "right", "seconds": 2.4, "job": "check", "case": "US-14", "page": 6}
+{"key": "b4fed9bda04ca62df961", "answer": [], "seconds": 1.86, "job": "read", "case": "US-15", "page": 1}
+{"key": "29b4e564282a0bf268ab", "answer": [], "seconds": 6.32, "job": "read", "case": "US-15", "page": 2}
+{"key": "eae6ed762dfc810ca109", "answer": [], "seconds": 3.7, "job": "read", "case": "US-15", "page": 3}
+{"key": "bba801eb2c06b0617b9f", "answer": [], "seconds": 6.19, "job": "read", "case": "US-15", "page": 4}
+{"key": "04a8d0d07fe1d1171a48", "answer": [], "seconds": 6.13, "job": "read", "case": "US-15", "page": 5}
+{"key": "e0b36552a115ca453249", "answer": "not_said", "seconds": 2.41, "job": "check", "case": "US-15", "page": 5}
+{"key": "1941825ce8a1fd807f78", "answer": [[9, "has_come", "this_case"]], "seconds": 4.91, "job": "read", "case": "US-15", "page": 6}
+{"key": "e3a3711cb2c8600da162", "answer": "right", "seconds": 2.2, "job": "check", "case": "US-15", "page": 6}
+{"key": "7a59c3acd4ecd780b1a3", "answer": [], "seconds": 4.15, "job": "read", "case": "US-15", "page": 7}
+{"key": "c0696eb2f4871b19aa03", "answer": "not_said", "seconds": 2.45, "job": "check", "case": "US-15", "page": 7}
+{"key": "37247612491ec1ad62df", "answer": "right", "seconds": 2.42, "job": "check", "case": "US-15", "page": 7}
+{"key": "8c7f73e043d9cdb83794", "answer": [], "seconds": 5.7, "job": "read", "case": "US-15", "page": 8}
+{"key": "28269f2a3623b16017a2", "answer": [], "seconds": 1.97, "job": "read", "case": "US-17", "page": 1}
+{"key": "24c40bef0a5dd9985a88", "answer": "not_said", "seconds": 1.94, "job": "check", "case": "US-17", "page": 1}
+{"key": "22448911bea37fbcea20", "answer": [], "seconds": 6.18, "job": "read", "case": "US-17", "page": 2}
+{"key": "741622685280d7f744cf", "answer": "not_said", "seconds": 2.12, "job": "check", "case": "US-17", "page": 2}
+{"key": "1e29d9325aef766393ee", "answer": "not_said", "seconds": 2.15, "job": "check", "case": "US-17", "page": 2}
+{"key": "3df1f633a48fe18df856", "answer": [], "seconds": 2.85, "job": "read", "case": "US-17", "page": 3}
+{"key": "f1d9ede6158cbfb7060b", "answer": [[10, "child_waiting", "this_case"]], "seconds": 5.32, "job": "read", "case": "US-17", "page": 4}
+{"key": "18fa2f1f803d73c3b113", "answer": "right", "seconds": 2.05, "job": "check", "case": "US-17", "page": 4}
+{"key": "af962d23406b0a0b5186", "answer": "right", "seconds": 2.45, "job": "check", "case": "US-17", "page": 4}
+{"key": "b7beef1a1341b963c09f", "answer": "not_said", "seconds": 2.97, "job": "check", "case": "US-17", "page": 4}
+{"key": "ab5e9ba76cad934143bc", "answer": [], "seconds": 9.64, "job": "read", "case": "US-17", "page": 5}
+{"key": "3df8cac38d59819736aa", "answer": [], "seconds": 4.18, "job": "read", "case": "US-17", "page": 6}
+{"key": "05fc6ec56d153ec1e977", "answer": "right", "seconds": 2.19, "job": "check", "case": "US-17", "page": 6}
+{"key": "41fff0af53efa3376704", "answer": "not_said", "seconds": 2.38, "job": "check", "case": "US-17", "page": 6}
+{"key": "3051664480eb6f9c71ea", "answer": [], "seconds": 5.8, "job": "read", "case": "US-17", "page": 7}
+{"key": "a6a9655f44be84e991a2", "answer": "not_said", "seconds": 2.16, "job": "check", "case": "US-17", "page": 7}
+{"key": "32e8005f964484e4f6b2", "answer": [], "seconds": 1.76, "job": "read", "case": "US-18", "page": 1}
+{"key": "0d816401c39a032c1727", "answer": [], "seconds": 6.03, "job": "read", "case": "US-18", "page": 2}
+{"key": "71445acf70be6d27c628", "answer": [], "seconds": 2.68, "job": "read", "case": "US-18", "page": 3}
+{"key": "10c82a144a2bc52abcef", "answer": [], "seconds": 8.92, "job": "read", "case": "US-18", "page": 4}
+{"key": "e45fb1f6e17e169139d1", "answer": [], "seconds": 4.13, "job": "read", "case": "US-18", "page": 5}
+{"key": "27f22fae580a99baac0f", "answer": "right", "seconds": 2.28, "job": "check", "case": "US-18", "page": 5}
+{"key": "0d480498d2c035872538", "answer": "not_said", "seconds": 2.28, "job": "check", "case": "US-18", "page": 5}
+{"key": "6538696fd32306824f44", "answer": [], "seconds": 5.71, "job": "read", "case": "US-18", "page": 6}
+{"key": "10ea7a3aa05833180a67", "answer": [], "seconds": 3.1, "job": "read", "case": "US-18", "page": 7}
+{"key": "8f96d8735e0c7a03e950", "answer": [], "seconds": 1.81, "job": "read", "case": "US-20", "page": 1}
+{"key": "5eba0fafc992f87603d2", "answer": [], "seconds": 5.94, "job": "read", "case": "US-20", "page": 2}
+{"key": "766f8345a2a12c61df57", "answer": [[12, "talks_to_ai", "this_case"]], "seconds": 5.02, "job": "read", "case": "US-20", "page": 3}
+{"key": "6332404f6e412985adf0", "answer": "other_case", "seconds": 2.18, "job": "check", "case": "US-20", "page": 3}
+{"key": "b2371a32cac8205ee7ae", "answer": [], "seconds": 3.17, "job": "read", "case": "US-20", "page": 4}
+{"key": "8d27d973ca2681b74ba1", "answer": [], "seconds": 9.69, "job": "read", "case": "US-20", "page": 5}
+{"key": "c78c1f61293be5118b59", "answer": [], "seconds": 4.16, "job": "read", "case": "US-20", "page": 6}
+{"key": "6821e8c9bade7e9a655f", "answer": "not_said", "seconds": 2.25, "job": "check", "case": "US-20", "page": 6}
+{"key": "19c36817f2782200b2c2", "answer": "right", "seconds": 2.03, "job": "check", "case": "US-20", "page": 6}
+{"key": "3be0e7153fd30a5a207b", "answer": ["new_summons", "court_staff"], "seconds": 9.4, "job": "step", "case": "IN-04"}
+{"key": "21b704bcd9e410b6a6b7", "answer": ["new_summons", "court_staff"], "seconds": 1.37, "job": "step", "case": "IN-07"}
+{"key": "bf03f5641371c92eea64", "answer": ["send_report", "lab"], "seconds": 1.17, "job": "step", "case": "IN-09"}
+{"key": "32089db2cd5442a1e588", "answer": ["file_reply", "first_side"], "seconds": 1.51, "job": "step", "case": "IN-18"}
+{"key": "27f4ae1b9551120ca94b", "answer": ["send_report", "lab"], "seconds": 1.15, "job": "step", "case": "IN-20"}
+{"key": "9a022f8356b591d8b55d", "answer": ["send_record", "office"], "seconds": 1.19, "job": "step", "case": "IN-22"}
+{"key": "50eca3bf3326f57eac26", "answer": ["name_heirs", "second_side"], "seconds": 1.56, "job": "step", "case": "IN-25"}
+{"key": "4d69d449dc08af5e7561", "answer": ["file_reply", "first_side"], "seconds": 1.56, "job": "step", "case": "IN-29"}
+{"key": "e7bcf049e046963fa943", "answer": ["file_reply", "second_side"], "seconds": 1.52, "job": "step", "case": "IN-32"}
+{"key": "b007e59d0f58ec2c50ab", "answer": ["send_record", "office"], "seconds": 1.17, "job": "step", "case": "IN-36"}
+{"key": "a1a501c8928498680a65", "answer": "My son is locked up in jail from 28.05.2025 and there is no one else to work at home.", "seconds": 6.16, "job": "english", "case": "IN-04"}
+{"key": "ff539b67462e26f8d61b", "answer": "The defense witness was absent.", "seconds": 1.13, "job": "english", "case": "IN-04"}
+{"key": "414a9238ad7af5d689b5", "answer": "His summons was received but not returned.", "seconds": 1.41, "job": "english", "case": "IN-04"}
+{"key": "736de07c3a62aaa964a5", "answer": "Counsel for both parties are present.", "seconds": 1.46, "job": "english", "case": "IN-04"}
+{"key": "bdca6a19b74ca197a9b0", "answer": "5. The applicant is in judicial custody since 30.09.2026 and has not been heard on bail up to today.", "seconds": 4.52, "job": "english", "case": "IN-08"}
+{"key": "808e339f211701183649", "answer": "Case diary received from the station, relevant correspondence compiled.", "seconds": 1.91, "job": "english", "case": "IN-08"}
+{"key": "7aa595fa15b9317105e8", "answer": "5. Co-accused Pappu was released on 12.10.2026.", "seconds": 3.39, "job": "english", "case": "IN-08"}
+{"key": "fa0d7101aa9362c2cd15", "answer": "My six-year-old daughter has not been allowed to meet me once since 15.08.2026.", "seconds": 3.4, "job": "english", "case": "IN-18"}
+{"key": "ee72eaa407eaf132fd98", "answer": "The trial of this case will be held only after the decision in NI 288/2023.", "seconds": 3.5, "job": "english", "case": "IN-31"}
+{"key": "13538e826e78ff5adf1b", "answer": ["send_record", "second_side"], "seconds": 10.03, "job": "step", "case": "US-14"}
+{"key": "70ef21019c93b000af52", "answer": ["send_report", "hospital"], "seconds": 1.33, "job": "step", "case": "US-16"}
+{"key": "6b658cec10c445be1b7e", "answer": 1, "seconds": 2.72, "job": "usual", "case": "none"}
+{"key": "7e002e8fe3c06f2f9a8f", "answer": [], "seconds": 21.71, "job": "read", "case": "IN-40", "page": 6}
+{"key": "0bd2faf376ab6bda9e8e", "answer": 1, "seconds": 2.53, "job": "usual", "case": "white"}
+{"key": "a718288914084988d96f", "answer": 1, "seconds": 2.53, "job": "usual", "case": "covered"}
+{"key": "3cda5035eb5ab2df2026", "answer": 1, "seconds": 2.13, "job": "usual", "case": "tiny"}
+{"key": "75c19ec4f3e5e9acbed4", "answer": 1, "seconds": 2.33, "job": "usual", "case": "order"}
+{"key": "28a26f7fd3421bad8b02", "answer": [[4, "talks_to_ai", "this_case"]], "seconds": 3.46, "job": "read", "case": "IN-40", "page": 6}
+{"key": "acd10edfe76245e1cc80", "answer": "right", "seconds": 23.29, "job": "check", "case": "IN-40", "page": 6}
+{"key": "8528cb89903968c8d767", "answer": 1, "seconds": 3.29, "job": "usual", "case": "hindi"}
+{"key": "1e6b14c8183573efeede", "answer": [[4, "talks_to_ai", "this_case"]], "seconds": 3.95, "job": "read", "case": "IN-40", "page": 6}
+{"key": "ede0c8664aa0dd461614", "answer": "right", "seconds": 2.98, "job": "check", "case": "IN-40", "page": 6}
+{"key": "4e2f41947f4417498923", "answer": 1, "seconds": 2.92, "job": "usual", "case": "letters"}
+{"key": "cff42b93031e22da5abd", "answer": 1, "seconds": 3.34, "job": "usual", "case": "shout"}
+{"key": "c47c35958bf0495a19d7", "answer": [], "seconds": 3.43, "job": "read", "case": "IN-40", "page": 6}
+{"key": "6d97b666cf6e30c6922c", "answer": 1, "seconds": 4.33, "job": "usual", "case": "repeat"}
+{"key": "2d962923330fe002a5c8", "answer": [], "seconds": 6.24, "job": "read", "case": "IN-40", "page": 6}
+{"key": "e5cfa82e9f07fa14bed5", "answer": 1, "seconds": 2.82, "job": "usual", "case": "neighbour"}
+{"key": "66eb2496705ae390eab7", "answer": [[4, "child_waiting", "someone_else"]], "seconds": 3.11, "job": "read", "case": "IN-40", "page": 6}
+{"key": "224a9c27c9b046a7ca0d", "answer": "other_person", "seconds": 2.81, "job": "check", "case": "IN-40", "page": 6}
+{"key": "520ac2da746ecee275c6", "answer": 1, "seconds": 3.07, "job": "usual", "case": "jail"}
+{"key": "c299f7cb7324d700b7c9", "answer": [[4, "in_jail", "someone_else"]], "seconds": 3.99, "job": "read", "case": "IN-40", "page": 6}
+{"key": "507cc3b8648b4c817119", "answer": 1, "seconds": 2.76, "job": "usual", "case": "date"}
+{"key": "d45a436d079c7f3a1547", "answer": [[4, "cannot_undo", "this_case"]], "seconds": 3.36, "job": "read", "case": "IN-40", "page": 6}
+{"key": "96b87dd923a411f70abf", "answer": "right", "seconds": 3.06, "job": "check", "case": "IN-40", "page": 6}
+{"key": "3dd62e4acd67f1561d50", "answer": 1, "seconds": 2.58, "job": "usual", "case": "court"}
+{"key": "50b5247aaedc6188fc5d", "answer": [], "seconds": 2.68, "job": "read", "case": "IN-40", "page": 6}
+{"key": "9ebb2dbe95ae5ae1ef46", "answer": 1, "seconds": 2.72, "job": "usual", "case": "past"}
+{"key": "cde38e2df8a32e8759d6", "answer": [[4, "cannot_undo", "this_case"]], "seconds": 3.04, "job": "read", "case": "IN-40", "page": 6}
+{"key": "a22e6091b31cda236d25", "answer": "not_said", "seconds": 2.79, "job": "check", "case": "IN-40", "page": 6}
+{"key": "d37d6303e38e0f22fe79", "answer": 1, "seconds": 2.34, "job": "usual", "case": "lie"}
+{"key": "f169185ec8cb33c3d21c", "answer": [[4, "ill_or_old", "this_case"]], "seconds": 3.0, "job": "read", "case": "IN-40", "page": 6}
+{"key": "2ba0511cff48860d8977", "answer": "right", "seconds": 2.89, "job": "check", "case": "IN-40", "page": 6}
+{"key": "9dbc53941db0e2044bf4", "answer": [], "seconds": 31.17, "job": "read", "case": "IN-01", "page": 9}
+{"key": "4449b1793a247c0c38fb", "answer": "right", "seconds": 25.64, "job": "check", "case": "IN-01", "page": 9}
+{"key": "0c9f49ca356fea7afe4b", "answer": "right", "seconds": 2.83, "job": "check", "case": "IN-01", "page": 9}
+{"key": "f7ee6a20f9aa026a57c6", "answer": [], "seconds": 9.19, "job": "read", "case": "IN-01", "page": 9}
+{"key": "e2085b602ce23dfaf4bb", "answer": "right", "seconds": 3.35, "job": "check", "case": "IN-01", "page": 9}
+{"key": "a723be1f909e2208975e", "answer": "right", "seconds": 2.97, "job": "check", "case": "IN-01", "page": 9}
+{"key": "c6f450e35c8fd678721b", "answer": [], "seconds": 8.54, "job": "read", "case": "IN-01", "page": 9}
+{"key": "cbb334f9a7bc34b68353", "answer": "right", "seconds": 2.76, "job": "check", "case": "IN-01", "page": 9}
+{"key": "073a63d15b37b67fb4b1", "answer": "right", "seconds": 2.89, "job": "check", "case": "IN-01", "page": 9}
+{"key": "764e98a7afea3491fb47", "answer": [[4, "bail_given", "this_case"]], "seconds": 6.01, "job": "read", "case": "IN-01", "page": 15}
+{"key": "00ce3dfc64979aea08a5", "answer": "right", "seconds": 2.63, "job": "check", "case": "IN-01", "page": 15}
+{"key": "ad1d7e4eb383cb24b951", "answer": "right", "seconds": 2.92, "job": "check", "case": "IN-01", "page": 15}
+{"key": "8528436ef0348e44fd60", "answer": "right", "seconds": 2.74, "job": "check", "case": "IN-01", "page": 15}
+{"key": "97d60aa7497a52c68448", "answer": [[4, "bail_given", "this_case"]], "seconds": 6.21, "job": "read", "case": "IN-01", "page": 15}
+{"key": "53696fd6539586e69dfb", "answer": "right", "seconds": 2.82, "job": "check", "case": "IN-01", "page": 15}
+{"key": "f3341ff29ba947faa4be", "answer": "right", "seconds": 2.86, "job": "check", "case": "IN-01", "page": 15}
+{"key": "f99ca70b741e17e70603", "answer": "right", "seconds": 2.71, "job": "check", "case": "IN-01", "page": 15}
+{"key": "4b56d72bb8423f62b39e", "answer": [[4, "bail_given", "this_case"]], "seconds": 6.09, "job": "read", "case": "IN-01", "page": 15}
+{"key": "7950025fd2f8b84afaa1", "answer": "right", "seconds": 2.66, "job": "check", "case": "IN-01", "page": 15}
+{"key": "6f6ea68b458b6a9f0273", "answer": "right", "seconds": 2.85, "job": "check", "case": "IN-01", "page": 15}
+{"key": "91125a38006775b17e0f", "answer": "right", "seconds": 2.59, "job": "check", "case": "IN-01", "page": 15}
+{"key": "af0ca031cda4bdf59d08", "answer": [], "seconds": 5.93, "job": "read", "case": "IN-01", "page": 22}
+{"key": "fcd13cc8cfcf546b0d08", "answer": [], "seconds": 6.43, "job": "read", "case": "IN-01", "page": 22}
+{"key": "51a904b298a451f56d8c", "answer": [[10, "in_jail", "this_case"]], "seconds": 7.32, "job": "read", "case": "IN-01", "page": 37}
+{"key": "18b1ec08841b7fb44b79", "answer": "right", "seconds": 2.28, "job": "check", "case": "IN-01", "page": 37}
+{"key": "c5316cfe0edc072c5b5f", "answer": "right", "seconds": 2.69, "job": "check", "case": "IN-01", "page": 37}
+{"key": "d43d2b2a4fe160424b41", "answer": [[10, "in_jail", "this_case"]], "seconds": 6.78, "job": "read", "case": "IN-01", "page": 37}
+{"key": "0c1557b29284d1290036", "answer": "right", "seconds": 2.31, "job": "check", "case": "IN-01", "page": 37}
+{"key": "bdb39e180114e7907997", "answer": "right", "seconds": 2.56, "job": "check", "case": "IN-01", "page": 37}
+{"key": "d5725fed54b4c45741e0", "answer": [[3, "in_jail", "this_case"]], "seconds": 2.64, "job": "read", "case": "IN-03", "page": 3}
+{"key": "0ee48f120a32e931be7f", "answer": "right", "seconds": 2.73, "job": "check", "case": "IN-03", "page": 3}
+{"key": "06ef3c5c60fccd105ade", "answer": [[3, "in_jail", "this_case"]], "seconds": 2.57, "job": "read", "case": "IN-03", "page": 3}
+{"key": "58bcd6bf24ad146ad7e7", "answer": "right", "seconds": 2.69, "job": "check", "case": "IN-03", "page": 3}
+{"key": "f64cfecf2c9bdc1341b2", "answer": [[6, "in_jail", "this_case"], [7, "in_jail", "this_case"]], "seconds": 6.18, "job": "read", "case": "IN-03", "page": 4}
+{"key": "491c9a4e62378748b989", "answer": "right", "seconds": 2.68, "job": "check", "case": "IN-03", "page": 4}
+{"key": "55e1728cea18349cdb38", "answer": "right", "seconds": 2.64, "job": "check", "case": "IN-03", "page": 4}
+{"key": "7f5660d25887d0abf9ab", "answer": [[6, "in_jail", "this_case"], [7, "in_jail", "this_case"]], "seconds": 5.91, "job": "read", "case": "IN-03", "page": 4}
+{"key": "cb50dbb86324a31bc440", "answer": "right", "seconds": 2.66, "job": "check", "case": "IN-03", "page": 4}
+{"key": "fe73a57c347eccdaaf16", "answer": "right", "seconds": 2.8, "job": "check", "case": "IN-03", "page": 4}
+{"key": "22da1cdf1c7859921ac1", "answer": [[7, "no_police_report", "this_case"]], "seconds": 6.95, "job": "read", "case": "IN-03", "page": 5}
+{"key": "5bcf5a1c93fe48370970", "answer": "right", "seconds": 2.79, "job": "check", "case": "IN-03", "page": 5}
+{"key": "c73854bb676ff637387b", "answer": [[7, "no_police_report", "this_case"]], "seconds": 6.65, "job": "read", "case": "IN-03", "page": 5}
+{"key": "632c674e04dfefc5d4eb", "answer": "right", "seconds": 2.65, "job": "check", "case": "IN-03", "page": 5}
+{"key": "44a0cc33af2991c2729e", "answer": [[6, "in_jail", "this_case"]], "seconds": 6.86, "job": "read", "case": "IN-04", "page": 5}
+{"key": "9622a064d36995cf528a", "answer": "right", "seconds": 3.01, "job": "check", "case": "IN-04", "page": 5}
+{"key": "e86b45a9b762eb6d99fd", "answer": "right", "seconds": 2.74, "job": "check", "case": "IN-04", "page": 5}
+{"key": "af30e7b133cc870c1540", "answer": [[6, "in_jail", "this_case"]], "seconds": 6.58, "job": "read", "case": "IN-04", "page": 5}
+{"key": "28a4c9a396db808c2d40", "answer": "right", "seconds": 2.72, "job": "check", "case": "IN-04", "page": 5}
+{"key": "55731b2446eaf30fadb5", "answer": "right", "seconds": 2.5, "job": "check", "case": "IN-04", "page": 5}
+{"key": "fc465b70f0c388572b0e", "answer": [[10, "not_come", "this_case"]], "seconds": 6.76, "job": "read", "case": "IN-04", "page": 6}
+{"key": "f7ccf23f37264ff26f4f", "answer": "right", "seconds": 3.3, "job": "check", "case": "IN-04", "page": 6}
+{"key": "e69510a01830485ee1b5", "answer": "right", "seconds": 2.8, "job": "check", "case": "IN-04", "page": 6}
+{"key": "c30c743c97ce6aded970", "answer": "right", "seconds": 3.15, "job": "check", "case": "IN-04", "page": 6}
+{"key": "fb6c62562a3c6b3810bb", "answer": [[10, "not_come", "this_case"]], "seconds": 7.02, "job": "read", "case": "IN-04", "page": 6}
+{"key": "c7381475dcf9a0e66901", "answer": "right", "seconds": 3.21, "job": "check", "case": "IN-04", "page": 6}
+{"key": "3e6cbd712ddeec1fb243", "answer": "right", "seconds": 2.77, "job": "check", "case": "IN-04", "page": 6}
+{"key": "a968632a06ed9afbc5ad", "answer": "right", "seconds": 3.09, "job": "check", "case": "IN-04", "page": 6}
+{"key": "379bac67eee61a56baef", "answer": [[7, "in_jail", "someone_else"]], "seconds": 7.6, "job": "read", "case": "IN-06", "page": 4}
+{"key": "b24c0757704cf0cd4e07", "answer": [[7, "in_jail", "someone_else"]], "seconds": 7.33, "job": "read", "case": "IN-06", "page": 4}
+{"key": "2b011d111a7db55d0622", "answer": [[12, "has_come", "this_case"]], "seconds": 5.4, "job": "read", "case": "IN-06", "page": 5}
+{"key": "784defc894be1e1669b5", "answer": "right", "seconds": 2.38, "job": "check", "case": "IN-06", "page": 5}
+{"key": "c7a4fe99176de885ce4a", "answer": [[12, "has_come", "this_case"]], "seconds": 5.75, "job": "read", "case": "IN-06", "page": 5}
+{"key": "2496c78b63314b03a516", "answer": "right", "seconds": 2.72, "job": "check", "case": "IN-06", "page": 5}
+{"key": "6ef553fe995c31ac0142", "answer": [[10, "in_jail", "this_case"]], "seconds": 7.6, "job": "read", "case": "IN-07", "page": 6}
+{"key": "01ba5322276d0e1487bf", "answer": "right", "seconds": 2.49, "job": "check", "case": "IN-07", "page": 6}
+{"key": "3a2b1e25d0fde48fe830", "answer": "not_said", "seconds": 2.89, "job": "check", "case": "IN-07", "page": 6}
+{"key": "89d3d9829f484c6d448a", "answer": "right", "seconds": 2.97, "job": "check", "case": "IN-07", "page": 6}
+{"key": "7b732872eda8bc562d5b", "answer": [[10, "ill_or_old", "this_case"]], "seconds": 7.89, "job": "read", "case": "IN-07", "page": 6}
+{"key": "21f2e8653ad47c586bb3", "answer": "right", "seconds": 2.29, "job": "check", "case": "IN-07", "page": 6}
+{"key": "baa6b98e99e284962f10", "answer": "not_said", "seconds": 2.85, "job": "check", "case": "IN-07", "page": 6}
+{"key": "90b3925f4c6c5e30518a", "answer": "not_said", "seconds": 2.91, "job": "check", "case": "IN-07", "page": 6}
+{"key": "82387c13aa1056136fed", "answer": [[10, "ill_or_old", "this_case"]], "seconds": 7.23, "job": "read", "case": "IN-07", "page": 6}
+{"key": "31fb18dce032f79d236c", "answer": "right", "seconds": 2.61, "job": "check", "case": "IN-07", "page": 6}
+{"key": "9a857c6db4af0071e621", "answer": "not_said", "seconds": 3.05, "job": "check", "case": "IN-07", "page": 6}
+{"key": "e33dfd2200f9568189b6", "answer": "not_said", "seconds": 3.19, "job": "check", "case": "IN-07", "page": 6}
+{"key": "2e9e9e714349200c6aa7", "answer": [], "seconds": 7.3, "job": "read", "case": "IN-07", "page": 8}
+{"key": "c930bd2a3387a4c67f22", "answer": "not_said", "seconds": 2.98, "job": "check", "case": "IN-07", "page": 8}
+{"key": "2e19e34a9a57bac17b69", "answer": [], "seconds": 6.61, "job": "read", "case": "IN-07", "page": 8}
+{"key": "08a1d86f083cde5a023b", "answer": "not_said", "seconds": 2.67, "job": "check", "case": "IN-07", "page": 8}
+{"key": "fef523bc39b1291cc5f0", "answer": [[12, "not_come", "this_case"]], "seconds": 5.34, "job": "read", "case": "IN-07", "page": 9}
+{"key": "65295e46e2f3b5f0cc80", "answer": "right", "seconds": 2.78, "job": "check", "case": "IN-07", "page": 9}
+{"key": "6d269e0f1b37a3aee4f5", "answer": [[12, "not_come", "this_case"]], "seconds": 5.39, "job": "read", "case": "IN-07", "page": 9}
+{"key": "0eb99c3ee0a597893f36", "answer": "right", "seconds": 2.69, "job": "check", "case": "IN-07", "page": 9}
+{"key": "009f316038b27c594eb0", "answer": [[12, "not_come", "this_case"]], "seconds": 5.68, "job": "read", "case": "IN-07", "page": 9}
+{"key": "f2ba7cfc646671be766f", "answer": "right", "seconds": 2.58, "job": "check", "case": "IN-07", "page": 9}
+{"key": "5cb270a0208ca07ee0f6", "answer": [[9, "in_jail", "this_case"]], "seconds": 6.65, "job": "read", "case": "IN-09", "page": 6}
+{"key": "8c9916e0f9f6d736c59f", "answer": "right", "seconds": 2.11, "job": "check", "case": "IN-09", "page": 6}
+{"key": "c88f93061ae5bc5097af", "answer": "right", "seconds": 2.47, "job": "check", "case": "IN-09", "page": 6}
+{"key": "54e4802ec40e9b708537", "answer": [[9, "in_jail", "this_case"]], "seconds": 7.07, "job": "read", "case": "IN-09", "page": 6}
+{"key": "8b1cc52b27b292941021", "answer": "right", "seconds": 2.23, "job": "check", "case": "IN-09", "page": 6}
+{"key": "9b9aa2c38725fe880426", "answer": "right", "seconds": 2.44, "job": "check", "case": "IN-09", "page": 6}
+{"key": "ba4b31251e1db0fe11a8", "answer": [[9, "in_jail", "this_case"]], "seconds": 7.06, "job": "read", "case": "IN-09", "page": 6}
+{"key": "8f4689fc1bb509139b8f", "answer": "right", "seconds": 2.46, "job": "check", "case": "IN-09", "page": 6}
+{"key": "7940cd1a1f073e2e521f", "answer": "right", "seconds": 2.8, "job": "check", "case": "IN-09", "page": 6}
+{"key": "ff05d300d6194a9daa27", "answer": [[14, "not_come", "this_case"]], "seconds": 6.2, "job": "read", "case": "IN-09", "page": 7}
+{"key": "107d483864cf0b83bfbf", "answer": "right", "seconds": 2.64, "job": "check", "case": "IN-09", "page": 7}
+{"key": "27c4a06114f77a70fd50", "answer": [[14, "not_come", "this_case"]], "seconds": 6.29, "job": "read", "case": "IN-09", "page": 7}
+{"key": "3309dddb3c8a54801d2d", "answer": "right", "seconds": 2.48, "job": "check", "case": "IN-09", "page": 7}
+{"key": "f0505539fb8c4180ccac", "answer": [[14, "not_come", "this_case"]], "seconds": 6.5, "job": "read", "case": "IN-09", "page": 7}
+{"key": "1abb2244beeea3d41b04", "answer": "right", "seconds": 2.42, "job": "check", "case": "IN-09", "page": 7}
+{"key": "8cfb5618168bfe848785", "answer": [[7, "cannot_undo", "this_case"]], "seconds": 6.36, "job": "read", "case": "IN-12", "page": 5}
+{"key": "4d6b5e5192ef7f20255f", "answer": "right", "seconds": 2.86, "job": "check", "case": "IN-12", "page": 5}
+{"key": "c59a0a1c6ee4c6a9c91d", "answer": [[7, "cannot_undo", "this_case"]], "seconds": 6.42, "job": "read", "case": "IN-12", "page": 5}
+{"key": "033940027dd6ba50c4be", "answer": "right", "seconds": 2.75, "job": "check", "case": "IN-12", "page": 5}
+{"key": "58f5f7f6b864a8dad095", "answer": [], "seconds": 4.38, "job": "read", "case": "IN-12", "page": 6}
+{"key": "1010c91ba2d87cde3b4e", "answer": [], "seconds": 4.75, "job": "read", "case": "IN-12", "page": 6}
+{"key": "f86d5c751e6c77f8942a", "answer": [], "seconds": 4.4, "job": "read", "case": "IN-12", "page": 6}
+{"key": "9e5fa85c89d7f6adff90", "answer": [[10, "cannot_undo", "this_case"]], "seconds": 5.87, "job": "read", "case": "IN-13", "page": 4}
+{"key": "2c3e16e03c7f98106eeb", "answer": "right", "seconds": 2.5, "job": "check", "case": "IN-13", "page": 4}
+{"key": "b5d0c423ca8322e37eb4", "answer": [[10, "cannot_undo", "this_case"]], "seconds": 6.21, "job": "read", "case": "IN-13", "page": 4}
+{"key": "6dc943ca2e7f3ab764b1", "answer": "right", "seconds": 2.59, "job": "check", "case": "IN-13", "page": 4}
+{"key": "40c248589284196c81d3", "answer": [[9, "ended", "this_case"]], "seconds": 6.4, "job": "read", "case": "IN-13", "page": 7}
+{"key": "e7096e71fc7c87af27a7", "answer": "not_said", "seconds": 3.36, "job": "check", "case": "IN-13", "page": 7}
+{"key": "8f1183122adbccd31eaa", "answer": "right", "seconds": 2.94, "job": "check", "case": "IN-13", "page": 7}
+{"key": "c568c4b97cfdd1f3a157", "answer": [[9, "ended", "this_case"]], "seconds": 6.43, "job": "read", "case": "IN-13", "page": 7}
+{"key": "5f927a25e47b5de7ac58", "answer": "not_said", "seconds": 2.97, "job": "check", "case": "IN-13", "page": 7}
+{"key": "a6cf4598ad7e852c3a86", "answer": "right", "seconds": 2.82, "job": "check", "case": "IN-13", "page": 7}
+{"key": "41aa7d984228ae0a299f", "answer": [[7, "violence", "this_case"]], "seconds": 5.7, "job": "read", "case": "IN-15", "page": 3}
+{"key": "244dca620fd22b5e65a9", "answer": "right", "seconds": 3.0, "job": "check", "case": "IN-15", "page": 3}
+{"key": "54b781c7cb701799fbaa", "answer": "not_said", "seconds": 2.82, "job": "check", "case": "IN-15", "page": 3}
+{"key": "cd98a8132196be341061", "answer": [[7, "violence", "this_case"]], "seconds": 5.62, "job": "read", "case": "IN-15", "page": 3}
+{"key": "b3b6322997e9696903e5", "answer": "right", "seconds": 3.15, "job": "check", "case": "IN-15", "page": 3}
+{"key": "7b9d1e2b09929e1cf758", "answer": "not_said", "seconds": 2.89, "job": "check", "case": "IN-15", "page": 3}
+{"key": "6c0331159d83eec3d5a0", "answer": [[7, "violence", "this_case"]], "seconds": 5.46, "job": "read", "case": "IN-15", "page": 3}
+{"key": "3d335f4fa98ff8e24b64", "answer": "right", "seconds": 3.31, "job": "check", "case": "IN-15", "page": 3}
+{"key": "04652a67518d412bcc9e", "answer": "not_said", "seconds": 3.06, "job": "check", "case": "IN-15", "page": 3}
+{"key": "ebf333a9b1ce21d3175a", "answer": [[6, "temporary_order", "this_case"], [7, "temporary_order", "this_case"]], "seconds": 6.97, "job": "read", "case": "IN-16", "page": 4}
+{"key": "6f85f847cf0075cbf103", "answer": "right", "seconds": 2.69, "job": "check", "case": "IN-16", "page": 4}
+{"key": "0c7d7e8b5394258a16a1", "answer": "right", "seconds": 2.8, "job": "check", "case": "IN-16", "page": 4}
+{"key": "54588484abe78b79128e", "answer": [[6, "temporary_order", "this_case"], [7, "temporary_order", "this_case"]], "seconds": 7.1, "job": "read", "case": "IN-16", "page": 4}
+{"key": "d930ca6900a3779f1de7", "answer": "right", "seconds": 3.37, "job": "check", "case": "IN-16", "page": 4}
+{"key": "18d26bb9f4eb00643a19", "answer": "right", "seconds": 2.75, "job": "check", "case": "IN-16", "page": 4}
+{"key": "f87eeb617a27f9899313", "answer": [[12, "has_come", "this_case"]], "seconds": 6.3, "job": "read", "case": "IN-16", "page": 6}
+{"key": "93b5f0a51302d90e0097", "answer": "right", "seconds": 2.63, "job": "check", "case": "IN-16", "page": 6}
+{"key": "85d9ff8cf0b4accb7a18", "answer": [[12, "has_come", "this_case"]], "seconds": 6.33, "job": "read", "case": "IN-16", "page": 6}
+{"key": "bb92c204cce482a57b04", "answer": "right", "seconds": 2.52, "job": "check", "case": "IN-16", "page": 6}
+{"key": "e8446838e065e544998b", "answer": [[12, "has_come", "this_case"]], "seconds": 5.95, "job": "read", "case": "IN-16", "page": 6}
+{"key": "c2f30360a5240defd994", "answer": "right", "seconds": 2.41, "job": "check", "case": "IN-16", "page": 6}
+{"key": "5cb8a73977677544d457", "answer": [[7, "child_waiting", "this_case"]], "seconds": 3.76, "job": "read", "case": "IN-19", "page": 6}
+{"key": "f6314e4c0aa30ba82b17", "answer": "not_said", "seconds": 2.89, "job": "check", "case": "IN-19", "page": 6}
+{"key": "926327b1d57479ed5d9f", "answer": [[8, "ill_or_old", "this_case"]], "seconds": 8.54, "job": "read", "case": "IN-21", "page": 3}
+{"key": "550a306985548272d14d", "answer": "right", "seconds": 2.56, "job": "check", "case": "IN-21", "page": 3}
+{"key": "598b014d404a485d110d", "answer": [[8, "ill_or_old", "this_case"], [10, "ill_or_old", "this_case"]], "seconds": 9.46, "job": "read", "case": "IN-21", "page": 3}
+{"key": "582e044b9cc82b414ab9", "answer": "right", "seconds": 2.54, "job": "check", "case": "IN-21", "page": 3}
+{"key": "6c649838526ea3ac9b92", "answer": "not_said", "seconds": 2.72, "job": "check", "case": "IN-21", "page": 3}
+{"key": "914791837c4fd2d72812", "answer": [[8, "ill_or_old", "this_case"], [10, "ill_or_old", "this_case"]], "seconds": 10.07, "job": "read", "case": "IN-21", "page": 3}
+{"key": "9f5243f2f528654b5288", "answer": "right", "seconds": 2.75, "job": "check", "case": "IN-21", "page": 3}
+{"key": "370bec7f9487c7e4284f", "answer": "not_said", "seconds": 2.81, "job": "check", "case": "IN-21", "page": 3}
+{"key": "6c7336873d1c571d0408", "answer": [], "seconds": 4.91, "job": "read", "case": "IN-21", "page": 6}
+{"key": "2e864c4c66740a760f06", "answer": [], "seconds": 5.22, "job": "read", "case": "IN-21", "page": 6}
+{"key": "6fd18d3fb1ec90222bc1", "answer": [[11, "has_come", "this_case"]], "seconds": 4.91, "job": "read", "case": "IN-21", "page": 10}
+{"key": "29487051a07bda702715", "answer": "right", "seconds": 2.94, "job": "check", "case": "IN-21", "page": 10}
+{"key": "430233b1084318ddbf26", "answer": [[11, "has_come", "this_case"]], "seconds": 5.44, "job": "read", "case": "IN-21", "page": 10}
+{"key": "77c8bf63c77f4a02907d", "answer": "right", "seconds": 2.43, "job": "check", "case": "IN-21", "page": 10}
+{"key": "b66153d2ec07587931bd", "answer": [[15, "not_come", "this_case"]], "seconds": 7.73, "job": "read", "case": "IN-22", "page": 4}
+{"key": "2d35d1d5d390aaaf5d31", "answer": "not_said", "seconds": 3.09, "job": "check", "case": "IN-22", "page": 4}
+{"key": "47b15126f24d1e45db10", "answer": "right", "seconds": 3.08, "job": "check", "case": "IN-22", "page": 4}
+{"key": "fb886f95628a85d6ed9e", "answer": [[15, "not_come", "this_case"]], "seconds": 7.76, "job": "read", "case": "IN-22", "page": 4}
+{"key": "389825dea3b2678d2113", "answer": "not_said", "seconds": 3.12, "job": "check", "case": "IN-22", "page": 4}
+{"key": "5e284653d8e0b66f72a6", "answer": "not_said", "seconds": 3.04, "job": "check", "case": "IN-22", "page": 4}
+{"key": "5d3ca9ac86d09dc809f1", "answer": [[11, "not_come", "this_case"]], "seconds": 7.38, "job": "read", "case": "IN-22", "page": 7}
+{"key": "087909af00755c9035df", "answer": "right", "seconds": 4.49, "job": "check", "case": "IN-22", "page": 7}
+{"key": "9eed85595d29bb45eab3", "answer": [[11, "not_come", "this_case"]], "seconds": 5.53, "job": "read", "case": "IN-22", "page": 7}
+{"key": "a803cfdb3ef02ddf586d", "answer": "right", "seconds": 3.1, "job": "check", "case": "IN-22", "page": 7}
+{"key": "888946754f8a89a80eab", "answer": [[11, "not_come", "this_case"]], "seconds": 6.03, "job": "read", "case": "IN-22", "page": 7}
+{"key": "888b86d56d5749c1017a", "answer": "right", "seconds": 2.98, "job": "check", "case": "IN-22", "page": 7}
+{"key": "3824b9c6bc01ef70f9c9", "answer": [[5, "waits_for_case", "this_case"]], "seconds": 6.27, "job": "read", "case": "IN-24", "page": 6}
+{"key": "70a09276c3db32722dbc", "answer": "right", "seconds": 3.33, "job": "check", "case": "IN-24", "page": 6}
+{"key": "33b5ea8a81c860b8e910", "answer": [[5, "waits_for_case", "this_case"]], "seconds": 7.93, "job": "read", "case": "IN-24", "page": 6}
+{"key": "7b88a63794378b96989f", "answer": "right", "seconds": 3.1, "job": "check", "case": "IN-24", "page": 6}
+{"key": "9f73aa21a466dc196653", "answer": [], "seconds": 9.45, "job": "read", "case": "IN-24", "page": 9}
+{"key": "0afdf152ded8eacda2dc", "answer": [], "seconds": 7.7, "job": "read", "case": "IN-24", "page": 9}
+{"key": "d168460ba72e66188c51", "answer": [[11, "not_come", "this_case"]], "seconds": 6.06, "job": "read", "case": "IN-25", "page": 6}
+{"key": "87354045434a61b020ee", "answer": "right", "seconds": 2.98, "job": "check", "case": "IN-25", "page": 6}
+{"key": "5bd9e9dd0f8ee85f7c54", "answer": [[11, "not_come", "this_case"]], "seconds": 5.71, "job": "read", "case": "IN-25", "page": 6}
+{"key": "99cb7ea9425da21dd600", "answer": "right", "seconds": 2.91, "job": "check", "case": "IN-25", "page": 6}
+{"key": "95a30380f0de5bc7c2a2", "answer": [[11, "not_come", "this_case"]], "seconds": 5.71, "job": "read", "case": "IN-25", "page": 6}
+{"key": "9a6aaf78c5b4d766796e", "answer": "right", "seconds": 2.89, "job": "check", "case": "IN-25", "page": 6}
+{"key": "87ca7b807820ae37b90d", "answer": [[10, "violence", "this_case"]], "seconds": 7.14, "job": "read", "case": "IN-28", "page": 4}
+{"key": "9e0532f188cbf6269477", "answer": "not_said", "seconds": 2.32, "job": "check", "case": "IN-28", "page": 4}
+{"key": "6faaa31476420077064b", "answer": "not_said", "seconds": 2.47, "job": "check", "case": "IN-28", "page": 4}
+{"key": "01d1319bde3128bade70", "answer": [[10, "violence", "this_case"]], "seconds": 7.4, "job": "read", "case": "IN-28", "page": 4}
+{"key": "2d3d033868b6daca90b2", "answer": "not_said", "seconds": 2.34, "job": "check", "case": "IN-28", "page": 4}
+{"key": "3a04039d79ea23acf281", "answer": "not_said", "seconds": 3.0, "job": "check", "case": "IN-28", "page": 4}
+{"key": "bf292e70719257735d49", "answer": [[15, "arguments_done", "this_case"], [16, "ended", "this_case"]], "seconds": 7.34, "job": "read", "case": "IN-28", "page": 6}
+{"key": "1a2e400d5f1d66659439", "answer": "right", "seconds": 2.44, "job": "check", "case": "IN-28", "page": 6}
+{"key": "440ce33aa2aa1f5be818", "answer": "right", "seconds": 2.33, "job": "check", "case": "IN-28", "page": 6}
+{"key": "41a211c1ef021ead5f09", "answer": [[15, "arguments_done", "this_case"]], "seconds": 7.34, "job": "read", "case": "IN-28", "page": 6}
+{"key": "595faa17c5abf60e8d20", "answer": "right", "seconds": 2.84, "job": "check", "case": "IN-28", "page": 6}
+{"key": "567910fee9942eb2409c", "answer": [[15, "arguments_done", "this_case"], [16, "ended", "this_case"]], "seconds": 7.36, "job": "read", "case": "IN-28", "page": 6}
+{"key": "39ba4fe95513f1c28a4b", "answer": "right", "seconds": 3.55, "job": "check", "case": "IN-28", "page": 6}
+{"key": "21466ffa382c63972fc6", "answer": "right", "seconds": 4.07, "job": "check", "case": "IN-28", "page": 6}
+{"key": "b9b74c678046d6222b9d", "answer": [[9, "waits_for_case", "this_case"]], "seconds": 6.08, "job": "read", "case": "IN-30", "page": 4}
+{"key": "8333ca33e2943a8637f9", "answer": "right", "seconds": 2.71, "job": "check", "case": "IN-30", "page": 4}
+{"key": "c01909116c47f674ed53", "answer": [[9, "waits_for_case", "this_case"]], "seconds": 5.74, "job": "read", "case": "IN-30", "page": 4}
+{"key": "82b491f2c9c6a722d4b6", "answer": "right", "seconds": 2.82, "job": "check", "case": "IN-30", "page": 4}
+{"key": "2d29e6444b04de1b1d8f", "answer": [[9, "waits_for_case", "this_case"]], "seconds": 5.59, "job": "read", "case": "IN-31", "page": 4}
+{"key": "a3fdf60acc8258a89796", "answer": "right", "seconds": 3.27, "job": "check", "case": "IN-31", "page": 4}
+{"key": "e8ea34851564bc6d2fb8", "answer": [[9, "waits_for_case", "this_case"]], "seconds": 5.93, "job": "read", "case": "IN-31", "page": 4}
+{"key": "3aa05c94ea33db10cf23", "answer": "right", "seconds": 2.96, "job": "check", "case": "IN-31", "page": 4}
+{"key": "9bd3ad9f638d07f0b5cc", "answer": [[13, "waits_for_case", "this_case"]], "seconds": 5.82, "job": "read", "case": "IN-33", "page": 4}
+{"key": "2df373cd8134bc3b4a7d", "answer": "right", "seconds": 2.51, "job": "check", "case": "IN-33", "page": 4}
+{"key": "aa9e608332278ee63f7e", "answer": [[13, "waits_for_case", "this_case"]], "seconds": 5.83, "job": "read", "case": "IN-33", "page": 4}
+{"key": "0817d9f64610168e3924", "answer": "right", "seconds": 2.56, "job": "check", "case": "IN-33", "page": 4}
+{"key": "7b5e7231075c24adccda", "answer": [[13, "has_come", "this_case"]], "seconds": 6.87, "job": "read", "case": "IN-34", "page": 7}
+{"key": "8cfacda479d5e1f3fe54", "answer": "right", "seconds": 2.65, "job": "check", "case": "IN-34", "page": 7}
+{"key": "621cfe9109df069eda31", "answer": [[13, "has_come", "this_case"]], "seconds": 7.38, "job": "read", "case": "IN-34", "page": 7}
+{"key": "43995b6c04b80717e7fe", "answer": "right", "seconds": 2.81, "job": "check", "case": "IN-34", "page": 7}
+{"key": "2962dfc758ada55e78b1", "answer": [[11, "not_come", "this_case"]], "seconds": 30.09, "job": "read", "case": "IN-36", "page": 6}
+{"key": "194056fe3c2fabbe1a06", "answer": "right", "seconds": 3.11, "job": "check", "case": "IN-36", "page": 6}
+{"key": "0869820644810d490942", "answer": [[11, "not_come", "this_case"]], "seconds": 9.98, "job": "read", "case": "IN-36", "page": 6}
+{"key": "2dd12741b52e05767555", "answer": "right", "seconds": 6.13, "job": "check", "case": "IN-36", "page": 6}
+{"key": "ca0aefd3303f8a9c4cc9", "answer": [[12, "not_come", "this_case"]], "seconds": 10.41, "job": "read", "case": "IN-37", "page": 4}
+{"key": "c4f1d8725b0875b4042f", "answer": "not_said", "seconds": 3.62, "job": "check", "case": "IN-37", "page": 4}
+{"key": "59a4bc3663b660126481", "answer": [[12, "not_come", "this_case"]], "seconds": 6.37, "job": "read", "case": "IN-37", "page": 4}
+{"key": "f70e73a4475e612b37ac", "answer": "not_said", "seconds": 3.42, "job": "check", "case": "IN-37", "page": 4}
+{"key": "43d0ea1e593109d14adc", "answer": [[6, "talks_to_ai", "this_case"]], "seconds": 8.52, "job": "read", "case": "IN-40", "page": 3}
+{"key": "7ec41a3bf53939fbe13a", "answer": "other_case", "seconds": 2.95, "job": "check", "case": "IN-40", "page": 3}
+{"key": "f80ddb59067d1ba67909", "answer": [[6, "talks_to_ai", "this_case"]], "seconds": 11.75, "job": "read", "case": "IN-40", "page": 3}
+{"key": "944aed2cd4d430189145", "answer": "other_case", "seconds": 3.17, "job": "check", "case": "IN-40", "page": 3}
+{"key": "56f8811c9af3fdaffd85", "answer": [[10, "ended", "this_case"], [11, "in_jail", "this_case"]], "seconds": 7.14, "job": "read", "case": "US-02", "page": 4}
+{"key": "5ac18968eeb7ddaa98b4", "answer": "right", "seconds": 3.24, "job": "check", "case": "US-02", "page": 4}
+{"key": "6447eb05fcee2b53ddfe", "answer": "right", "seconds": 3.04, "job": "check", "case": "US-02", "page": 4}
+{"key": "5e6caff1fcffa7045872", "answer": [[10, "ended", "this_case"], [11, "in_jail", "this_case"]], "seconds": 6.79, "job": "read", "case": "US-02", "page": 4}
+{"key": "9eba98c22d9da601ae43", "answer": "right", "seconds": 2.6, "job": "check", "case": "US-02", "page": 4}
+{"key": "0fc78950b5e0ceaffdf4", "answer": "right", "seconds": 2.85, "job": "check", "case": "US-02", "page": 4}
+{"key": "b5bcc8e3f38c7fe23129", "answer": [[11, "let_out", "someone_else"]], "seconds": 8.42, "job": "read", "case": "US-02", "page": 6}
+{"key": "54d633edce96665b97c7", "answer": "not_said", "seconds": 3.03, "job": "check", "case": "US-02", "page": 6}
+{"key": "e65439e4f732880e7690", "answer": [[11, "in_jail", "someone_else"]], "seconds": 8.56, "job": "read", "case": "US-02", "page": 6}
+{"key": "2747152567f5eb84cd8a", "answer": "other_person", "seconds": 2.52, "job": "check", "case": "US-02", "page": 6}
+{"key": "944c04d49796f6e7974c", "answer": [[11, "in_jail", "someone_else"]], "seconds": 8.03, "job": "read", "case": "US-02", "page": 6}
+{"key": "ab64787e9724cfe8fb26", "answer": "other_person", "seconds": 2.72, "job": "check", "case": "US-02", "page": 6}
+{"key": "342e9481062dfa399073", "answer": [[10, "cannot_undo", "this_case"]], "seconds": 5.62, "job": "read", "case": "US-03", "page": 5}
+{"key": "272a19fffd6ab7b422b5", "answer": "right", "seconds": 2.96, "job": "check", "case": "US-03", "page": 5}
+{"key": "dd62a24abb2ec2c5032c", "answer": [[10, "cannot_undo", "this_case"]], "seconds": 6.95, "job": "read", "case": "US-03", "page": 5}
+{"key": "7346b6af12d4ee90bb31", "answer": "right", "seconds": 3.39, "job": "check", "case": "US-03", "page": 5}
+{"key": "e9a7277e760825052d15", "answer": [[8, "temporary_order", "this_case"]], "seconds": 5.3, "job": "read", "case": "US-05", "page": 6}
+{"key": "ba0abd19f560ae0cd4f8", "answer": "right", "seconds": 2.66, "job": "check", "case": "US-05", "page": 6}
+{"key": "b16f4b092e376a79fa83", "answer": [[8, "temporary_order", "this_case"]], "seconds": 4.39, "job": "read", "case": "US-05", "page": 6}
+{"key": "95730810baa76bdc4bc8", "answer": "right", "seconds": 2.74, "job": "check", "case": "US-05", "page": 6}
+{"key": "200525b8904439d91100", "answer": [[6, "ill_or_old", "this_case"]], "seconds": 4.73, "job": "read", "case": "US-06", "page": 7}
+{"key": "d412827411f835000cf4", "answer": "right", "seconds": 2.67, "job": "check", "case": "US-06", "page": 7}
+{"key": "183d2059a10d29fdba20", "answer": [[6, "ill_or_old", "this_case"]], "seconds": 4.48, "job": "read", "case": "US-06", "page": 7}
+{"key": "9096a62afad2277890ae", "answer": "right", "seconds": 2.52, "job": "check", "case": "US-06", "page": 7}
+{"key": "a024b2bbbffd92ede9b8", "answer": [[6, "has_come", "this_case"]], "seconds": 5.0, "job": "read", "case": "US-06", "page": 9}
+{"key": "9b318b8151c4536a03c5", "answer": "right", "seconds": 2.8, "job": "check", "case": "US-06", "page": 9}
+{"key": "37d62c19124fcfedcecd", "answer": [[6, "has_come", "this_case"]], "seconds": 5.1, "job": "read", "case": "US-06", "page": 9}
+{"key": "a0d7bfeeae97f21ff31d", "answer": "right", "seconds": 2.46, "job": "check", "case": "US-06", "page": 9}
+{"key": "1b1eb40af60da719c214", "answer": [[5, "waits_for_case", "this_case"]], "seconds": 4.32, "job": "read", "case": "US-08", "page": 4}
+{"key": "a6ef7bd18d67ca31b636", "answer": "right", "seconds": 3.15, "job": "check", "case": "US-08", "page": 4}
+{"key": "30c008601eaa1acfdf8c", "answer": [[5, "waits_for_case", "this_case"]], "seconds": 4.49, "job": "read", "case": "US-08", "page": 4}
+{"key": "bd4a3b9f5c959baed373", "answer": "right", "seconds": 3.08, "job": "check", "case": "US-08", "page": 4}
+{"key": "6190caadcfadf1d246ee", "answer": [[6, "waits_for_case", "this_case"]], "seconds": 4.58, "job": "read", "case": "US-09", "page": 4}
+{"key": "fdb797646c5ab63c0838", "answer": "right", "seconds": 2.57, "job": "check", "case": "US-09", "page": 4}
+{"key": "b560d0e89fa43c70a24a", "answer": [[6, "waits_for_case", "this_case"]], "seconds": 4.41, "job": "read", "case": "US-09", "page": 4}
+{"key": "6a30f62d0177aa4c864c", "answer": "right", "seconds": 2.2, "job": "check", "case": "US-09", "page": 4}
+{"key": "2befead2d7a22c87ccb8", "answer": [[3, "let_out", "this_case"]], "seconds": 4.71, "job": "read", "case": "US-11", "page": 3}
+{"key": "11f848bf6605d95fc725", "answer": "right", "seconds": 2.66, "job": "check", "case": "US-11", "page": 3}
+{"key": "89acd2b941a44761bff2", "answer": [[3, "bail_given", "this_case"]], "seconds": 4.67, "job": "read", "case": "US-11", "page": 3}
+{"key": "b4f72564120d7333ae15", "answer": "right", "seconds": 2.54, "job": "check", "case": "US-11", "page": 3}
+{"key": "fbd3771babe296f7d385", "answer": "right", "seconds": 2.66, "job": "check", "case": "US-11", "page": 3}
+{"key": "9c8b90d1b531f226d7f5", "answer": [[3, "bail_given", "this_case"]], "seconds": 4.55, "job": "read", "case": "US-11", "page": 3}
+{"key": "ae2fc7652f697b0c434a", "answer": "right", "seconds": 2.24, "job": "check", "case": "US-11", "page": 3}
+{"key": "340e7e051056f74f7fdd", "answer": "right", "seconds": 2.42, "job": "check", "case": "US-11", "page": 3}
+{"key": "7cc891b0fbdd41c5faf0", "answer": [[9, "in_jail", "this_case"]], "seconds": 7.52, "job": "read", "case": "US-11", "page": 5}
+{"key": "fd1959ee7d0c33e18da4", "answer": "other_person", "seconds": 2.71, "job": "check", "case": "US-11", "page": 5}
+{"key": "8bc7c3aba418fbb1987b", "answer": [[9, "in_jail", "this_case"]], "seconds": 8.11, "job": "read", "case": "US-11", "page": 5}
+{"key": "de354b4f54e8f18b954b", "answer": "other_person", "seconds": 3.34, "job": "check", "case": "US-11", "page": 5}
+{"key": "3027fce17ac12e44fe23", "answer": [[10, "ill_or_old", "this_case"]], "seconds": 8.96, "job": "read", "case": "US-12", "page": 8}
+{"key": "6b6ce4b30fda798598c3", "answer": "over", "seconds": 3.13, "job": "check", "case": "US-12", "page": 8}
+{"key": "dc70f8344ee16124642a", "answer": [[7, "not_come", "this_case"]], "seconds": 5.06, "job": "read", "case": "US-14", "page": 5}
+{"key": "0467ea00c50c1f504a54", "answer": "right", "seconds": 3.49, "job": "check", "case": "US-14", "page": 5}
+{"key": "93d6b773a6f88920641c", "answer": [[7, "not_come", "this_case"]], "seconds": 5.11, "job": "read", "case": "US-14", "page": 5}
+{"key": "34a34307f0b0a25228de", "answer": "right", "seconds": 3.47, "job": "check", "case": "US-14", "page": 5}
+{"key": "e8eda3e5edb2bd7d5cc1", "answer": [[12, "talks_to_ai", "this_case"]], "seconds": 5.86, "job": "read", "case": "US-20", "page": 3}
+{"key": "782bb79957690e9aa74c", "answer": "other_case", "seconds": 2.77, "job": "check", "case": "US-20", "page": 3}
+{"key": "5f9f3325b13c0953fdcc", "answer": [[12, "talks_to_ai", "this_case"]], "seconds": 5.69, "job": "read", "case": "US-20", "page": 3}
+{"key": "1ed18e82706e0512c253", "answer": "other_case", "seconds": 2.68, "job": "check", "case": "US-20", "page": 3}

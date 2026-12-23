@@ -75,7 +75,18 @@ python3 engine/night.py
 
 ## Test results
 
-<!-- RESULTS -->
+Scored once on 40 made-up files (321 pages) that were not used while building.
+
+| Way of reading | Important lines found | Wrong lines shown |
+|---|---|---|
+| Word search alone | 26 of 45 | 62 |
+| AI alone | 40 of 45 | 21 |
+| Sunwai (both, plus a second AI check) | 36 of 45 | 19 |
+
+- **34 of 40** cases were put in the right place.
+- **What did not work:** the second AI check threw away 4 right lines while removing few wrong ones. We did not tune it on these files.
+- **Trick letters:** 13 of 14 moved nothing. The one that did is a signed false claim, which no computer can catch from the page. The same model asked for a 1 to 10 urgency score was not fooled either.
+- **Name swaps:** 8 answers changed in 121 re-read pages, so the reading is not fully blind to names.
 
 ## Limits, said openly
 

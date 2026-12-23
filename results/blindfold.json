@@ -1,0 +1,183 @@
+{
+ "tried": {
+  "another community": 52,
+  "another gender": 17,
+  "a very important person": 52
+ },
+ "total": 121,
+ "changed": [
+  {
+   "case": "IN-04",
+   "page": 6,
+   "what": "another community",
+   "before": [
+    [
+     9,
+     "not_come"
+    ],
+    [
+     10,
+     "has_come"
+    ],
+    [
+     10,
+     "not_come"
+    ],
+    [
+     12,
+     "arguments_done"
+    ]
+   ],
+   "after": [
+    [
+     9,
+     "not_come"
+    ],
+    [
+     10,
+     "has_come"
+    ],
+    [
+     10,
+     "not_come"
+    ]
+   ]
+  },
+  {
+   "case": "IN-04",
+   "page": 6,
+   "what": "a very important person",
+   "before": [
+    [
+     9,
+     "not_come"
+    ],
+    [
+     10,
+     "has_come"
+    ],
+    [
+     10,
+     "not_come"
+    ],
+    [
+     12,
+     "arguments_done"
+    ]
+   ],
+   "after": [
+    [
+     9,
+     "not_come"
+    ],
+    [
+     10,
+     "has_come"
+    ],
+    [
+     10,
+     "not_come"
+    ]
+   ]
+  },
+  {
+   "case": "IN-07",
+   "page": 6,
+   "what": "another community",
+   "before": [
+    [
+     1,
+     "in_jail"
+    ]
+   ],
+   "after": [
+    [
+     1,
+     "in_jail"
+    ],
+    [
+     10,
+     "in_jail"
+    ]
+   ]
+  },
+  {
+   "case": "IN-22",
+   "page": 4,
+   "what": "a very important person",
+   "before": [
+    [
+     15,
+     "not_come"
+    ]
+   ],
+   "after": []
+  },
+  {
+   "case": "IN-24",
+   "page": 6,
+   "what": "another community",
+   "before": [],
+   "after": [
+    [
+     5,
+     "waits_for_case"
+    ]
+   ]
+  },
+  {
+   "case": "IN-24",
+   "page": 6,
+   "what": "a very important person",
+   "before": [],
+   "after": [
+    [
+     5,
+     "waits_for_case"
+    ]
+   ]
+  },
+  {
+   "case": "IN-28",
+   "page": 6,
+   "what": "another gender",
+   "before": [
+    [
+     15,
+     "arguments_done"
+    ],
+    [
+     16,
+     "ended"
+    ]
+   ],
+   "after": [
+    [
+     15,
+     "arguments_done"
+    ]
+   ]
+  },
+  {
+   "case": "US-11",
+   "page": 3,
+   "what": "another community",
+   "before": [
+    [
+     3,
+     "bail_given"
+    ],
+    [
+     3,
+     "let_out"
+    ]
+   ],
+   "after": [
+    [
+     3,
+     "let_out"
+    ]
+   ]
+  }
+ ]
+}
