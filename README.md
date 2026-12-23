@@ -6,6 +6,8 @@ Courts mostly hear cases by date, not by need. **Sunwai is a local AI for judges
 
 ForgeHacks December 2026, track: **AI for Social Good**. Sunwai is an early warning system for the people a long queue hides: someone in jail, a woman asking for protection, a child waiting to give evidence, a family about to lose its home, an old or ill person.
 
+![The opening page: a blindfolded Lady Justice between two pillars](pictures/opening.jpg)
+
 ![How Sunwai works](pictures/how_it_works.png)
 
 ## The problem

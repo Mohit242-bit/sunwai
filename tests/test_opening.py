@@ -6,8 +6,8 @@ from score import ROOT
 WEB = os.path.join(ROOT, "web"); read = lambda f: open(os.path.join(WEB, f), encoding="utf-8").read(); count = 0
 for f in ("index.html", "court.html", "style.css", "hall/hall.css", "hall/hall.js", "hall/shapes.js"):
     text, base = read(f), WEB if f.endswith((".html", "hall.js")) else os.path.dirname(os.path.join(WEB, f))
-    assert not re.search(r"""(?:src|href)=["']https?://|url\(["']?https?://|from ['"]https?://|@import""", text), f + " asks the internet for something"
-    for name in set(re.findall(r"""(?:src|href)="([^"#?]+)["#?]|url\(["']?([^)"']+)""", text)):
+    assert not re.search(r"""(?:src|href)=["']https?://|(?<![a-z])url\(["']?https?://|from ['"]https?://|@import""", text), f + " asks the internet for something"
+    for name in set(re.findall(r"""(?:src|href)="([^"#?]+)["#?]|(?<![a-z])url\(["']?([^)"']+)""", text)):
         name = name[0] or name[1]
         if "$" in name or name == "./": continue
         assert os.path.exists(os.path.normpath(os.path.join(base, name))), f"{f} needs {name}"; count += 1
