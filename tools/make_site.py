@@ -8,7 +8,7 @@ from PIL import Image
 import night
 from pages import picture
 
-SITE = os.path.join(ROOT, "docs")
+SITE = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(ROOT, "docs")
 
 
 def small(job):

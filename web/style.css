@@ -204,7 +204,7 @@ footer p{max-width:100ch}
   .acts{flex-wrap:nowrap;padding:10px 16px;gap:6px}.acts button{flex:1;padding:8px 6px;font-size:14px;white-space:nowrap}
   .score span{font-size:13px;line-height:1.4;display:block;margin-top:4px}.score div{padding-right:8px}.score div+div{padding-left:10px}.score b small{display:block;margin:4px 0 0}.pick button{padding:10px 14px;flex:1}.hbars div{grid-template-columns:minmax(0,1fr) 70px}.hbars div span{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.cover .country,.status,.tape svg,.tabs,.proof,.bar,.pick,.approve button,.more,footer,.day{display:none!important}body,.ledger{background:#fff}.desk{display:block}.row{break-inside:avoid;min-height:0}.cover{background:none;border-bottom:2px solid}main{padding:0 8mm}.score{display:none}}
+@media print{.cover .country,.status,.tape svg,.tabs,.proof,.bar,.pick,.approve button,.more,footer,.day{display:none!important}body,.ledger{background:#fff}.desk{display:block}.row{break-inside:avoid;min-height:0}.row svg,.approve p{display:none}.approve:has(.btn.main)::after{content:"Draft. Not approved by the judge.";font-weight:600}.cover{background:none;border-bottom:2px solid}main{padding:0 8mm}.score{display:none}}
 .held{display:inline-block;background:var(--tape);color:#fff;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-left:4px}
 .note p{margin-top:5px}.note+.note{margin-top:2px}
 .acts2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:6px}.fix .acts2 label{margin:0}
