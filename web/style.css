@@ -281,3 +281,6 @@ ul.lines li{margin:10px 0}ul.lines .q{display:block;font-size:15px}
 .eyecase .acts2{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
 .eyesbox>.lead2{color:var(--soft);margin-top:6px}
 .versus.one{grid-template-columns:1fr}
+
+.forgot{border-left:6px solid var(--tape);background:#fbeeec;border-radius:4px;padding:14px 18px}
+.forgot .big{font:700 22px/1.3 var(--title);margin-bottom:6px}

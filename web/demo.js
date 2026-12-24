@@ -48,10 +48,13 @@ function demoResult() {
   const d = S.data.mine; if (!d) return '';
   const p = Planner.plan(d.cases, d.rules, d.tonight), old = Planner.oldWay(d.cases, p.day), on = new Set(p.list.map(c => c.id)), urgent = d.cases.filter(c => c.level === 'right');
   const pages = d.cases.reduce((n, c) => n + c.pages, 0), wasted = old.filter(c => !c.ready).length, eyes = d.cases.filter(c => c.look.length).length;
+  const listed = new Set(old.map(c => c.id)), missed = p.list.filter(c => c.level === 'right' && !listed.has(c.id)), first = missed[0];
+  const forgotten = !first ? '' : `<div class="forgot"><p class="big">${missed.length} of the ${urgent.length} urgent cases ${missed.length === 1 ? 'was' : 'were'} not on today’s list at all.</p><p><b>${esc(first.number)}</b>: ${esc(reason(first))} ${first.next_date ? `The date it had been given: <b>${nice(first.next_date, true)}</b>.` : 'It had been given no date.'}</p></div>`;
   const column = (title, list, say) => `<section><h3>${title}</h3>${list.length ? '' : '<p class="small">None of these cases had a date tomorrow.</p>'}<ol>${list.slice(0, 8).map(c => `<li class="${say(c)[0]}"><b>${esc(c.number)}</b><span>${say(c)[1]}</span></li>`).join('')}</ol>${list.length > 8 ? `<p class="small">and ${list.length - 8} more</p>` : ''}</section>`;
   return `<div class="run done"><h2>Tomorrow’s list is ready</h2><p>${many(d.cases.length, 'case')}, ${many(pages, 'page')}.</p>
     <div class="score four"><div><b>${p.list.length}</b><span>cases to call</span></div><div><b>${urgent.filter(c => on.has(c.id)).length}<small>of ${urgent.length}</small></b><span>urgent cases proved by a line are on it</span></div>
       <div><b>${p.off.length}</b><span>wasted hearings kept off</span></div><div><b>${eyes}</b><span>cases for the judge’s own eyes</span></div></div>
+    ${forgotten}
     <div class="two sides">${column('Today’s way: by date', old, c => c.ready ? ['', 'Its date was tomorrow'] : ['lost', `Wasted: ${missing(c)}`])}${column('Sunwai’s order', p.list, c => [c.level, c.push ? 'Short call: a person is in jail' : reason(c)])}</div>
     ${wasted ? `<p><b>${many(wasted, 'hearing')}</b> on the old list would have been wasted, and the file already showed it.</p>` : ''}
     <p><button class="btn main" data-act="openmine">Open the full list, with the proof</button></p></div>`;
