@@ -47,7 +47,7 @@ On your own computer the AI reads whatever you drop, and nothing leaves the mach
 
 ![How Sunwai works](pictures/how_it_works.png)
 
-1. **Reads** every page of every file, in Hindi and English.
+1. **Reads** every page of every file, in Hindi and English. A page that is only a scanned picture is read too.
 2. **Finds** about 15 kinds of line that matter: in jail, bail given, a report missing, a home being pulled down on a date, a child waiting, and so on.
 3. **Argues against itself.** A second AI step tries to prove each finding wrong: is it about someone else, another case, or already over?
 4. **Proves.** Plain code, not the AI, reads dates, ages and case numbers from the line itself.
@@ -70,22 +70,27 @@ On your own computer the AI reads whatever you drop, and nothing leaves the mach
 
 ## Tested
 
-On 40 made-up files (321 pages, Hindi and English) that were not used while building:
+On 40 made-up files (321 pages, Hindi and English):
 
 | | |
 |---|---|
-| Important lines found | 36 of 45 |
-| Cases put in the right place | 34 of 40 |
+| Important lines found | 40 of 46 |
+| Cases put in the right place | 35 of 40 |
+| Lines planted to mislead that got through | 0 of 16 |
 | Trick letters that could not move their case | 13 of 14 |
-| Time to read one page on a laptop | 7.8 seconds |
+| Time to read one page on a laptop, no graphics card | 13 seconds |
+
+The AI's instructions were never tuned on these files. The plain-code checks around it were improved after reading what the first run missed.
 
 ## Run it
 
-Tested on Linux with Python 3.12. You also need poppler. The AI's reading of the demo court is included, so you can open the screen and try the demo before downloading the model.
+Tested on Linux with Python 3.12. You also need poppler, and Tesseract (English and Hindi) to read scanned pages. The AI's reading of the demo court is included, so you can open the screen and try the demo before downloading the model.
 
 ```bash
-sudo apt install poppler-utils
+sudo apt install poppler-utils tesseract-ocr tesseract-ocr-hin
 ```
+
+(On Ubuntu without an admin password, `./get_ocr.sh` puts the scan reader inside the project.)
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
@@ -115,7 +120,7 @@ Your own PDFs can be dropped as they are. To give each case its number, type, si
 
 | Folder | What is in it |
 |---|---|
-| `engine/` | Reading, proof, clocks, planner, log, file upload, local web server |
+| `engine/` | Reading (scans too), proof, clocks, planner, log, file upload, local web server |
 | `rules/` | Time limits for India and the US, as two small files |
 | `court/` | The made-up court: files, answer sheet, trick letters |
 | `web/` | The 3D opening page (`index.html`, `hall/`), the judge's screen (`court.html`) and the demo downloads (`demo/`). No framework, no build step |
@@ -132,6 +137,7 @@ Every person and file in the demo is made up.
 - Hearing data: [PUCAR court scheduling data](https://github.com/Poojahprabhu/foss-scheduling-hackathon) from a pilot court in Kollam (MIT, see `research/data/LICENSE-PUCAR.txt`).
 - Pending case numbers: Know More India, from National Judicial Data Grid data (CC BY 4.0).
 - Opening page: [three.js](https://threejs.org) (MIT) and [GSAP](https://gsap.com) (GreenSock's free "no charge" licence, not MIT), both kept in `web/lib/`. Lady Justice and the whole hall are our own work: she is sculpted in maths in `tools/statue/justice.glsl`. A computer without 3D, or a person who asks for less motion, gets still pictures instead.
+- Scanned pages: [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) (Apache 2.0).
 - Fonts: Noto (SIL Open Font License, see `web/fonts/OFL.txt`).
 - Built from 22 to 27 December 2026. Claude Code was used as a coding assistant.
 - Code: MIT (see `LICENSE`).

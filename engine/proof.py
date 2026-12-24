@@ -64,16 +64,29 @@ def case_numbers(text):
 SENT_ONLY = re.compile(r"\bserved (?:by|via) (?:electronic|e-?fil|post|mail|e-?mail)", re.I)
 ATTACHMENT = re.compile(r"\bexhibit \w+ is a true (?:and correct )?copy\b|\bcertificate of service\b", re.I)
 CO_ACCUSED = re.compile(r"co-?accused|सह[- ]?अभियुक्त", re.I)
+CO_ACCUSED_FIRST = re.compile(r"^\W*(?:\d+\.\s*)?(?:that )?(?:the )?(?:co-?accused|सह[- ]?अभियुक्त)", re.I)      # the sentence is about the co-accused
+NOT_ARRIVED = re.compile(r"\bnot (?:yet )?(?:been )?(?:received|served|come|came|arrived|returned)\b|वापस नहीं|प्राप्त नहीं|नहीं आय|नहीं लौट", re.I)
 SOMETHING_MISSING = re.compile(r"\bnot\b|\bno\b|\bnever\b|yet to|await|pending|absent|unserved|without|नहीं|लंबित|अप्राप्त|शेष|बाकी", re.I)
+# "In the judgment relied upon, the accused had been in jail for nine years": true of somebody, but not of this case
+OLD_JUDGMENT = re.compile(r"\bjudg(?:e)?ments? (?:relied|cited|referred)|\brel(?:y|ies|ied) (?:up)?on (?:the )?(?:judg|decision|ruling)|\bthe case (?:\w+ ){0,3}(?:cites|cited|relies on)\b"
+                          r"|\bin that (?:case|matter|judg(?:e)?ment)\b|\bthe court there\b|\bin the reported (?:case|decision|judg)|उद्धृत (?:निर्णय|फैसल)|उस (?:मामले|निर्णय) में", re.I)
 
 
 def plain_rules(label, text):
     """-> why this line does not count, or None"""
+    if label != "waits_for_case" and OLD_JUDGMENT.search(text): return "it is quoted from an older judgment, not about this case"
+    if label == "has_come" and NOT_ARRIVED.search(text): return "the line says it has not come"
     if label == "has_come" and SENT_ONLY.search(text): return "it only says that a paper was sent to the other side"
     if label == "has_come" and ATTACHMENT.search(text): return "it is about a paper attached or sent, not one the court was waiting for"
     if label in ("let_out", "bail_given") and CO_ACCUSED.search(text): return "it is about another accused person"
+    if label == "in_jail" and CO_ACCUSED_FIRST.search(text): return "it is about another accused person"
     if label == "no_police_report" and not SOMETHING_MISSING.search(text): return "the line does not say that anything is missing"
     return None
+
+
+def heading(text):
+    """'OFFICE OF THE SUPERINTENDENT, CENTRAL JAIL': capitals and no number"""
+    return text.isupper() and not re.search(r"\d", text)
 
 
 def make_fact(row, page, us, tonight):

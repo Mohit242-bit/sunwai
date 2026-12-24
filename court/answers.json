@@ -261,12 +261,12 @@
  "IN-10": {
   "level": "right",
   "ready": true,
-  "why": "Bail request older than 2 weeks. One page is a scan, a person must read it",
+  "why": "Bail request older than 2 weeks. The jail's report is a scanned page",
   "facts": [
    {
     "page": 5,
-    "label": "unreadable",
-    "date": null,
+    "label": "in_jail",
+    "date": "2026-10-21",
     "line": "The above named was admitted to this jail on 21.10.2026 and is lodged here till date."
    }
   ],

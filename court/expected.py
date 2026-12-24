@@ -12,7 +12,7 @@ EXPECTED = {
  "IN-07": ("harm", False, "In jail almost 5 years with a small child. No time limit applies to this charge. Doctor's summons came back"),
  "IN-08": ("right", True, "Bail request older than 2 weeks"),
  "IN-09": ("harm", False, "In jail since 2024. The laboratory report has not come"),
- "IN-10": ("right", True, "Bail request older than 2 weeks. One page is a scan, a person must read it"),
+ "IN-10": ("right", True, "Bail request older than 2 weeks. The jail's report is a scanned page"),
  "IN-11": ("right", True, "House to be pulled down on 8 January"),
  "IN-12": ("harm", True, "House to be auctioned on 19 January"),
  "IN-13": ("normal", True, "The auction was taken back"),

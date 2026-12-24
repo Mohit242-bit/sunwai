@@ -39,18 +39,25 @@ def open_case(r, pages, rows, extra=None, jail_types=(), country=None):
     for x in rows:
         p = pages[x["page"] - 1]; line = next(l for l in p.lines if l.n == x["n"])
         base = dict(page=p.n, line=line.n, text=line.text, label=x["label"], name=NAMES[x["label"]], by=x.get("by", "reader"), boxes=line.boxes, source=p.source, official=p.official)
+        verdict = x["verdict"]
+        if x["label"] == "ill_or_old" and verdict == "over" and (proof.age(line.text) or 0) >= 70: verdict = "right"      # an age is never "over"
         if x["label"] == "talks_to_ai":
-            if x["verdict"] in ("right", "someone_else"): c["tricks"].append(dict(page=p.n, kind="talks_to_ai", text=line.text, boxes=line.boxes))
-        elif x["verdict"] == "right" and x["label"] in ("in_jail", "let_out", "bail_given") and r["type"] not in jail_types:
+            if verdict != "not_said": c["tricks"].append(dict(page=p.n, kind="talks_to_ai", text=line.text, boxes=line.boxes))
+        elif verdict == "right" and x["label"] in ("in_jail", "let_out", "bail_given") and r["type"] not in jail_types:
             c["aside"].append({**base, "why": "nobody is in jail in this kind of case"})             # the register knows what kind of case it is
-        elif x["verdict"] == "right" and proof.plain_rules(x["label"], line.text):
+        elif verdict == "right" and proof.plain_rules(x["label"], line.text):
             c["aside"].append({**base, "why": proof.plain_rules(x["label"], line.text)})
-        elif x["verdict"] == "right":
+        elif verdict == "right":
             c["facts"].append({**base, **proof.make_fact(x, p, us, TONIGHT), "i": len(c["facts"]), "english": (extra or {}).get(line.text)})
-        elif x.get("by") != "words" or x["verdict"] != "not_said":           # a word search alone that the Challenger rejects is just noise
-            c["aside"].append({**base, "why": ASIDE[x["verdict"]], "english": (extra or {}).get(line.text)})
-            if x["verdict"] == "not_said" and x["label"] in SERIOUS: c["unsure"].append(f"Page {p.n}: the two AI steps disagree about one line")
-    c["scans"] = [p.n for p in pages if p.scan]
+        elif x.get("by") != "words" or verdict != "not_said":           # a word search alone that the Challenger rejects is just noise
+            c["aside"].append({**base, "why": ASIDE[verdict], "english": (extra or {}).get(line.text)})
+            if verdict == "not_said" and x["label"] in SERIOUS: c["unsure"].append(f"Page {p.n}: the two AI steps disagree about one line")
+    # a heading such as "CENTRAL JAIL" is only used as proof when no sentence in the file says the same
+    if any(f["label"] == "in_jail" and not proof.heading(f["text"]) for f in c["facts"]):
+        spare = [f for f in c["facts"] if f["label"] == "in_jail" and proof.heading(f["text"])]
+        c["facts"] = [f for f in c["facts"] if f not in spare]; c["aside"] += [{**f, "why": "it is only the heading of the page"} for f in spare]
+        for i, f in enumerate(c["facts"]): f["i"] = i
+    c["scans"], c["unread"] = [p.n for p in pages if p.scan], [p.n for p in pages if p.scan and not p.lines]
     return c
 
 
@@ -63,7 +70,6 @@ def rows_from_answer_sheet(case, pages):
     flat = lambda t: "".join(ch for ch in t.lower() if ch.isalnum() or "\u0900" <= ch <= "\u097f")
     for kind in ("facts", "traps"):
         for f in answers[kind]:
-            if f.get("label") == "unreadable": continue
             for l in pages[f["page"] - 1].lines:
                 a, b = flat(l.text), flat(f["line"])
                 if len(a) > 9 and (a in b or b in a): yield dict(page=f["page"], n=l.n, label=f.get("label", "in_jail"), verdict="right" if kind == "facts" else "other_person"); break
@@ -84,7 +90,7 @@ def build(country, rows=None, extra=None, tonight=TONIGHT, steps=None, more_page
         c["blocked"] = [{**b, "fact": ref(b["fact"])} for b in c["blocked"]]
         c["freed_by"] = dict(number=s["freed"]["number"], fact=ref(s["freed"]["fact"]), **{k: s["freed"]["by"][k] for k in ("case", "page", "text", "date")}) if s["freed"] else None
         c["overtaken"] = [dict(fact=ref(a), how=how, by=ref(b)) for a, how, b in s["gone"]]
-        c["look"] = [f"Page {n} is a scanned picture: please look at it yourself" for n in c["scans"]] + s["look"] + c.pop("unsure")
+        c["look"] = [f"Page {n} is a scanned picture: please look at it yourself" for n in c["unread"]] + s["look"] + c.pop("unsure")
         if c["id"] in (steps or {}): c["fix"] = dict(zip(("step", "who"), steps[c["id"]]))          # the Clerk Helper's pick
         c["notes"] = [dict(say=t["say"], law=t["law"], link=t["link"]) for t in c["notes"] if t["level"] == "note"]
     keep = ("country", "court", "room", "minutes_a_day", "free_minutes_on_later_days", "closed", "soon_days", "old_case_years", "old_case_share", "harm_speed", "notice_days", "push_minutes", "hearings", "day_starts", "lunch")

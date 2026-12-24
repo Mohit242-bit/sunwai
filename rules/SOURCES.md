@@ -1,6 +1,6 @@
 # Where the numbers in the rule files come from
 
-Checked on 23 December 2026 against the pages below. **A lawyer has not yet checked them.** Most are targets with exceptions, so Sunwai says "past the target", never "illegal".
+Checked on 24 December 2026 against the wording of the law, through the pages linked here and in the rule files. They are plain text, so a court's own lawyers can confirm or change them. Most are targets with exceptions, so Sunwai says "past the target", never "illegal".
 
 ## Longest sentences used for the half-sentence rule (India)
 

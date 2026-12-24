@@ -46,7 +46,7 @@ clocks:
     minutes: 15
     hearing: Review of time already spent in jail
     short: In jail {passed} days. The longest sentence for this charge is {longest}.
-    say: In jail for {passed} days without a verdict. The longest sentence for this charge is {longest}. At half of it, {limit} days, the law says bail, unless the court writes down why not.
+    say: In jail for {passed} days without a verdict. The longest sentence for this charge is {longest}. At half of it, {limit} days, the law says bail, unless the court writes down why not. For a first-time offender the mark is one third.
     law: BNSS 479
     link: https://blog.ipleaders.in/maximum-detention-of-an-undertrial-and-release-section-479-bnss/
 
@@ -116,7 +116,7 @@ clocks:
     minutes: 30
     hearing: Judgment
     short: Judgment waiting {passed} days. The target is {limit}.
-    say: Arguments finished {passed} days ago. The judgment should come within {limit} days.
+    say: Arguments finished {passed} days ago. The judgment should come within 30 days, or {limit} with written reasons.
     law: BNSS 258
     link: https://aaptaxlaw.com/bnss/258-bnss-judgment-of-acquittal-or-conviction-258-bnss-2023.html
 
@@ -130,9 +130,9 @@ clocks:
     minutes: 30
     hearing: Judgment
     short: Judgment waiting {passed} days. The target is {limit}.
-    say: Arguments finished {passed} days ago. The judgment should come within {limit} days.
+    say: Arguments finished {passed} days ago. The judgment should come within 30 days, and only in exceptional cases up to {limit}.
     law: CPC Order XX rule 1
-    link: https://www.writinglaw.com/order-20-rule-1-cpc/
+    link: https://session.delhi.gov.in/session/code-civil-procedure
 
   - id: child_trial
     name: Child victim's trial
@@ -150,7 +150,7 @@ clocks:
     from: filed
     days: 60
     level: note
-    say: The target is a decision within {limit} days. It has been {passed}.
+    say: The target is a decision within {limit} days of the first hearing. It was filed {passed} days ago.
     law: Domestic Violence Act 12(5)
     link: https://www.advocatekhoj.com/library/bareacts/protectionofwomen/12.php
 

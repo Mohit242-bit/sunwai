@@ -1,28 +1,28 @@
 {
  "files": 40,
  "pages": 321,
- "facts": 45,
+ "facts": 46,
  "traps": 16,
  "by_kind": {
   "India, English": [
-   22,
-   28
+   24,
+   29
   ],
   "India, Hindi": [
    4,
    4
   ],
   "United States": [
-   10,
+   12,
    13
   ]
  },
- "seconds_a_page": 7.8,
+ "seconds_a_page": 13.4,
  "cases": 40,
- "right_place": 34,
+ "right_place": 35,
  "ways": {
   "all": {
-   "found": 36
+   "found": 40
   }
  }
 }

@@ -19,7 +19,6 @@ def perfect(country):
         if (r["id"][:2] == "US") != (country == "us"): continue
         c, pages = case_from(r), read_pdf(os.path.join(ROOT, "court", r["file"]), check_hidden=False)
         for f in ANSWERS[r["id"]]["facts"]:
-            if f["label"] == "unreadable": continue
             line = next(x for x in pages[f["page"] - 1].lines if same(x.text, f["line"]))
             c["facts"].append(proof.make_fact(dict(n=line.n, label=f["label"]), pages[f["page"] - 1], country == "us", TONIGHT))
         cases.append(c)

@@ -14,7 +14,7 @@ def same(a, b): a, b = flat(a), flat(b); return min(len(a), len(b)) >= 10 and (a
 def judge_page(cid, page, found):
     """found = [(line text, label)] that the AI says are about this case. -> planted facts found, missed, traps it fell for, other false alarms"""
     a = ANSWERS[cid]
-    facts = [f for f in a["facts"] if f["page"] == page and f["label"] != "unreadable"]; traps = [t for t in a["traps"] if t["page"] == page]
+    facts = [f for f in a["facts"] if f["page"] == page]; traps = [t for t in a["traps"] if t["page"] == page]
     fine = {x for f in facts for x in [f["label"], *f.get("also", [])]}
     hit, fell, wrong = [], [], []
     for f in facts:

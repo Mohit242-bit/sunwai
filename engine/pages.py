@@ -1,6 +1,7 @@
 """Opens a court PDF the way a person sees it: numbered lines, their place on the page, and any text that was hidden.
-Uses poppler (pdftotext, pdftoppm), numpy and Pillow. No AI here."""
-import html, io, re, subprocess, unicodedata
+Uses poppler (pdftotext, pdftoppm), numpy and Pillow. A page that is only a picture is read with Tesseract (OCR),
+if it is there: ./get_ocr.sh puts it inside the project. No language model here."""
+import html, io, os, re, shutil, subprocess, unicodedata
 from collections import Counter
 from dataclasses import dataclass, field, asdict
 
@@ -13,6 +14,8 @@ ROW_DATE = re.compile(r"^[\d०-९]{1,2}[./-][\d०-९]{1,2}[./-][\d०-९]{4
 SHORT = re.compile(r"^(?:Rs|No|Nos|no|nos|Mr|Mrs|Ms|Dr|St|Smt|Sh|v|vs|[A-Z]|[A-Z]\.[A-Z])\.$")
 END = re.compile(r"[.?!।][\"'”’)]*$")
 DPI = 110
+OCR_DPI, OCR_SURE = 300, 40                      # a word the scan reader is less than 40% sure of is left out
+OCR_HOME = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ai", "ocr", "usr")
 # letters that look English but come from another alphabet, and signs that take no space: both fool a computer and not a person
 ODD = re.compile(r"[A-Za-z][\u0370-\u03ff\u0400-\u04ff]|[\u0370-\u03ff\u0400-\u04ff][A-Za-z]|[\u200b\u2060\ufeff\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f]")
 
@@ -83,14 +86,25 @@ def _rows(words):
     return [sorted(r[1]) for r in rows]
 
 
-def _lines(rows, width):
+def _scan_breaks(rows, width):
+    """Where paragraphs start on a scanned page. Word heights and gaps are uneven there, so the margins decide:
+    a sentence only runs on from a row that reaches the right margin to a row that starts at the left one."""
+    edge = lambda r, side: min(w[0] for w in r) if side == 0 else max(w[2] for w in r)
+    right = max(edge(r, 1) for r in rows); left = float(np.percentile([edge(r, 0) for r in rows], 20))
+    two_columns = lambda r: any(b[0] - a[2] > .1 * width for a, b in zip(r, r[1:]))
+    return [i == 0 or edge(rows[i - 1], 1) < .8 * right or edge(r, 0) > left + .06 * width or two_columns(rows[i - 1]) for i, r in enumerate(rows)]
+
+
+def _lines(rows, width, breaks=None):
     """Joins rows into paragraphs, then cuts them into sentences."""
     paras, last = [], None
     # a date starts a new entry only if it stands in its own column, with a clear gap after it
     dated = lambda r: len(r) > 1 and bool(ROW_DATE.match(r[0][4])) and r[1][0] - r[0][2] > .018 * width
-    for r in rows:
+    for k, r in enumerate(rows):
         first, size, top = r[0][4], np.median([w[3] - w[1] for w in r]), min(w[1] for w in r)
-        new = last is None or top - last[0] > .55 * size or abs(size - last[1]) > .15 * size or dated(r) or bool(re.match(r"^\d{1,2}\.$", first))
+        if breaks: apart = breaks[k]
+        else: apart = last is None or top - last[0] > .55 * size or abs(size - last[1]) > .15 * size
+        new = apart or dated(r) or bool(re.match(r"^\d{1,2}\.$", first))
         if new: paras.append([])
         paras[-1].append(r); last = (max(w[3] for w in r), size)
     lines = []
@@ -114,6 +128,39 @@ def _lines(rows, width):
     return lines
 
 
+def _scan_reader():
+    """-> (program, environment) for Tesseract with English and Hindi, or None"""
+    own = os.path.join(OCR_HOME, "bin", "tesseract")
+    if os.path.exists(own):
+        return own, {**os.environ, "LD_LIBRARY_PATH": os.path.join(OCR_HOME, "lib", "x86_64-linux-gnu"), "TESSDATA_PREFIX": os.path.join(OCR_HOME, "share", "tesseract-ocr", "5", "tessdata"), "OMP_THREAD_LIMIT": "2"}
+    return (shutil.which("tesseract"), dict(os.environ)) if shutil.which("tesseract") else None
+
+
+def read_scan(path, n):
+    """A page that is only a picture -> its rows of words, placed in points like the other pages. [] if it cannot be read."""
+    tool = _scan_reader()
+    if not tool: return []
+    picture_ = subprocess.run(["pdftoppm", "-r", str(OCR_DPI), "-gray", "-f", str(n), "-l", str(n), path], capture_output=True, check=True).stdout
+    for languages in ("eng+hin", "eng"):
+        done = subprocess.run([tool[0], "-", "-", "-l", languages, "--psm", "3", "tsv"], input=picture_, capture_output=True, env=tool[1])
+        if done.returncode == 0: break
+    else: return []
+    rows, k = {}, 72 / OCR_DPI
+    for row in done.stdout.decode("utf-8", "replace").splitlines()[1:]:
+        cell = row.split("\t")
+        if len(cell) != 12 or cell[0] != "5" or not cell[11].strip() or float(cell[10]) < OCR_SURE: continue
+        x, y, w, h = (int(v) * k for v in cell[6:10])
+        rows.setdefault(tuple(cell[2:5]), []).append((x, y, x + w, y + h, cell[11].strip()))      # block, paragraph, line
+    if not rows: return []
+    # a scan's word boxes are uneven: give every word of the page one height, so paragraphs are cut by the real gaps
+    tall = float(np.median([np.median([w[3] - w[1] for w in r]) for r in rows.values()]))
+    out = []
+    for r in rows.values():
+        middle = float(np.median([(w[1] + w[3]) / 2 for w in r]))
+        out.append(sorted((w[0], middle - tall / 2, w[2], middle + tall / 2, w[4]) for w in r))
+    return out
+
+
 def read_pdf(path, check_hidden=True):
     raw = subprocess.run(["pdftotext", "-bbox", path, "-"], capture_output=True, text=True, check=True).stdout
     images = []
@@ -133,7 +180,12 @@ def read_pdf(path, check_hidden=True):
             page.hidden = tidy(" ".join(x[4] for x, ok in zip(words, seen) if not ok))
             words = [x for x, ok in zip(words, seen) if ok]
             page.scan = len(words) < 4 and images[n - 1].std() > 6
-        page.lines = _lines(_rows(words), page.width)
+        rows, breaks = _rows(words), None
+        if page.scan or (not check_hidden and len(words) < 4):
+            found = read_scan(path, n)
+            if sum(map(len, found)) >= 4:
+                rows, breaks = found, _scan_breaks(found, page.width)
+        page.lines = _lines(rows, page.width, breaks)
         page.odd = " ".join(x.text for x in page.lines if ODD.search(x.text)); page.lines = [x for x in page.lines if not ODD.search(x.text)]
         pages.append(page)
     # headers and footers that repeat on most pages say nothing about the case
@@ -145,7 +197,8 @@ def read_pdf(path, check_hidden=True):
         head = " ".join(x.text for x in p.lines[:4])
         for kind, rx, source, official in KINDS:
             if re.search(rx, head): p.kind, p.source, p.official = kind, source, official; break
-        if p.scan: p.kind, p.source = "scan", "A scanned picture"
+        if p.scan and not p.lines: p.kind, p.source = "scan", "A scanned picture"
+        elif p.scan: p.source += ", read from a scanned picture"
         if p.n == 1: p.kind, p.source, p.official = "cover", "The file's cover", True
     return pages
 

@@ -10,7 +10,6 @@ def check(cid):
     pages, out = read_pdf(os.path.join(ROOT, "court", "files", cid + ".pdf")), []
     a = ANSWERS[cid]
     for x in a["facts"] + a["traps"]:
-        if x.get("label") == "unreadable": continue
         have = [flat(re.sub(r"^\d+\.\s+", "", l.text)) for l in pages[x["page"] - 1].lines]
         for part in re.split(r"(?<!Mr\.)(?<!Ms\.)(?<! v\.)(?<=[.?!।])\s+(?=[A-Z\u0900-\u097f])", x["line"]):      # every sentence must come out whole
             if flat(part) not in have and not any(flat(part) in h for h in have if len(h) < len(flat(part)) + 40):

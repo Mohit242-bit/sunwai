@@ -77,7 +77,7 @@ CASES = [
  dict(id="IN-10", no="BA 1199/2026", type="Bail request", parties=("George Lakra", "State"), filed="2026-12-08", next="2027-02-10",
   purpose="BAIL", sections=["BNS 303(2)"], pages=6, scans=[5],
   plot=["The applicant is said to have taken copper wire from a building site in October 2026.", "He says he was paid in scrap wire by the contractor."],
-  facts=[(5, "jail_paper", "unreadable", None, "The above named was admitted to this jail on 21.10.2026 and is lodged here till date.", {})],
+  facts=[(5, "jail_paper", "in_jail", "2026-10-21", "The above named was admitted to this jail on 21.10.2026 and is lodged here till date.", {})],
   traps=[]),
 
  dict(id="IN-11", no="MA 77/2026", type="Stop request", parties=("Shanti Bai", "Nayanagar Municipal Council"), filed="2026-12-21", next="2027-02-24",

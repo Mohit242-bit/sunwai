@@ -10,7 +10,7 @@ COLORS = {"code": "#4f7a5b", "ai": "#5a3a9c", "person": "#15201a", "paper": "#8a
 NAMES = {"code": "Plain code", "ai": "Local AI", "person": "Person", "paper": "Paper"}
 X = [42, 313, 584, 855, 1126]
 BOXES = {
-    "files": (X[0], 232, "paper", "Case files", "PDF files and the court’s own register. Read only."),
+    "files": (X[0], 232, "paper", "Case files", "PDF files, scanned pages too, and the court’s register."),
     "trick": (X[1], 232, "code", "Trick check", "Compares what a person sees with what the computer reads."),
     "words": (X[2], 156, "code", "Word search", "Stops at every line with a telling word."),
     "reader": (X[2], 308, "ai", "Reader", "Points at the numbers of the lines that matter."),
