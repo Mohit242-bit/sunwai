@@ -119,7 +119,7 @@ class Job:
         except Exception as e:                            # a broken PDF or a lost AI must show on the screen, not vanish in a thread
             st.update(state="error", error=f"The files could not be read ({type(e).__name__})"); raise
         finally:
-            if store and store.process: store.process.terminate()
+            if store and store.process: store.process.terminate(); store.process.wait()
 
 
 job = Job()
