@@ -65,7 +65,8 @@ function missing(c) {
   return b.kind === 'waits' ? `Waits for the decision in ${esc(b.number)}` : `Not ready. ${esc(gist(f.english || f.text, 96))}`;
 }
 const gist = (t, n) => { t = t.replace(/^\d+\.\s+/, ''); return t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '…'; };
-const reason = c => c.why.length ? c.why.filter((w, i) => i === 0 || (w.level === 'right' && w.group === 1)).slice(0, 2).map(w => esc(w.short || w.say)).join(' ') : c.freed ? 'What it was waiting for has been decided.' : 'Ready, and its date was tomorrow.';
+const added = c => S.taps[S.country].some(t => t.case === c.id && t.do === 'on');
+const reason = c => added(c) && !c.why.length ? `The judge put it on this list. ${c.next_date ? `Its date was ${nice(c.next_date)}` : 'It had no date'}.` : c.why.length ? c.why.filter((w, i) => i === 0 || (w.level === 'right' && w.group === 1)).slice(0, 2).map(w => esc(w.short || w.say)).join(' ') : c.freed ? 'What it was waiting for has been decided.' : 'Ready, and its date was tomorrow.';
 
 function row(c, time, right) {
   return `<button class="row ${c.level}${c.wasted ? ' lost' : ''}" data-case="${c.id}" id="r-${c.id}${c.push ? 'p' : ''}" aria-pressed="${S.sel === c.id}"><span class="t">${time}</span><span class="c"><b>${esc(c.number)}<em>${sides(c)}</em></b><span>${right ?? (c.push ? 'Short call: why has the missing paper not come? A person is in jail.' : reason(c))}</span></span>${edge(c)}<span class="m">${c.wasted ? '<span class="stamp">Wasted</span>' : c.minutes + ' min'}</span></button>`;
@@ -82,7 +83,7 @@ views.tomorrow = () => {
     body = old.map((c, i) => row(c, i + 1 + '.', c.wasted ? missing(c) : c.why.length ? reason(c) : 'Ready.')).join('') +
       `<div class="group">Not on this list at all <span>${many(urgent.length - heard, 'case')} where time is running out</span></div>` + urgent.filter(c => !onOld.has(c.id)).map(c => row({ ...c, minutes: d.rules.hearings[c.purpose][1] }, '', reason(c)).replace(/<span class="m">.*?<\/span>/, `<span class="m">${c.next_date ? nice(c.next_date).replace(/(\w{3})\w*$/, '$1') : 'no date'}</span>`)).join('');
   } else {
-    const names = { right: ['Time is running out', 'a legal limit has passed, or something cannot be undone'], harm: ['Someone is hurt by waiting', 'jail, illness, age or a child'], normal: ['Their date was tomorrow', 'ready to be heard'], desk: ['In the time left over', 'only the decision is missing, so nobody has to travel'] }, groupOf = c => c.desk && !c.due && c.level !== 'right' ? 'desk' : c.level;
+    const names = { right: ['Time is running out', 'a legal limit has passed, or something cannot be undone'], harm: ['Someone is hurt by waiting', 'jail, illness, age or a child'], normal: ['Their date was tomorrow', 'ready to be heard'], desk: ['In the time left over', 'only the decision is missing, so nobody has to travel'], judge: ['Added by the judge', 'after reading the file'] }, groupOf = c => added(c) && c.level === 'normal' ? 'judge' : c.desk && !c.due && c.level !== 'right' ? 'desk' : c.level;
     let last = null; const tapped = S.taps[S.country].some(t => t.do === 'place');
     body = p.list.map(c => { const k = groupOf(c), g = !tapped && k !== last ? `<div class="group">${names[k][0]} <span>${names[k][1]}</span></div>` : ''; last = k; const h = g + row(c, clock(at)); at += c.minutes; return h; }).join('');
     // a level can come back after another one (old cases share the day), so name it only once
