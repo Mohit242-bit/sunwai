@@ -18,7 +18,7 @@ def test_tricky_lines():
     assert proof.age("is 88 and entered hospice on December 20, 2026") == 88 and proof.age("a wall 72 metres long") is None
     assert proof.span_days("and lasts fourteen days.") == 14 and proof.span_days("for 2 weeks") == 14
     assert proof.case_numbers("after Second Appeal 44 of 2015 is decided") == ["44/2015"] == proof.case_numbers("judgment dated 06.05.2025 in Second Appeal 44 of 2015")
-    assert proof.case_numbers("decides Brandt v. ClearWater Utilities, No. 25-1187.") == ["25-1187"]
+    assert proof.case_numbers("decides Brandt v. Halmere Utilities, No. 25-1187.") == ["25-1187"]
     assert proof.case_numbers("इस मामले की सुनवाई NI 288/2023 के निर्णय के बाद") == ["288/2023"]
 
 def test_planted_dates():
