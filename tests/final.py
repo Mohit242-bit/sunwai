@@ -5,6 +5,8 @@ Run: python3 tests/final.py            writes results/tests.json
 import json, os, sys
 import score, night, state, words, clocks
 from expected_places import places, by_word_search
+from pages import can_read_scans
+if not can_read_scans(): sys.exit("This check reads scanned pages. Install Tesseract with English and Hindi first: see Run it in the README.")
 
 HINDI = lambda t: any("\u0900" <= ch <= "\u097f" for ch in t)
 

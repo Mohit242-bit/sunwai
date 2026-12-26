@@ -33,13 +33,14 @@ reader.challenge = lambda *a: "not_said"
 reader.next_step = lambda *a: "Ask the office for it"
 reader.to_english = lambda line: line
 ai.running = lambda: True
-saved = os.path.getsize(upload.Store().path)
+size = lambda: os.path.getsize(upload.Store().path) if os.path.exists(upload.Store().path) else 0      # a fresh copy has no answers of its own yet
+saved = size()
 upload.job.clear(); upload.job.add("sunwai-5-cases.zip", open(os.path.join(ROOT, "web", "demo", "sunwai-5-cases.zip"), "rb").read())
 upload.job.start("india", again=True)
 while upload.job.busy(): time.sleep(0.2)
 st = upload.job.status
 assert st["state"] == "done" and asked and st["fresh"] >= len(asked) and st["done"] == st["pages"], st
-assert os.path.getsize(upload.Store().path) == saved, "watching must not overwrite the saved answers"
+assert size() == saved, "watching must not overwrite the saved answers"
 
 # a PDF with no list of cases still gets a row, and rubbish is turned away
 upload.job.clear(); upload.job.add("My order.pdf", b"%PDF-1.4 nothing")

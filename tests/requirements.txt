@@ -1,0 +1,3 @@
+# What Sunwai needs, and a client that plays the judge's browser in test_server.py
+-r ../requirements.txt
+httpx2==2.12.0

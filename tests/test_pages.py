@@ -2,7 +2,8 @@
 import json, os, re, sys
 from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, "engine"))
-from pages import read_pdf
+from pages import can_read_scans, read_pdf
+if not can_read_scans(): sys.exit("This check reads scanned pages. Install Tesseract with English and Hindi first: see Run it in the README.")
 ANSWERS = json.load(open(os.path.join(ROOT, "court", "answers.json")))
 flat = lambda t: re.sub(r"[\W_]+", "", t.lower()) if t.isascii() else re.sub(r"[\s।.,;:'\"“”‘’()-]+", "", t)
 

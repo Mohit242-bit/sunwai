@@ -3,9 +3,10 @@ import json, os, sys
 from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, "engine"))
 import clocks, night, planner, proof
-from pages import read_pdf
+from pages import can_read_scans, read_pdf
 from score import ANSWERS, same
 TONIGHT = date(2027, 1, 4)
+if not can_read_scans(): sys.exit("This check reads scanned pages. Install Tesseract with English and Hindi first: see Run it in the README.")
 
 
 def case_from(r):

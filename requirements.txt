@@ -1,9 +1,12 @@
-fastapi>=0.110
-uvicorn>=0.29
-numpy>=1.26
-PyYAML>=6.0
-Pillow>=10.0
+# Exactly the versions Sunwai was tested with, on Python 3.12, so that a newer library cannot change what you see.
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn==0.52.4
+numpy==2.4.6
+PyYAML==6.0.3
+Pillow==10.2.0; python_version < "3.13"
+Pillow>=11,<12; python_version >= "3.13"
 
-# Also needed: poppler (pdftotext and pdftoppm), from your system's packages.
-# Only to make the files again (court/make_files.py): pycairo and PyGObject, from your system's packages.
-# Only for the research scripts: scipy. Only for the tests: httpx (test_server.py) and Node.js (test_planner_twins.py).
+# Also needed: poppler (pdftotext and pdftoppm), and Tesseract for scanned pages, from your system's packages.
+# For the tests: tests/requirements.txt and Node.js.
+# Only for the research scripts: scipy. Only to make the case files again (court/make_files.py): pycairo and PyGObject, from your system's packages.

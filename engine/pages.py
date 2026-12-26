@@ -136,6 +136,12 @@ def _scan_reader():
     return (shutil.which("tesseract"), dict(os.environ)) if shutil.which("tesseract") else None
 
 
+def can_read_scans():
+    """Tesseract is here with both languages. Without it a scanned page is shown to the judge as "please look at it yourself"."""
+    tool = _scan_reader()
+    return bool(tool) and {"eng", "hin"} <= set(subprocess.run([tool[0], "--list-langs"], capture_output=True, text=True, env=tool[1]).stdout.split())
+
+
 def read_scan(path, n):
     """A page that is only a picture -> its rows of words, placed in points like the other pages. [] if it cannot be read."""
     tool = _scan_reader()
