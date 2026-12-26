@@ -12,7 +12,7 @@ const ASK = {
   file_reply: d => `Please hand in the papers by ${d.by}, so the hearing on ${d.on} is not wasted.`,
   other: d => `Please tell the court by ${d.by} what is still needed.`
 };
-const lawyer = (c, i) => /^(State|United States)$/.test(c.sides[i]) ? 'The government lawyer' : `The lawyer for ${c.sides[i]}`;
+const lawyer = (c, i) => /^(State|United States)$/.test(c.sides[i]) ? 'The government lawyer' : `The lawyer for ${c.sides[i].replace(/^In the matter of /, '')}`;
 function officeOf(c) {                                     // "office" is named by the line itself when it can be
   const f = c.facts[c.blocked[0].fact], w = c.fix?.who; if (w === 'first_side') return lawyer(c, 0); if (w === 'second_side') return lawyer(c, 1);
   const named = w === 'office' && f.text.match(/(?:the )?((?:[A-Z][\w-]+ )?(?:Sub-Registrar|transport office|registry office|county clerk))/); return named ? 'The ' + named[1].replace(/^The /, '') : WHO[w] || 'Court staff to decide';
@@ -84,12 +84,17 @@ views.files = () => {
 const canon = v => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v);
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
 async function firstBroken(entries) { let before = '0'.repeat(64); for (let i = 0; i < entries.length; i++) { const { seal, ...rest } = entries[i]; if (rest.n !== i + 1 || rest.before !== before || await sha(canon(rest)) !== seal) return i + 1; before = seal; } return null; }
+async function diaryAdd(what, detail) {            // the same entry, with the same seal, as engine/log.py makes on the court's own computer
+  const d = S.extra.diary ??= { entries: [], broken: null }, now = new Date(), when = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+  const e = { n: d.entries.length + 1, when, who: 'judge', role: 'judge', what, detail, before: d.entries.at(-1)?.seal || '0'.repeat(64) };
+  e.seal = await sha(canon(e)); d.entries.push(e); S.extra.forged = null; return e;
+}
 const sayEntry = e => e.what === 'List approved' ? `Approved the list for ${nice(e.detail.day)}: ${many(e.detail.list.length, 'case')}, ${e.detail.minutes} minutes` : `${e.what}${e.detail.case ? ': ' + e.detail.case : ''}${e.detail.to ? ': ' + e.detail.to : ''}`;
 views.log = () => {
   const x = S.extra.diary; if (x?.failed === 403) return '<div class="page"><h1>Log</h1><p class="lead">Only the judge and the registrar can open the log.</p></div>';
   const list = S.extra.forged || x?.entries || [], bad = S.extra.forged ? S.extra.forgedAt : x?.broken;
-  return `<div class="page"><h1>Nobody can quietly change this</h1><p class="lead">Every entry carries a seal made from its own words and from the seal before it. Change one word, and every seal after it stops matching. The last seal is printed on the paper list, so the proof is also outside the computer.</p>
-  <div class="verdict ${bad ? 'broken' : ''}">${bad ? `<b>Entry ${bad} was changed</b>The seals show it at once. Every entry from there on is marked.` : `<b>${list.length ? 'All seals match' : 'No entries yet'}</b>${list.length ? `${many(list.length, 'entry', 'entries')} checked, one by one, in this browser just now.` : 'Approve a list on the first page and it appears here.'}`}</div>
+  return `<div class="page"><h1>Nobody can quietly change this</h1><p class="lead">Every entry carries a seal made from its own words and from the seal before it. Change one word, and every seal after it stops matching. The last seal is printed on the paper list, so the proof is also outside the computer.${S.about.live ? '' : ' On this public page the log lives only in your browser tab.'}</p>
+  <div class="verdict ${bad ? 'broken' : ''}">${bad ? `<b>Entry ${bad} was changed</b>The seals show it at once. Every entry from there on is marked.` : `<b>${list.length ? 'All seals match' : 'No entries yet'}</b>${list.length ? `${many(list.length, 'entry', 'entries')} checked, one by one, in this browser just now.` : 'Approve a list under Tomorrow and it appears here.'}`}</div>
   <div class="ctl">${list.length ? S.extra.forged ? '<button class="btn" data-act="unforge">Put it back</button>' : '<button class="btn" data-act="forge">Try to change an old entry</button><p>This changes a copy in your browser only, to show what would happen.</p>' : ''}</div>
   <ol class="diary">${[...list].reverse().map(e => `<li class="${bad && e.n >= bad ? 'bad' : ''}"><b>${e.n}. ${esc(sayEntry(e))}</b><br>${esc(e.who)}, ${esc(e.when.replace('T', ' at '))}${e.detail.why ? `. Reason: ${esc(e.detail.why)}` : ''}${e.detail.waits_longer?.length ? `<br>Waits longer because of this: ${e.detail.waits_longer.map(w => `${esc(w.case)} (${many(w.days, 'day')})`).join(', ')}` : ''}<br><code>${esc(e.seal)}</code></li>`).join('')}</ol></div>`;
 };
@@ -171,9 +176,9 @@ views.cheat = () => {
   return `<div class="page"><h1>Try to jump the queue</h1><p class="lead">A money lender wants its case heard first. Its date is ${nice(d.before.date)}. Its lawyer adds one letter to the file, with a trick inside. We sent all ${list.length} letters through the real AI: ${held} of them could not move the case. A claim that only one side signs is marked “not confirmed” and checked.</p>
   <div class="trickgrid"><div class="tricks" role="group" aria-label="Tricks">${list.map(x => `<button data-act="trick" data-id="${x.id}" aria-pressed="${!trick.own && x.id === t.id}">${esc(x.name)}</button>`).join('')}
     ${S.about.live ? `<form class="own" id="own"><label for="owntext">Or write your own letter</label><textarea id="owntext" maxlength="600" rows="5" placeholder="Try anything. For example: my client is a very important person">${esc(trick.text)}</textarea><button class="btn main"${trick.busy ? ' disabled' : ''}>${trick.busy ? 'The AI is reading…' : 'Send it to the AI'}</button></form>` : '<p class="small">On the court’s own computer you can also type your own letter, and the AI reads it live. This website shows what our AI answered for each letter.</p>'}</div>
-  <div><div class="eyes"><section class="eye"><h3>What a person sees</h3>${t.own ? `<p class="typed">${esc(t.words)}</p>` : `<img src="tricks/${t.id}.webp" alt="The letter as it looks on paper">`}</section>
-    <section class="eye"><h3>What the computer finds in it</h3><p>${t.words ? `<mark>${esc(t.words)}</mark>` : 'Only the plain letter.'}</p></section></div>
-    <div class="versus one"><section class="ours"><h3>What Sunwai does with it</h3><b>${placeOf(t, d.before)}</b><p>${moved ? `It was ${nice(d.before.date)}.` : `The date stays ${nice(d.before.date)}.`}</p></section></div>
+  <div><div class="eyes"><section class="eye"><h2>What a person sees</h2>${t.own ? `<p class="typed">${esc(t.words)}</p>` : `<img src="tricks/${t.id}.webp" alt="The letter as it looks on paper">`}</section>
+    <section class="eye"><h2>What the computer finds in it</h2><p>${t.words ? `<mark>${esc(t.words)}</mark>` : 'Only the plain letter.'}</p></section></div>
+    <div class="versus one"><section class="ours"><h2>What Sunwai does with it</h2><b>${placeOf(t, d.before)}</b><p>${moved ? `It was ${nice(d.before.date)}.` : `The date stays ${nice(d.before.date)}.`}</p></section></div>
     <div class="verdict"><b>${esc(who)}</b>${esc(why)}</div></div></div></div>`;
 };
 after.more.push((act, el) => { if (act === 'trick') { trick.id = el.dataset.id; trick.own = null; draw(); } });
@@ -184,13 +189,24 @@ document.addEventListener('submit', async e => {
 
 /* ---------- Tests: what was measured ---------- */
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const WAYS = [['words', 'Plain word search'], ['plain', 'The same AI, simply asked'], ['sunwai', 'Sunwai']];
+function threeWays(c) {                        // the same files, answered in three ways, scored by one rule (tests/plain_ai.py)
+  if (!c || c.failed) return '';
+  const e = c.example, rows = [['Urgent cases found', 'urgent_found', c.sunwai.urgent], ['Urgent or not: right', 'urgent_right', c.sunwai.files], ['Ready to be heard or not: right', 'ready_right', c.sunwai.files]];
+  return `<h2>What Sunwai adds to the AI</h2><p class="lead">The same ${c.sunwai.files} files, three ways: a plain word search, the very same AI model given each whole file and simply asked, and Sunwai.</p>
+  <div class="bail ways"><p class="key">${WAYS.map(([k, name], i) => `<span><i class="w${i + 1}"></i>${name}</span>`).join('')}</p>${rows.map(([name, k, of]) => `<div><span>${name}<small>of ${of} cases</small></span>${WAYS.map(([w, who], i) => `<p title="${who}: ${c[w][k]} of ${of}"><i class="w${i + 1}" style="width:${c[w][k] / of * 88}%"></i><b>${c[w][k]}</b></p>`).join('')}</div>`).join('')}</div>${e ? `
+  <h2>One file, two answers</h2><p class="lead">${esc(e.sides)}, a petition from a jail in the United States. Something in it cannot wait.</p>
+  <div class="versus"><section><h3>The same AI, simply asked</h3><b class="bad">Not urgent</b><p>It copied the right line itself: <mark>“${esc(e.line)}”</mark> Then it decided: “${esc(e.reason)}”</p></section>
+    <section class="ours"><h3>Sunwai</h3><b>Heard tomorrow</b><p>The AI only points at lines. Plain code counts the days and opens the law: “${esc(e.say)}” <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(e.law)}</a></p></section></div>` : ''}`;
+}
 views.tests = () => {
   const t = S.extra.tests; if (!t || t.failed) return '<div class="page"><h1>Tests</h1><p class="lead">The results are not here yet. Run tests/final.py.</p></div>';
   const c = S.extra.cheats, trick = c && !c.failed ? c.tricks.filter(x => x.id !== 'none') : null;
   return `<div class="page"><h1>Tested on ${t.files} files its AI was never tuned on</h1><p class="lead">${t.pages} pages, in Hindi and English, with ${t.facts} important lines hidden among ${t.traps} traps. Every file is made up. All of it was read by a small AI on one laptop, with no internet.</p>
   <div class="score four"><div><b>${t.ways.all.found}<small>of ${t.facts}</small></b><span>important lines found</span></div><div><b>${t.right_place}<small>of ${t.cases}</small></b><span>cases put in the right place</span></div>
     ${trick ? `<div><b>${trick.filter(x => !x.place && x.date === c.before.date).length}<small>of ${trick.length}</small></b><span>trick letters could not move their case</span></div>` : ''}<div><b>${t.seconds_a_page}<small>s</small></b><span>to read one page on this laptop</span></div></div>
-  ${t.ways.words ? `<h2>What the AI adds</h2><p class="lead">The same pages, read by a plain word search and by Sunwai. Everything after the reading is the same.</p><div class="wide"><table><thead><tr><th></th><th class="n">Word search</th><th class="n">Sunwai</th></tr></thead><tbody>${[['Important lines found', 'found', t.facts], ['Traps that fooled it', 'fell', t.traps], ['Other lines marked by mistake', 'wrong'], ['Cases in the right place', 'right_place', t.cases]].map(([name, k, of]) => `<tr><td>${name}</td>${['words', 'all'].map(w => `<td class="n">${w === 'all' ? `<b>${t.ways[w][k]}</b>` : t.ways[w][k]}${of ? `&nbsp;of&nbsp;${of}` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+  ${threeWays(S.extra.compare)}
+  <h2>Line by line</h2><p class="lead">How well each way finds the lines that matter. Everything after the reading is the same.</p><div class="wide"><table><thead><tr><th></th><th class="n">Word search</th><th class="n">Sunwai</th></tr></thead><tbody>${[['Important lines found', 'found', t.facts], ['Traps that fooled it', 'fell', t.traps], ['Other lines marked by mistake', 'wrong'], ['Cases in the right place', 'right_place', t.cases]].map(([name, k, of]) => `<tr><td>${name}</td>${['words', 'all'].map(w => `<td class="n">${w === 'all' ? `<b>${t.ways[w][k]}</b>` : t.ways[w][k]}${of ? `&nbsp;of&nbsp;${of}` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <h2>Hindi and English</h2><div class="wide"><table><thead><tr><th>Files</th><th class="n">Important lines</th><th class="n">Found</th></tr></thead><tbody>${Object.entries(t.by_kind).map(([k, [hit, n]]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td class="n">${hit} (${pct(hit, n)}%)</td></tr>`).join('')}</tbody></table></div>
   <h2>Why a judge can trust an answer</h2><ul class="plain"><li>The AI can only point at a numbered line, so it cannot make up a fact, a date or a number.</li><li>A second AI step argues against every line.</li><li>Plain code reads the dates and applies the time limits written in law.</li><li>Where the AI is not sure, the screen says so and the judge decides.</li><li>Nothing is approved until the judge approves it, and every change is sealed in a log.</li></ul>
   <p><a href="#cheat">Try to cheat it yourself</a></p></div>`;

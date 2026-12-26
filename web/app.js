@@ -62,7 +62,7 @@ function dayBar(items, total) {
 function missing(c) {
   const b = c.blocked[0]; if (!b) return '';
   const f = c.facts[b.fact];
-  return b.kind === 'waits' ? `Waits for the decision in ${esc(b.number)}` : `Not ready. ${esc(gist(f.english || f.text, 96))}`;
+  return b.kind === 'waits' ? `Waits for the decision in ${esc(b.number)}` : `Not ready. ${esc(gist(f.english || f.text, 96).replace(/[.।]+$/, ''))}`;
 }
 const gist = (t, n) => { t = t.replace(/^\d+\.\s+/, ''); return t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '…'; };
 const added = c => S.taps[S.country].some(t => t.case === c.id && t.do === 'on');
@@ -93,10 +93,10 @@ views.tomorrow = () => {
   const better = p.later.filter(c => c.date_why);
   return `<div class="top"><div><h1>${weekday(p.day)} ${nice(p.day)}</h1><p>${esc(d.rules.room)}, ${esc(d.rules.court)}</p></div>
     <div class="pick" role="group" aria-label="Which list"><button ${pressed('old')}>The old list</button><button ${pressed('new')}>Sunwai’s list</button></div></div>
-  <div class="score four"><div><b>${isOld ? old.length : p.list.length}</b><span>cases called tomorrow</span></div>
+  <div class="score four"><div><b>${isOld ? old.length : p.list.length}</b><span>${(isOld ? old : p.list).length === 1 ? 'case' : 'cases'} called tomorrow</span></div>
     <div class="${isOld && lost ? 'bad' : ''}"><b>${isOld ? lost : p.list.filter(c => !c.ready && !c.push && c.level !== 'right').length}</b><span>called for nothing, and the file already shows it</span></div>
     <div class="${heard < urgent.length ? 'bad' : ''}"><b>${heard}<small>of ${urgent.length}</small></b><span>urgent cases proved by a line are on this list</span></div>
-    <button class="tile" data-act="eyes"${isOld || !eyes.length ? ' disabled' : ''}><b>${eyes.length}</b><span>cases for your own eyes before you approve</span></button></div>
+    <button class="tile" data-act="eyes"${isOld || !eyes.length ? ' disabled' : ''}><b>${eyes.length}</b><span>${eyes.length === 1 ? 'case' : 'cases'} for your own eyes before you approve</span></button></div>
   ${dayBar(isOld ? old : p.list, d.rules.minutes_a_day)}
   <div class="desk"><section aria-label="List"><div class="ledger" id="ledger">${body}</div>
     ${isOld ? '' : `${eyesBox(eyes, onNew)}<div class="approve">${sealBox()}</div>
@@ -113,7 +113,8 @@ function eyesBox(eyes, onNew) {
   const item = c => { const lines = disputed(c), a = lines[lines.length - 1], on = onNew.has(c.id);
     return `<article class="eyecase"><h3>${esc(c.number)} <em>${sides(c)}</em></h3>${a ? `<p>${esc(a.name)}? The two AI steps disagree about page ${a.page}:</p><p class="q">“${esc(gist(a.english || a.text, 170))}”</p>` : `<p>${esc(c.look[0])}.</p>`}
     <div class="acts2"><button class="btn" data-act="peek" data-id="${c.id}" data-i="${a ? a.i : ''}">See the page</button>${on ? '<span class="held">On tomorrow’s list</span>' : `<button class="btn" data-act="mark" data-id="${c.id}">Put on tomorrow’s list</button>`}</div></article>`; };
-  eyes = [...eyes].sort((a, b) => onNew.has(a.id) - onNew.has(b.id));                // those not on the list yet come first
+  // those not on the list yet come first, and before all others the cases that nothing else speaks for
+  eyes = [...eyes].sort((a, b) => onNew.has(a.id) - onNew.has(b.id) || (onNew.has(a.id) ? 0 : a.why.length - b.why.length));
   return `<section class="eyesbox" id="eyes"><h2>Look at these before you approve</h2><p class="lead2">Where the AI is not sure, it does not guess. It shows you the line, and you decide.</p>${eyes.map(item).join('')}</section>`;
 }
 function sealBox() {
@@ -124,7 +125,7 @@ function sealBox() {
 
 function proof() {
   const c = caseOf(S.sel); if (!c) return '<div class="head"><h2>Choose a case</h2></div>';
-  const p = planNow(), here = p.list.findIndex(x => x.id === c.id), top = c.why[0], fact = top && top.fact != null ? c.facts[top.fact] : null, look = S.focus || fact || (c.blocked[0] && c.facts[c.blocked[0].fact]) || c.facts[0], open = S.page || look?.page || 1;
+  const p = planNow(), here = p.list.findIndex(x => x.id === c.id), top = c.why[0], fact = c.facts[c.why.find(w => w.fact != null)?.fact] || null, look = S.focus || fact || (c.blocked[0] && c.facts[c.blocked[0].fact]) || c.facts[0], open = S.page || look?.page || 1;
   const marks = [...c.facts, ...c.aside.map(a => ({ ...a, grey: true })), ...c.tricks.filter(t => t.boxes)].filter(f => f.page === open && f.boxes && (!S.focus || S.focus.page !== open || f.line === S.focus.line || f === S.focus));
   const box = f => f.boxes.map(([x0, y0, x1, y1]) => `<mark class="${f.grey ? 'grey' : ''}${look && f.page === look.page && f.line === look.line ? ' key' : ''}" style="left:${(x0 - 3) / c.size[0] * 100}%;top:${(y0 - 1) / c.size[1] * 100}%;width:${(x1 - x0 + 6) / c.size[0] * 100}%;height:${(y1 - y0 + 2) / c.size[1] * 100}%"></mark>`).join('');
   const kind = c.kinds[open - 1], can = !S.about.live || S.about.user?.role === 'judge';
@@ -141,7 +142,7 @@ function proof() {
   const item = (f, i, cls, text) => `<button class="line ${cls}" data-look="${cls || 'fact'}:${i}"><i>${text}</i>page ${f.page}<span class="q">${esc(gist(f.text, 190))}</span>${f.why ? `<small>Set aside: ${esc(f.why)}</small>` : ''}</button>`;
   const later = p.later.find(x => x.id === c.id) || p.off.find(x => x.id === c.id);
   return `<button class="shut" data-act="shut">Back to the list</button><div class="head"><span class="flagline ${c.level}">${LEVEL[c.level]}</span><h2>${sides(c)}</h2><p>${esc(c.number)}, ${esc(c.type.toLowerCase())}, filed ${nice(c.filed, true)}. Date given before: ${c.next_date ? nice(c.next_date, true) : 'none, it was forgotten'}</p></div>
-  <div class="why">${top ? esc(top.say) : c.freed_by ? `It was waiting for ${esc(c.freed_by.number)}. That was decided on ${nice(c.freed_by.date, true)}, says page ${c.freed_by.page} of ${num(c.freed_by.case)}.` : c.ready ? 'No time limit has passed and nobody in the file is being hurt by the wait.' : missing(c) + '.'}${top?.law ? `<small>The rule: <a href="${esc(top.link)}" target="_blank" rel="noopener noreferrer">${esc(top.law)}</a></small>` : ''}${top && !c.ready ? `<small>${missing(c)}. That does not stop this question from being heard.</small>` : ''}</div>
+  <div class="why">${top ? esc(top.say) : c.freed_by ? `It was waiting for ${esc(c.freed_by.number)}. That was decided on ${nice(c.freed_by.date, true)}, says page ${c.freed_by.page} of ${num(c.freed_by.case)}.` : added(c) ? 'The judge put this case on the list after reading the file.' : !c.ready ? missing(c) + '.' : c.look.length ? 'Nothing in this file is proved to be urgent yet. Please look at the pages named below.' : 'The AI found no time limit that has passed and nobody who is hurt by the wait.'}${top?.law ? `<small>The rule: <a href="${esc(top.link)}" target="_blank" rel="noopener noreferrer">${esc(top.law)}</a></small>` : ''}${top && !c.ready ? `<small>${missing(c)}. That does not stop this question from being heard.</small>` : ''}</div>
   <div class="strip" id="strip">${bigEdge(c, open)}</div>
   <div class="sheet" id="sheet"><figure><img src="pages/${c.id}-${open}.webp" width="${c.size[0]}" height="${c.size[1]}" alt="Page ${open} of the file ${esc(c.number)}">${marks.map(box).join('')}</figure></div>
   ${said || (kind === 'scan' ? '<p class="says"><b>This page is a scanned picture.</b> Please read it yourself.</p>' : src ? '' : `<p class="says">Page ${open} of ${c.pages}. The AI found nothing here that changes the list.</p>`)}
@@ -177,9 +178,12 @@ function payBar() {
 async function approve() {
   const taps = S.taps[S.country];
   if (S.about.live) { try { S.sealed[S.country] = await post('api/approve', { country: S.country, taps }); } catch (e) { alert(e.message); return; } }
-  else {                                                 // the public demo has no server, so the seal is made here in the browser
-    const p = planNow(), text = JSON.stringify({ court: court().rules.court, day: p.day, list: p.list.map(c => c.number), minutes: p.used });
-    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); S.sealed[S.country] = { day: p.day, seal: [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('') };
+  else {                                                 // the public demo has no server, so the same sealed log is kept here, in this browser tab
+    const p = planNow(), c = court(), pay = Planner.whoPays(Planner.plan(c.cases, c.rules, c.tonight), p), number = id => c.cases.find(x => x.id === id).number;
+    const did = { not_urgent: 'Marked not urgent', urgent: 'Marked urgent', on: 'Put on the list', off: 'Taken off the list', place: 'Moved on the list' };
+    for (const t of taps) await diaryAdd(did[t.do], { case: number(t.case), ...(t.why ? { why: t.why } : {}) });
+    const e = await diaryAdd('List approved', { court: c.rules.court, day: p.day, list: p.list.map(x => x.number), minutes: p.used, waits_longer: pay.later.map(m => ({ case: number(m.case), days: m.days })) });
+    S.sealed[S.country] = { day: p.day, seal: e.seal };
   }
   S.last = null; draw();
 }
@@ -240,7 +244,7 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', async () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h) && h !== S.tab) { S.tab = h; await before(h); draw(true); } });
 
 async function load(country) { S.data[country] ??= await get(`data/${country}.json`); }
-async function before(tab) { if (tab === 'demo') return demoOpen(); for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests', 'blindfold', 'cheats'], log: ['diary'] }[tab] || []) if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
+async function before(tab) { if (tab === 'demo') return demoOpen(); for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests', 'compare', 'cheats'], log: ['diary'] }[tab] || []) if (n === 'diary' && !S.about.live) S.extra.diary ??= { entries: [], broken: null }; else if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
 function signIn(err) {
   document.body.classList.add('door');
   $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button><p class="hint">Demo sign-in: name <b>judge</b>, password <b>gavel-demo</b>.</p></form>`;

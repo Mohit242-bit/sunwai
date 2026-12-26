@@ -11,14 +11,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 views.demo = () => `<div class="page demo"><h1>A court’s files go in. Tomorrow’s list comes out.</h1>
   <p class="lead">Sunwai reads every page of every waiting case, finds the line that cannot wait, and plans the judge’s day. Try it with the demo court.</p>
   <ol class="try">
-    <li><h3>Download the case files</h3><p>A made-up court: each case as a PDF, and the list a court already keeps.</p>
+    <li><h2>Download the case files</h2><p>A made-up court: each case as a PDF, and the list a court already keeps.</p>
       <div class="acts2"><a class="btn main" href="demo/sunwai-court-40-cases.zip" download>The whole court: 40 cases (3 MB)</a><a class="btn" href="demo/sunwai-5-cases.zip" download>A short file: 5 cases (0.2 MB)</a></div></li>
-    <li><h3>Drop the ZIP here</h3>
+    <li><h2>Drop the ZIP here</h2>
       <label class="drop" id="drop"><input type="file" id="pick" accept=".zip,.pdf,.csv" multiple><b>Drop the file here</b><span>or press to choose it</span></label>
-      <p class="quick"><button class="link" data-act="handin">In a hurry? Put in the 40 cases for me</button></p>
       ${S.about.live ? `<label class="again"><input type="checkbox" id="again"${demo.again ? ' checked' : ''}>Read every page again, to watch the AI work (about 13 seconds a page)</label><p class="small">Everything stays on this computer. You can also drop your own PDFs.</p>`
         : '<p class="small">This website recognises the demo files by their fingerprints and replays the reading our AI did of them on a laptop. Your files never leave your browser. Run Sunwai on your own computer to have the AI read any file.</p>'}</li>
-    <li><h3>Get the order</h3><p>Who is heard first, the page that proves it, which hearings would be wasted, and where the judge should look.</p></li>
+    <li><h2>Get the order</h2><p>Who is heard first, the page that proves it, which hearings would be wasted, and where the judge should look.</p>
+      <div class="acts2"><p class="small">In a hurry? One press does steps 1 and 2.</p><button class="btn go" data-act="handin">Put in the 40 cases for me</button></div></li>
   </ol>
   <div id="run" aria-live="polite">${demoRun()}</div>
   <h2>What changes for a court</h2>
@@ -53,8 +53,8 @@ function demoResult() {
   const forgotten = !first ? '' : `<div class="forgot"><p class="big">${missed.length} of the ${urgent.length} urgent cases ${missed.length === 1 ? 'was' : 'were'} not on today’s list at all.</p><p><b>${esc(first.number)}</b>: ${esc(reason(first))} ${first.next_date ? `The date it had been given: <b>${nice(first.next_date, true)}</b>.` : 'It had been given no date.'}</p></div>`;
   const column = (title, list, say) => `<section><h3>${title}</h3>${list.length ? '' : '<p class="small">None of these cases had a date tomorrow.</p>'}<ol>${list.slice(0, 8).map(c => `<li class="${say(c)[0]}"><b>${esc(c.number)}</b><span>${say(c)[1]}</span></li>`).join('')}</ol>${list.length > 8 ? `<p class="small">and ${list.length - 8} more</p>` : ''}</section>`;
   return `<div class="run done"><h2>Tomorrow’s list is ready</h2><p>${many(d.cases.length, 'case')}, ${many(pages, 'page')}.</p>
-    <div class="score four"><div><b>${p.list.length}</b><span>cases to call</span></div><div><b>${urgent.filter(c => on.has(c.id)).length}<small>of ${urgent.length}</small></b><span>urgent cases proved by a line are on it</span></div>
-      <div><b>${p.off.length}</b><span>wasted hearings kept off</span></div><div><b>${eyes}</b><span>cases for the judge’s own eyes</span></div></div>
+    <div class="score four"><div><b>${p.list.length}</b><span>${p.list.length === 1 ? 'case' : 'cases'} to call</span></div><div><b>${urgent.filter(c => on.has(c.id)).length}<small>of ${urgent.length}</small></b><span>urgent cases proved by a line are on it</span></div>
+      <div><b>${p.off.length}</b><span>wasted ${p.off.length === 1 ? 'hearing' : 'hearings'} kept off</span></div><div><b>${eyes}</b><span>${eyes === 1 ? 'case' : 'cases'} for the judge’s own eyes</span></div></div>
     ${forgotten}
     <div class="two sides">${column('Today’s way: by date', old, c => c.ready ? ['', 'Its date was tomorrow'] : ['lost', `Wasted: ${missing(c)}`])}${column('Sunwai’s order', p.list, c => [c.level, c.push ? 'Short call: a person is in jail' : reason(c)])}</div>
     ${wasted ? `<p><b>${many(wasted, 'hearing')}</b> on the old list would have been wasted, and the file already showed it.</p>` : ''}
