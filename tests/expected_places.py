@@ -1,6 +1,17 @@
 """Does every case land where the answer sheet says? The level and "ready or not" were written by hand for each case, before the planner existed."""
 import json, os
-import score, night
+import score, night, state, words
+
+
+def by_word_search(files):
+    """The same proof code, clocks and planner, but the pages are read by a plain word search instead of the AI. Shows what the AI adds."""
+    reg, pages, out = night.register(), state.all_pages(), 0
+    rows = {i: [dict(page=p.n, n=n, label=l, by="words", who="this_case", verdict="right") for p in pages[i] for n, l in words.search(p.lines)] for i in reg}
+    for country in ("india", "us"):
+        mine = {i: r for i, r in reg.items() if state.country_of(i) == country}
+        for c in state.build(country, {i: rows[i] for i in mine}, reg=mine, pages=pages)["cases"]:
+            a = score.ANSWERS[c["id"]]; out += c["id"] in files and c["level"] == a["level"] and c["ready"] == a["ready"]
+    return out
 
 
 def places(files):

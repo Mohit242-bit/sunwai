@@ -4,7 +4,7 @@ Run: python3 tests/final.py            writes results/tests.json
      python3 tests/final.py --practice the same on the 20 practice files, for our own eyes"""
 import json, os, sys
 import score, night, state, words, clocks
-from expected_places import places
+from expected_places import places, by_word_search
 
 HINDI = lambda t: any("\u0900" <= ch <= "\u097f" for ch in t)
 
@@ -33,7 +33,7 @@ def exam(files):
                 for f in hit + miss:
                     k = "United States" if cid.startswith("US") else "India, Hindi" if HINDI(f["line"]) else "India, English"; b = by_kind.setdefault(k, [0, 0]); b[1] += 1; b[0] += f in hit
     seconds = [r for r in store.seen.values() if r.get("job") in ("read", "check") and r.get("case") in files]
-    return dict(files=len(files), pages=count, facts=facts, traps=traps, ways=tot, by_kind=by_kind, missed=missed, false=false, seconds_a_page=round(sum(r["seconds"] for r in seconds) / max(1, count), 1), **places(files))
+    return dict(files=len(files), pages=count, facts=facts, traps=traps, ways=tot, by_kind=by_kind, missed=missed, false=false, seconds_a_page=round(sum(r["seconds"] for r in seconds) / max(1, count), 1), words_right_place=by_word_search(files), **places(files))
 
 
 if __name__ == "__main__":
@@ -43,4 +43,4 @@ if __name__ == "__main__":
         print(k.upper()); [print("  ", x["case"], "p", x["page"], x["label"], "|", x["line"][:120]) for x in r[k]]
     if not practice:
         shown = ("files", "pages", "facts", "traps", "by_kind", "seconds_a_page", "cases", "right_place")   # what the Tests screen shows
-        json.dump({**{k: r[k] for k in shown}, "ways": {"all": {"found": r["ways"]["all"]["found"]}}}, open(os.path.join(night.ROOT, "results", "tests.json"), "w"), ensure_ascii=False, indent=1)
+        json.dump({**{k: r[k] for k in shown}, "ways": {w: {**r["ways"][w], "right_place": n} for w, n in (("words", r["words_right_place"]), ("all", r["right_place"]))}}, open(os.path.join(night.ROOT, "results", "tests.json"), "w"), ensure_ascii=False, indent=1)

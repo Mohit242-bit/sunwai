@@ -12,6 +12,16 @@ Sunwai is a local AI for judges and court staff. It reads every waiting case fil
 
 ![Tomorrow's list, made from a court's files](pictures/tomorrow.jpg)
 
+## For judges: where to look
+
+| Judging point | Look here |
+|---|---|
+| **Real-world impact** | [Why it matters](#why-it-matters). We also measured real data: 1,564 bail orders and 840 failed hearings (`research/`) |
+| **Technical work and AI** | [Four AI steps that check each other](#how-it-works), then plain code. [What the AI adds](#tested) over a word search |
+| **Innovation** | **Try to cheat** in the live demo: write in capitals, hide words, give the AI an order. Your case does not move |
+| **Execution** | [Drop five case files](#try-the-demo) in the live demo, switch to the US court, or [run it](#run-it) on your own computer |
+| **Presentation** | The [live site](https://sunwai-ebon.vercel.app) and the picture of [how it works](#how-it-works) |
+
 ## Why it matters
 
 - India has about 60 million pending court cases, 53 million of them in district courts ([National Judicial Data Grid data](https://github.com/knowmoreindia/njdg-data), December 2026).
@@ -70,17 +80,18 @@ On your own computer the AI reads whatever you drop, and nothing leaves the mach
 
 ## Tested
 
-On 40 made-up files (321 pages, Hindi and English):
+40 made-up files, 321 pages, Hindi and English. A plain word search read the same pages, and everything after the reading was the same. So the difference is what the AI adds:
 
-| | |
-|---|---|
-| Important lines found | 40 of 46 |
-| Cases put in the right place | 35 of 40 |
-| Lines planted to mislead that got through | 0 of 16 |
-| Trick letters that could not move their case | 13 of 14 |
-| Time to read one page on a laptop, no graphics card | 13 seconds |
+| | Plain word search | Sunwai |
+|---|---|---|
+| Important lines found | 27 of 46 | **40 of 46** |
+| Planted lines that fooled it | 9 of 16 | **0 of 16** |
+| Other lines marked by mistake | 53 | **16** |
+| Cases put in the right place | 24 of 40 | **35 of 40** |
 
-The AI's instructions were never tuned on these files. The plain-code checks around it were improved after reading what the first run missed.
+Also, 13 of 14 trick letters could not move their case, and one page takes 13 seconds on a laptop with no graphics card.
+
+The AI's instructions were never tuned on these files. The plain-code checks around it were improved after reading what the first run missed. To run the exam again from the saved answers: `python3 tests/final.py`.
 
 ## Run it
 

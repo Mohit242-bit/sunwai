@@ -21,8 +21,17 @@
  "cases": 40,
  "right_place": 35,
  "ways": {
+  "words": {
+   "found": 27,
+   "wrong": 53,
+   "fell": 9,
+   "right_place": 24
+  },
   "all": {
-   "found": 40
+   "found": 40,
+   "wrong": 16,
+   "fell": 0,
+   "right_place": 35
   }
  }
 }

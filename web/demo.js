@@ -112,7 +112,7 @@ async function replay(files) {
   for (const f of files) { if (f.size > 60e6) throw new Error('That file is too big'); if (/\.zip$/i.test(f.name)) pdfs.push(...await unzip(await f.arrayBuffer())); else if (/\.pdf$/i.test(f.name)) pdfs.push(await f.arrayBuffer()); }
   const ids = new Set(); let strange = 0;
   for (const data of pdfs) { const id = known[[...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].map(b => b.toString(16).padStart(2, '0')).join('')]; if (id) ids.add(id); else strange++; }
-  if (!ids.size) throw new Error(pdfs.length ? 'These are not the demo files. This website has no AI behind it: run Sunwai on your own computer to have any file read.' : 'No PDF was found in that file.');
+  if (!ids.size) throw new Error(pdfs.length ? 'This website replays the demo files only. To have the AI read your own files, run Sunwai on your computer: the steps are on GitHub, and no file ever leaves it.' : 'No PDF was found in that file.');
   await load('india');
   const cases = S.data.india.cases.filter(c => ids.has(c.id)), pages = cases.reduce((n, c) => n + c.pages, 0);
   const found = cases.flatMap(c => c.facts.map(f => ({ number: c.number, page: f.page, name: f.name, text: f.english || f.text })));
