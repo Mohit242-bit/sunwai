@@ -28,7 +28,7 @@ esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;")
 
 
 def box(x, y, kind, title, text):
-    c = COLORS[kind]; rows = textwrap.wrap(text, 27)
+    c = COLORS[kind]; rows = textwrap.wrap(text, 26)
     return (f'<rect x="{x}" y="{y}" width="{BW}" height="{BH}" rx="5" fill="#fffefa" stroke="{c}" stroke-width="2"/><rect x="{x}" y="{y}" width="{BW}" height="8" rx="3" fill="{c}"/>'
             f'<text x="{x + 16}" y="{y + 38}" font-size="20" font-weight="600" fill="{c}">{esc(title)}</text>' + "".join(f'<text x="{x + 16}" y="{y + 63 + i * 20}" font-size="15" fill="#15201a">{esc(r)}</text>' for i, r in enumerate(rows)))
 
