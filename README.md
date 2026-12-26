@@ -25,12 +25,12 @@ Nothing to install and no sign-in. Open the **[demo](https://sunwai-ebon.vercel.
 | 1 | Press **Put in the 40 cases for me** | 322 pages of case files become tomorrow's list, set beside the old list by date |
 | 2 | Press **Open the full list, with the proof** | The case that comes first, and the line on page 37 that puts it there, marked on the paper |
 | 3 | Under **Look at these before you approve**, put the child's case on the list | The judge has the last word. The bar below names whose hearing moves because of it |
-| 4 | Open **Fix list** | One ready message for each office, and one for the people who should not travel tomorrow |
+| 4 | Open **Fix list** and press **Print them as letters** | One ready letter for each office, quoting the file and naming the page. After the judge approves the list, messages for people who should not travel tomorrow |
 | 5 | Open **Try to cheat** | 14 tricks, from white words on white paper to a direct order to the AI |
 | 6 | Open **Tests** | What was measured, and what the same AI does without Sunwai around it |
 | 7 | Press **United States** | The same program in a US court, under American time limits |
 
-![Forty case files in, tomorrow's list out, beside the old list](pictures/order.jpg)
+![Twelve seconds of the demo: forty case files go in, the AI reads them, and nine urgent cases come first that were not on the old list](pictures/demo.webp)
 
 ## For judges: where to look
 
