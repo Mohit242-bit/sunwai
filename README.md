@@ -73,7 +73,7 @@ In our one-year simulation of one court, **a person in jail gets a useful hearin
 4. **Proves.** Plain code, not the AI, reads dates, ages and case numbers from the line itself.
 5. **Plans** the judge's real minutes, using time limits written in law.
 6. **Asks the judge** to look wherever it is not sure, with the line on the screen.
-7. **Fixes** what would be wasted: one message for each office.
+7. **Fixes** what would be wasted: one letter for each office, ready to check, print and sign.
 
 ### More than one call to a model
 
@@ -125,7 +125,7 @@ GitHub runs all checks on a clean computer after every push, and scores the exam
 |---|---|
 | ![A page with one marked line, in a dark court hall](pictures/page37.jpg) **It was on page 37.** The opening page tells one man's story while you scroll | ![Lady Justice without her blindfold, in the morning light](pictures/morning.jpg) **Now she can see.** The blindfold comes off when every file has been read |
 | ![Tomorrow's list with its proof](pictures/tomorrow.jpg) **Tomorrow.** Each case with its reason, and the marked line on the page itself | ![Two cases for the judge's own eyes](pictures/your_eyes.jpg) **Not sure? It asks.** The two AI steps disagree, so the judge sees the line and decides |
-| ![The bar that names who waits longer](pictures/who_pays.jpg) **Who pays?** Every change shows whose hearing moves | ![Messages to the offices](pictures/fix_list.jpg) **Fix list.** One ready message for each office |
+| ![The bar that names who waits longer](pictures/who_pays.jpg) **Who pays?** Every change shows whose hearing moves | ![Messages to the offices](pictures/fix_list.jpg) **Fix list.** One ready letter for each office. It quotes the file and names the page, and staff check it before it goes out |
 | ![White words on white paper, found](pictures/cheat.jpg) **Try to cheat.** Words a person cannot see are found by plain code | ![The sealed log](pictures/log.jpg) **The log.** Change an old entry and the seals break |
 | ![A US court](pictures/united_states.jpg) **A US court.** Another country is another small file of time limits | ![One court, one year, two ways](pictures/one_year.jpg) **One year.** The same court, by date and with Sunwai |
 

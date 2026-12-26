@@ -28,7 +28,7 @@ All four are the same small model, Qwen3.5 4B, running on this computer. Each ha
 |---|---|---|---|
 | **Reader** | One page, as numbered lines | Up to four times: a line number that exists on this page, one of 15 labels, and *this case* or *someone else* | Sends each line to the Challenger |
 | **Challenger** | The line, the lines beside it, and one question | *yes* or *no*, *this case*, *someone else* or *other case*, *now* or *past* | Keeps the line only if all three answers fit |
-| **Clerk Helper** | The line that shows what is missing | One of 7 steps, and one of 8 people or offices | Puts them into a ready message around the original line |
+| **Clerk Helper** | The line that shows what is missing | One of 7 steps, and one of 8 people or offices | Puts them into a ready letter around the original line. If the line itself names the side that did not act, the line wins over the AI. What only one side says is marked as not confirmed |
 | **Translator** | One Hindi line | One line of English | Refuses it if it holds a number that is not in the original. The original stays the proof |
 
 The grammar for the Reader is written fresh for every page. On a page with 14 lines, the number 15 cannot be answered. That is why the AI cannot invent a fact, a date or a name: it has no way to write one.

@@ -13,8 +13,11 @@ const ASK = {
   other: d => `Please tell the court by ${d.by} what is still needed.`
 };
 const lawyer = (c, i) => /^(State|United States)$/.test(c.sides[i]) ? 'The government lawyer' : `The lawyer for ${c.sides[i].replace(/^In the matter of /, '')}`;
+const ROLES = ['plaintiff|petitioner|applicant|complainant', 'defendant|respondent|accused|opposite party'];
+// The AI picks who has to act. But when the line itself names the side that did not act, the line wins.
+const quietSide = (c, line) => { const hit = [0, 1].filter(i => new RegExp(`^(?:that )?(?:the )?(?:${c.sides[i].replace(/[^\w\s]/g, '\\$&')}|${ROLES[i]})(?: no\\.? ?\\d+)? (?:did not|has not|have not|failed to|is yet to)\\b`, 'i').test(bare(line))); return hit.length === 1 ? hit[0] : null; };
 function officeOf(c) {                                     // "office" is named by the line itself when it can be
-  const f = c.facts[c.blocked[0].fact], w = c.fix?.who; if (w === 'first_side') return lawyer(c, 0); if (w === 'second_side') return lawyer(c, 1);
+  const f = c.facts[c.blocked[0].fact], w = c.fix?.who, side = quietSide(c, f.text); if (side !== null) return lawyer(c, side); if (w === 'first_side') return lawyer(c, 0); if (w === 'second_side') return lawyer(c, 1);
   const named = w === 'office' && f.text.match(/(?:the )?((?:[A-Z][\w-]+ )?(?:Sub-Registrar|transport office|registry office|county clerk))/); return named ? 'The ' + named[1].replace(/^The /, '') : WHO[w] || 'Court staff to decide';
 }
 function courtDaysBefore(iso, n) { const d = new Date(iso + 'T00:00:00Z'), shut = court().rules.closed; while (n) { d.setUTCDate(d.getUTCDate() - 1); if (d.getUTCDay() % 6 && !shut.includes(d.toISOString().slice(0, 10))) n--; } return d.toISOString().slice(0, 10); }
@@ -32,11 +35,19 @@ function messages() {
     const u = unproved(c); if (u) add(u.to, { c, f: u.f, check: true, ask: u.ask({ by: here.has(c.id) ? 'tomorrow morning' : nice(Planner.courtDay(court().rules, p.day, 2)) }) });
     if (!c.blocked.some(b => b.kind === 'missing')) continue;
     const on = at.get(c.id) && at.get(c.id) > p.day ? at.get(c.id) : Planner.courtDay(court().rules, p.day, 10), f = c.facts[c.blocked[0].fact];
-    add(officeOf(c), { c, f, on, ask: (ASK[c.fix?.step] || ASK.other)({ by: nice(courtDaysBefore(on, 3)), on: nice(on) }) });
+    const ask = (ASK[c.fix?.step] || ASK.other)({ by: nice(courtDaysBefore(on, 3)), on: nice(on) }), claim = !f.official;          // what only one side says is never written as if it were settled
+    add(officeOf(c), { c, f, on, claim, ask: claim ? `Only one side says this, so please tell us if it is wrong. If it is right, ${ask[0].toLowerCase()}${ask.slice(1)}` : ask });
   }
   return [...out].map(([to, items]) => ({ to, items: items.sort((a, b) => b.c.jail - a.c.jail) })).sort((a, b) => b.items.some(x => x.c.jail) - a.items.some(x => x.c.jail) || b.items.length - a.items.length);
 }
-const noteText = m => `To: ${m.to}\n\n${m.items.map(x => `${x.c.number}, ${x.c.sides.join(' vs ')}\nOur file says (page ${x.f.page}): "${x.f.text.replace(/^\d+\.?\s+/, '')}"${x.f.english ? `\nIn English: "${x.f.english}"` : ''}\n${x.c.jail && !x.check ? 'A person in this case is in jail while we wait. ' : ''}${x.ask}`).join('\n\n')}\n\n${court().rules.room}, ${court().rules.court}`;
+const bare = t => t.replace(/^\d+\.?\s+/, '');                // the line without its paragraph number
+const noteText = m => `To: ${m.to}\n\n${m.items.map(x => `${x.c.number}, ${x.c.sides.join(' vs ')}\nOur file says (page ${x.f.page}): "${bare(x.f.text)}"${x.f.english ? `\nIn English: "${bare(x.f.english)}"` : ''}\n${x.c.jail && !x.check ? 'A person in this case is in jail while we wait. ' : ''}${x.ask}`).join('\n\n')}\n\n${court().rules.room}, ${court().rules.court}`;
+/* ---------- The same messages as letters: one for each office, to print or to save as one PDF ---------- */
+// No AI writes here. The words are fixed, and what the file says is quoted with its page, so the reader can check it.
+const letters = () => messages().map(m => `<section class="letter"><header><b>${esc(court().rules.court)}</b><span>${esc(court().rules.room)}</span></header>
+  <p class="when">${nice(court().tonight, true)}</p><h2>To: ${esc(m.to)}</h2><p>${m.items.length === 1 ? 'One case in this court needs' : `${m.items.length} cases in this court need`} something from you.</p>
+  ${m.items.map(x => `<div class="item"><h3>${esc(x.c.number)}, ${sides(x.c)}</h3>${x.c.jail && !x.check ? '<p class="jail">A person in this case is in jail while we wait.</p>' : ''}<p>Our file says, on page ${x.f.page}:</p><blockquote>${esc(bare(x.f.text))}</blockquote>${x.f.english ? `<p class="english">In English: ${esc(bare(x.f.english))}</p>` : ''}<p><b>${esc(x.ask)}</b></p></div>`).join('')}
+  <div class="signs"><span>For the court</span><span>Date</span></div><footer>Sunwai put this letter together from the case files. Court staff check each page named here before it is sent. Demo: every case here is made up.</footer></section>`).join('');
 /* ---------- Tell people before they travel ---------- */
 // Cases dated for tomorrow that the file shows cannot go on. Words are fixed here: no AI, and no line from the file, goes into them.
 function stayHome() {
@@ -64,7 +75,7 @@ views.fix = () => {
   return `<div class="page"><h1>Fix these before they waste a day</h1><p class="lead">${many(d.cases.filter(c => !c.ready).length, 'case')} cannot go on yet. ${many(fixing, 'message')} ${fixing === 1 ? 'moves' : 'move'} ${total} of them${waits.size ? `, and one decision moves ${[...waits.values()].flat().length} more` : ''}.${checks ? ` ${many(checks, 'claim')} that only one side makes ${checks === 1 ? 'is' : 'are'} checked too.` : ''} The AI picked the next step from a fixed list. Code wrote the message around the line in the file.</p>
   ${waits.size ? `<h2>One decision, many cases</h2>${[...waits].map(([n, cs]) => { const first = d.cases.find(c => c.number.endsWith(n)); return `<div class="groupcase"><div class="one"><h3>${esc(first ? first.number : n)}</h3><p>${first ? `${sides(first)}. ${when(first)}` : 'Not in this court.'}</p>${first ? `<button class="link" data-case="${first.id}">Open the file</button>` : ''}</div><div><p>Decide this one and ${many(cs.length, 'waiting case')} can move:</p><div class="many">${cs.map(c => `<button class="chip" data-case="${c.id}">${esc(c.number)}</button>`).join('')}</div></div></div>`; }).join('')}<br>` : ''}
   ${stayHtml()}
-  <h2>${many(all.length, 'message')} to send</h2><div class="cards">${all.map((m, i) => `<article class="fix${done[m.to] ? ' done' : ''}"><h3>${esc(m.to)}</h3>${m.items.map(x => `<div class="note"><b>${esc(x.c.number)}</b> ${sides(x.c)}${x.check ? ' <span class="held check">Not confirmed yet</span>' : x.c.jail ? ' <span class="held">A person is in jail</span>' : ''}<p class="q">“${esc(x.f.text.replace(/^\d+\.?\s+/, ''))}”</p>${x.f.english ? `<p class="to">In English: ${esc(x.f.english)}</p>` : ''}<p>${esc(x.ask)}</p><button class="link" data-case="${x.c.id}">See page ${x.f.page}</button></div>`).join('')}
+  <h2>${many(all.length, 'message')} to send</h2>${all.length ? '<div class="ctl post"><button class="btn" data-act="letters">Print them as letters</button><p>One letter for each office, ready to check and sign. Your browser can also save them as one PDF.</p></div>' : ''}<div class="cards">${all.map((m, i) => `<article class="fix${done[m.to] ? ' done' : ''}"><h3>${esc(m.to)}</h3>${m.items.map(x => `<div class="note"><b>${esc(x.c.number)}</b> ${sides(x.c)}${x.check || x.claim ? ' <span class="held check">Not confirmed yet</span>' : ''}${x.c.jail && !x.check ? ' <span class="held">A person is in jail</span>' : ''}<p class="q">“${esc(bare(x.f.text))}”</p>${x.f.english ? `<p class="to">In English: ${esc(bare(x.f.english))}</p>` : ''}<p>${esc(x.ask)}</p><button class="link" data-case="${x.c.id}">See page ${x.f.page}</button></div>`).join('')}
     <div class="acts2"><button class="btn" data-act="copy" data-i="${i}">Copy message</button><label><input type="checkbox" data-sent="${esc(m.to)}"${done[m.to] ? ' checked' : ''}>Sent</label></div></article>`).join('')}</div>
   ${people.length ? `<h2>A person must look at these</h2><p class="lead2">Where the AI is not sure, it says so and does not guess.</p><div class="cards">${people.map(c => `<article class="fix"><h3>${esc(c.number)}</h3><p>${sides(c)}</p><ul>${c.look.map(l => `<li>${esc(l)}.</li>`).join('')}</ul><button class="link" data-case="${c.id}">Open the file</button></article>`).join('')}</div>` : ''}</div>`;
 };
@@ -102,6 +113,12 @@ views.log = () => {
 after.act = async (act, el) => {
   if (act === 'tell') { try { await navigator.clipboard.writeText(stayText(stayHome()[+el.dataset.i], planNow().day)); el.textContent = 'Copied'; } catch { el.textContent = 'Could not copy'; } }
   if (act === 'copy') { const m = messages()[+el.dataset.i]; try { await navigator.clipboard.writeText(noteText(m)); el.textContent = 'Copied'; } catch { el.textContent = 'Could not copy'; } setTimeout(() => el.isConnected && (el.textContent = 'Copy message'), 1600); }
+  else if (act === 'letters') {
+    const box = $('#letters') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'letters' })), name = document.title;
+    box.innerHTML = letters(); document.title = `Letters ${court().tonight}`; document.body.classList.add('letters'); print();
+    const back = () => { if (document.body.classList.contains('letters')) { document.body.classList.remove('letters'); document.title = name; } };      // phones print after this line, so wait for the next touch or key
+    for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, back, { once: true, capture: true });
+  }
   else if (act === 'forge') {
     const e = structuredClone(S.extra.diary.entries), i = Math.floor((e.length - 1) / 2), t = e[i]; if (t.detail.list) [t.detail.list[0], t.detail.list[t.detail.list.length - 1]] = [t.detail.list[t.detail.list.length - 1], t.detail.list[0]]; else t.detail.case = 'CC 1/2020';
     S.extra.forged = e; S.extra.forgedAt = await firstBroken(e); draw();

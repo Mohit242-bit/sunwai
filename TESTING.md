@@ -15,6 +15,7 @@ GitHub runs these on a clean computer after every push ([`.github/workflows/test
 | `tests/test_engine.py` | With perfect facts, all 60 cases land where the answer sheet said before the engine was written. No day is overfull and no case is forgotten |
 | `tests/test_planner_twins.py` | The planner in Python and the planner in JavaScript give the same list after hundreds of random changes by a judge |
 | `tests/test_pipeline.py` | The whole reading path fits together, from a PDF to the judge's list, with a stand-in for the AI |
+| `tests/test_letters.py` | Every line quoted in a letter to an office is on the page the letter names, the letter goes to the side the line speaks about, and what only one side says is never written as a fact |
 | `tests/test_log.py` | Every way of changing the sealed log that we could think of is noticed |
 | `tests/test_server.py` | Sign-in, what a judge and a clerk may each do, and that nobody else gets a single page |
 | `tests/test_upload.py` | The demo ZIP gives the court's own list. Programs, false PDFs and dangerous file names are turned away |
