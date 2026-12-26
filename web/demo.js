@@ -15,6 +15,7 @@ views.demo = () => `<div class="page demo"><h1>A court’s files go in. Tomorrow
       <div class="acts2"><a class="btn main" href="demo/sunwai-court-40-cases.zip" download>The whole court: 40 cases (3 MB)</a><a class="btn" href="demo/sunwai-5-cases.zip" download>A short file: 5 cases (0.2 MB)</a></div></li>
     <li><h3>Drop the ZIP here</h3>
       <label class="drop" id="drop"><input type="file" id="pick" accept=".zip,.pdf,.csv" multiple><b>Drop the file here</b><span>or press to choose it</span></label>
+      <p class="quick"><button class="link" data-act="handin">In a hurry? Put in the 40 cases for me</button></p>
       ${S.about.live ? `<label class="again"><input type="checkbox" id="again"${demo.again ? ' checked' : ''}>Read every page again, to watch the AI work (about 13 seconds a page)</label><p class="small">Everything stays on this computer. You can also drop your own PDFs.</p>`
         : '<p class="small">This website recognises the demo files by their fingerprints and replays the reading our AI did of them on a laptop. Your files never leave your browser. Run Sunwai on your own computer to have the AI read any file.</p>'}</li>
     <li><h3>Get the order</h3><p>Who is heard first, the page that proves it, which hearings would be wasted, and where the judge should look.</p></li>
@@ -140,5 +141,9 @@ for (const type of ['dragover', 'drop']) document.addEventListener(type, e => {
   if (S.tab !== 'demo') return; e.preventDefault();             // a file dropped anywhere on this page must not replace it
   const box = $('#drop'); box?.classList.toggle('over', type === 'dragover' && box.contains(e.target));
   if (type === 'drop') take(e.dataTransfer.files);
+});
+after.more.push(async act => {
+  if (act !== 'handin') return;
+  try { take([new File([await (await fetch('demo/sunwai-court-40-cases.zip')).blob()], 'sunwai-court-40-cases.zip')]); } catch { fail('The case files could not be opened. Please try again.'); }
 });
 after.more.push(async act => { if (act === 'openmine') { S.country = 'mine'; S.sel = null; S.tab = 'tomorrow'; S.view = 'new'; history.pushState(null, '', '#tomorrow'); draw(true); } });

@@ -251,6 +251,7 @@ ul.lines li{margin:10px 0}ul.lines .q{display:block;font-size:15px}
 .drop b{font-size:19px}.drop span{color:var(--soft);font-size:15px}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .drop:hover,.drop.over{background:var(--sheet-deep)}
+.quick{margin:10px 0 0}.quick .link{min-height:32px}
 .drop:focus-within{outline:3px solid var(--pen);outline-offset:2px}
 .again{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .again input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--calm);flex:none}

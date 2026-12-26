@@ -49,6 +49,8 @@ In our one-year simulation of one court, **a person in jail gets a useful hearin
 3. Drop the ZIP on the page.
 4. Get tomorrow's list, set beside the old list by date, then open any case to see the line that put it there.
 
+In a hurry? One click on **Put in the 40 cases for me** does steps 2 and 3.
+
 On your own computer the AI reads whatever you drop, and nothing leaves the machine. The public website has no AI server behind it: it recognises the demo files and replays what the AI answered for exactly those files.
 
 ![The demo: download the files, drop them, get the order](pictures/demo.jpg)
