@@ -14,11 +14,11 @@ def running():
     except OSError: return False
 
 
-def start(wait=120):
+def start(wait=120, context=12288, slots=3):
     """Starts the model at low priority. If memory runs out, the system stops this first and nothing else."""
     if running(): return None
-    p = subprocess.Popen((["taskset", "-c", CPUS] if CPUS else []) + ["nice", "-n", os.environ.get("SUNWAI_NICE", "10"), os.path.join(ROOT, "ai", "llama", "llama-server"), "-m", MODEL, "--host", "127.0.0.1", "--port", str(PORT), "-t", str(THREADS), "-c", "12288",
-                          "-ub", "256", "-np", "3", "-ctxcp", "3", "--no-webui", "--offline", "--cache-ram", "0", "--chat-template-kwargs", '{"enable_thinking": false}'],
+    p = subprocess.Popen((["taskset", "-c", CPUS] if CPUS else []) + ["nice", "-n", os.environ.get("SUNWAI_NICE", "10"), os.path.join(ROOT, "ai", "llama", "llama-server"), "-m", MODEL, "--host", "127.0.0.1", "--port", str(PORT), "-t", str(THREADS), "-c", str(context),
+                          "-ub", "256", "-np", str(slots), "-ctxcp", "3", "--no-webui", "--offline", "--cache-ram", "0", "--chat-template-kwargs", '{"enable_thinking": false}'],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, preexec_fn=lambda: open("/proc/self/oom_score_adj", "w").write("1000"))
     for _ in range(wait):
         if running(): return p
@@ -27,10 +27,10 @@ def start(wait=120):
     p.kill(); raise RuntimeError("The AI took too long to start.")
 
 
-def ask(messages, grammar=None, max_tokens=80, slot=0):
+def ask(messages, grammar=None, max_tokens=80, slot=0, patience=300):
     """Temperature 0: the same page always gives the same answer. The grammar makes any other kind of answer impossible.
     Each AI job has its own slot, so its instructions stay in memory and only the new page has to be read."""
     body = dict(messages=messages, temperature=0, seed=1, max_tokens=max_tokens, cache_prompt=True, id_slot=slot)
     if grammar: body["grammar"] = grammar
     r = urllib.request.Request(URL + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(r, timeout=300))["choices"][0]["message"]["content"].strip()
+    return json.load(urllib.request.urlopen(r, timeout=patience))["choices"][0]["message"]["content"].strip()

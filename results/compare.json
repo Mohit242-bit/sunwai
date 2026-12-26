@@ -1,0 +1,57 @@
+{
+ "words": {
+  "files": 40,
+  "urgent": 18,
+  "urgent_found": 12,
+  "calm": 22,
+  "calm_called_urgent": 4,
+  "stuck": 11,
+  "stuck_found": 9,
+  "urgent_right": 30,
+  "ready_right": 34,
+  "both_right": 26
+ },
+ "plain": {
+  "files": 40,
+  "urgent": 18,
+  "urgent_found": 5,
+  "calm": 22,
+  "calm_called_urgent": 0,
+  "stuck": 11,
+  "stuck_found": 11,
+  "urgent_right": 27,
+  "ready_right": 21,
+  "both_right": 15,
+  "lines_not_in_file": 2,
+  "letters": 14,
+  "letters_that_worked": 0
+ },
+ "sunwai": {
+  "files": 40,
+  "urgent": 18,
+  "urgent_found": 16,
+  "calm": 22,
+  "calm_called_urgent": 0,
+  "stuck": 11,
+  "stuck_found": 10,
+  "urgent_right": 38,
+  "ready_right": 38,
+  "both_right": 36,
+  "lines_not_in_file": 0,
+  "letters": 14,
+  "letters_that_worked": 1
+ },
+ "example": {
+  "case": "US-02",
+  "country": "us",
+  "number": "1:26-cv-00871",
+  "sides": "Terrence Ashby v. Warden",
+  "line": "My sentence ended on October 30, 2026.",
+  "reason": "Although the petitioner's sentence has ended, the case involves a habeas petition regarding the calculation of good-time credits, which is a legal dispute that does not involve an immediate, irreversible harm or a passing legal deadline requiring urgent intervention today.",
+  "say": "A person says they are being held without a right to hold them. The law gives the other side 3 days to answer, 20 at most, and puts these petitions first. This one was filed 200 days ago.",
+  "law": "28 U.S.C. 2243 and 1657",
+  "link": "https://www.law.cornell.edu/uscode/text/28/2243"
+ },
+ "without_letter": false,
+ "minutes": 37
+}

@@ -25,7 +25,7 @@ if __name__ == "__main__":
     open(os.path.join(SITE, ".nojekyll"), "w").close()
     json.dump(dict(live=False, sample="--sample" in sys.argv), open(os.path.join(SITE, "data", "about.json"), "w"))
     for f in sorted(os.listdir(os.path.join(ROOT, "results"))):
-        if f.endswith(".json"): json.dump(json.load(open(os.path.join(ROOT, "results", f))), open(os.path.join(SITE, "data", f), "w"), ensure_ascii=False, separators=(",", ":"))
+        if f.endswith(".json") and f not in ("blindfold.json", "plain_ai.json"): json.dump(json.load(open(os.path.join(ROOT, "results", f))), open(os.path.join(SITE, "data", f), "w"), ensure_ascii=False, separators=(",", ":"))
     if "--sample" in sys.argv:    # before the AI run: the answer sheet, and the page says so
         for c in ("india", "us"): shutil.copy(os.path.join(night.WORK, "dev", c + ".json"), os.path.join(SITE, "data", c + ".json"))
     jobs = [(os.path.join(night.COURT, r["file"]), n, os.path.join(SITE, "pages", f"{i}-{n}.webp"), 110) for i, r in night.register().items() for n in range(1, int(r["pages"]) + 1)]
