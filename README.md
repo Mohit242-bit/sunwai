@@ -17,9 +17,9 @@ Sunwai is a local AI for judges and court staff. It reads every waiting case fil
 | Judging point | Look here |
 |---|---|
 | **Real-world impact** | [Why it matters](#why-it-matters). We also measured real data: 1,564 bail orders and 840 failed hearings (`research/`) |
-| **Technical work and AI** | [Four AI steps that check each other](#how-it-works), then plain code. [What the AI adds](#tested) over a word search |
+| **Technical work and AI** | [Four AI agents with one job each](#how-it-works). One of them only argues back, and plain code has the last word. [What the AI adds](#tested) over a plain word search |
 | **Innovation** | **Try to cheat** in the live demo: write in capitals, hide words, give the AI an order. Your case does not move |
-| **Execution** | [Drop five case files](#try-the-demo) in the live demo, switch to the US court, or [run it](#run-it) on your own computer |
+| **Execution** | [One click](#try-the-demo) in the live demo puts 40 case files in and gets tomorrow's list out. Switch to the US court, or [run it](#run-it) on your own computer |
 | **Presentation** | The [live site](https://sunwai-ebon.vercel.app) and the picture of [how it works](#how-it-works) |
 
 ## Why it matters
@@ -51,7 +51,7 @@ In our one-year simulation of one court, **a person in jail gets a useful hearin
 
 In a hurry? One click on **Put in the 40 cases for me** does steps 2 and 3.
 
-On your own computer the AI reads whatever you drop, and nothing leaves the machine. The public website has no AI server behind it: it recognises the demo files and replays what the AI answered for exactly those files.
+On your own computer the AI reads whatever you drop, and nothing leaves the machine. The public website recognises the demo files and replays what the AI answered for exactly those files.
 
 ![The demo: download the files, drop them, get the order](pictures/demo.jpg)
 
