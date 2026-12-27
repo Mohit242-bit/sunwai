@@ -48,6 +48,9 @@ Nothing to install and no sign-in. Open the **[demo](https://sunwai-ebon.vercel.
 - India has about 60 million pending court cases, 53 million of them in district courts ([National Judicial Data Grid data](https://github.com/knowmoreindia/njdg-data), December 2026).
 - In the United States, about 68% of people in local jails have not been convicted ([Bureau of Justice Statistics, mid-2024](https://bjs.ojp.gov/library/publications/jail-inmates-2024-statistical-tables/web-report)).
 - We read the dates in **1,564 real bail orders** from five Indian High Courts. In four of the five, people who had already been in jail longest also waited longest for an answer.
+- We then took the **same real cases, on the same court days, and changed only the order**. In the 162 cases where the person had already been in jail for over a year, the waiting falls from **10,789 days to 5,902**, and it falls in all five courts. See [Real cases](https://sunwai-ebon.vercel.app/court.html#real).
+- In the 1,273 orders that gave bail, people spent **55,165 days in jail waiting for that yes**. 41,363 of those days came after the two weeks the Supreme Court asked for.
+- In New York City, **1,383 of the 5,445 people held before trial had been there for more than a year** on 27 December 2026 ([NYC Open Data](https://data.cityofnewyork.us/d/7479-ugqb)).
 - In public court data from PUCAR, **468 of 840 failed hearings (56%)** failed for something the file already showed, such as a summons that never came back.
 
 A judge cannot read 3,000 files every night. The reason a case cannot wait is often one line on page 37.

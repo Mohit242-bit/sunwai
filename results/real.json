@@ -1,0 +1,1638 @@
+{
+ "orders": 1564,
+ "courts": [
+  {
+   "name": "Allahabad",
+   "orders": 144,
+   "average": [
+    127.3,
+    127.3,
+    108.6
+   ],
+   "groups": [
+    {
+     "name": "Under 4 months",
+     "people": 95,
+     "real": 72.0,
+     "new": 78.0,
+     "more": 72.0
+    },
+    {
+     "name": "4 to 12 months",
+     "people": 32,
+     "real": 99.5,
+     "new": 74.0,
+     "more": 68.70833333333333
+    },
+    {
+     "name": "Over a year",
+     "people": 17,
+     "real": 56.0,
+     "new": 38.0,
+     "more": 36.5
+    }
+   ]
+  },
+  {
+   "name": "Chhattisgarh",
+   "orders": 243,
+   "average": [
+    31.9,
+    31.9,
+    19.2
+   ],
+   "groups": [
+    {
+     "name": "Under 4 months",
+     "people": 150,
+     "real": 25.0,
+     "new": 29.5,
+     "more": 19.333333333333336
+    },
+    {
+     "name": "4 to 12 months",
+     "people": 70,
+     "real": 6.0,
+     "new": 15.0,
+     "more": 10.958333333333332
+    },
+    {
+     "name": "Over a year",
+     "people": 23,
+     "real": 15.0,
+     "new": 9.0,
+     "more": 7.0
+    }
+   ]
+  },
+  {
+   "name": "Jharkhand",
+   "orders": 308,
+   "average": [
+    25.8,
+    25.8,
+    11.7
+   ],
+   "groups": [
+    {
+     "name": "Under 4 months",
+     "people": 161,
+     "real": 7.0,
+     "new": 27.0,
+     "more": 9.5
+    },
+    {
+     "name": "4 to 12 months",
+     "people": 111,
+     "real": 14.0,
+     "new": 18.0,
+     "more": 7.0
+    },
+    {
+     "name": "Over a year",
+     "people": 36,
+     "real": 20.0,
+     "new": 10.5,
+     "more": 5.75
+    }
+   ]
+  },
+  {
+   "name": "Patna",
+   "orders": 743,
+   "average": [
+    42.9,
+    42.9,
+    27.5
+   ],
+   "groups": [
+    {
+     "name": "Under 4 months",
+     "people": 471,
+     "real": 13.0,
+     "new": 44.0,
+     "more": 24.083333333333332
+    },
+    {
+     "name": "4 to 12 months",
+     "people": 195,
+     "real": 43.0,
+     "new": 24.0,
+     "more": 13.833333333333334
+    },
+    {
+     "name": "Over a year",
+     "people": 77,
+     "real": 38.0,
+     "new": 14.0,
+     "more": 8.833333333333334
+    }
+   ]
+  },
+  {
+   "name": "Rajasthan (Jodhpur)",
+   "orders": 126,
+   "average": [
+    68.7,
+    68.7,
+    57.9
+   ],
+   "groups": [
+    {
+     "name": "Under 4 months",
+     "people": 108,
+     "real": 34.5,
+     "new": 64.0,
+     "more": 51.95833333333333
+    },
+    {
+     "name": "4 to 12 months",
+     "people": 9,
+     "real": 71.0,
+     "new": 35.0,
+     "more": 33.0
+    },
+    {
+     "name": "Over a year",
+     "people": 9,
+     "real": 67.0,
+     "new": 19.0,
+     "more": 18.0
+    }
+   ]
+  }
+ ],
+ "granted": {
+  "people": 1273,
+  "days": 55165,
+  "late_people": 681,
+  "late_days": 41363
+ },
+ "over_a_year": {
+  "people": 162,
+  "sooner": 105,
+  "later": 46,
+  "real_days": 10789,
+  "new_days": 5902
+ },
+ "cases": [
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2021-07-06",
+   "applied": "2024-01-24",
+   "decided": "2026-04-19",
+   "outcome": "unclear",
+   "real": 816,
+   "new": 721
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2022-11-08",
+   "applied": "2025-04-16",
+   "decided": "2026-11-01",
+   "outcome": "granted",
+   "real": 564,
+   "new": 335
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2022-11-08",
+   "applied": "2025-04-17",
+   "decided": "2026-11-01",
+   "outcome": "granted",
+   "real": 563,
+   "new": 334
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2019-07-13",
+   "applied": "2025-04-01",
+   "decided": "2026-04-26",
+   "outcome": "granted",
+   "real": 390,
+   "new": 350
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-06-27",
+   "applied": "2025-02-22",
+   "decided": "2026-02-09",
+   "outcome": "refused",
+   "real": 352,
+   "new": 318
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2021-08-05",
+   "applied": "2026-02-17",
+   "decided": "2026-10-07",
+   "outcome": "granted",
+   "real": 232,
+   "new": 34
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2025-03-12",
+   "applied": "2026-05-07",
+   "decided": "2026-12-08",
+   "outcome": "granted",
+   "real": 215,
+   "new": 26
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2023-10-03",
+   "applied": "2025-07-28",
+   "decided": "2026-02-12",
+   "outcome": "unclear",
+   "real": 199,
+   "new": 193
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-02-26",
+   "applied": "2025-08-06",
+   "decided": "2026-02-19",
+   "outcome": "refused",
+   "real": 197,
+   "new": 166
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-01-12",
+   "applied": "2025-08-02",
+   "decided": "2026-02-12",
+   "outcome": "granted",
+   "real": 194,
+   "new": 170
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-05-06",
+   "applied": "2025-07-10",
+   "decided": "2026-01-19",
+   "outcome": "refused",
+   "real": 193,
+   "new": 189
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-05-27",
+   "applied": "2025-08-07",
+   "decided": "2026-02-10",
+   "outcome": "refused",
+   "real": 187,
+   "new": 165
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-04-18",
+   "applied": "2026-04-27",
+   "decided": "2026-10-28",
+   "outcome": "refused",
+   "real": 184,
+   "new": 14
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2020-10-06",
+   "applied": "2026-01-30",
+   "decided": "2026-07-26",
+   "outcome": "unclear",
+   "real": 177,
+   "new": 4
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-04-09",
+   "applied": "2026-02-21",
+   "decided": "2026-08-14",
+   "outcome": "refused",
+   "real": 174,
+   "new": 17
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-05-11",
+   "applied": "2025-08-22",
+   "decided": "2026-02-10",
+   "outcome": "refused",
+   "real": 172,
+   "new": 150
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2025-01-01",
+   "applied": "2026-03-31",
+   "decided": "2026-09-17",
+   "outcome": "refused",
+   "real": 170,
+   "new": 36
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-03-06",
+   "applied": "2025-08-29",
+   "decided": "2026-02-13",
+   "outcome": "granted",
+   "real": 168,
+   "new": 143
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-07-17",
+   "applied": "2025-08-07",
+   "decided": "2026-01-13",
+   "outcome": "refused",
+   "real": 159,
+   "new": 165
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-09-24",
+   "applied": "2026-02-19",
+   "decided": "2026-07-17",
+   "outcome": "granted",
+   "real": 148,
+   "new": 7
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-06-05",
+   "applied": "2026-07-10",
+   "decided": "2026-11-27",
+   "outcome": "refused",
+   "real": 140,
+   "new": 8
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2025-03-04",
+   "applied": "2026-05-12",
+   "decided": "2026-09-22",
+   "outcome": "granted",
+   "real": 133,
+   "new": 22
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-10-25",
+   "applied": "2026-04-15",
+   "decided": "2026-08-21",
+   "outcome": "refused",
+   "real": 128,
+   "new": 15
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-11-10",
+   "applied": "2026-05-30",
+   "decided": "2026-09-27",
+   "outcome": "granted",
+   "real": 120,
+   "new": 22
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-07-21",
+   "applied": "2026-08-11",
+   "decided": "2026-12-07",
+   "outcome": "granted",
+   "real": 118,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-03-21",
+   "applied": "2026-04-23",
+   "decided": "2026-08-12",
+   "outcome": "refused",
+   "real": 111,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-08-12",
+   "applied": "2026-04-03",
+   "decided": "2026-07-21",
+   "outcome": "granted",
+   "real": 109,
+   "new": 17
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-05-10",
+   "applied": "2026-05-11",
+   "decided": "2026-08-24",
+   "outcome": "refused",
+   "real": 105,
+   "new": 29
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2024-10-06",
+   "applied": "2026-03-17",
+   "decided": "2026-06-29",
+   "outcome": "granted",
+   "real": 104,
+   "new": 21
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-07-15",
+   "applied": "2026-08-28",
+   "decided": "2026-12-04",
+   "outcome": "refused",
+   "real": 98,
+   "new": 13
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-10-30",
+   "applied": "2026-04-24",
+   "decided": "2026-07-29",
+   "outcome": "refused",
+   "real": 96,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-07-21",
+   "applied": "2026-08-25",
+   "decided": "2026-11-27",
+   "outcome": "granted",
+   "real": 94,
+   "new": 15
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2023-08-23",
+   "applied": "2026-01-28",
+   "decided": "2026-04-30",
+   "outcome": "refused",
+   "real": 92,
+   "new": 20
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-02-16",
+   "applied": "2026-06-25",
+   "decided": "2026-09-25",
+   "outcome": "granted",
+   "real": 92,
+   "new": 14
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-04-23",
+   "applied": "2026-04-27",
+   "decided": "2026-07-27",
+   "outcome": "granted",
+   "real": 91,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-07-13",
+   "applied": "2026-04-24",
+   "decided": "2026-07-24",
+   "outcome": "refused",
+   "real": 91,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-05-20",
+   "applied": "2026-08-25",
+   "decided": "2026-11-20",
+   "outcome": "granted",
+   "real": 87,
+   "new": 15
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2021-12-23",
+   "applied": "2026-02-09",
+   "decided": "2026-05-04",
+   "outcome": "refused",
+   "real": 84,
+   "new": 37
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2024-04-03",
+   "applied": "2026-02-09",
+   "decided": "2026-05-04",
+   "outcome": "granted",
+   "real": 84,
+   "new": 37
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2024-05-02",
+   "applied": "2026-02-16",
+   "decided": "2026-05-11",
+   "outcome": "granted",
+   "real": 84,
+   "new": 30
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-08-08",
+   "applied": "2026-04-08",
+   "decided": "2026-07-01",
+   "outcome": "refused",
+   "real": 84,
+   "new": 15
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-08-18",
+   "applied": "2026-04-09",
+   "decided": "2026-07-02",
+   "outcome": "granted",
+   "real": 84,
+   "new": 14
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-02-15",
+   "applied": "2026-06-25",
+   "decided": "2026-09-15",
+   "outcome": "granted",
+   "real": 82,
+   "new": 11
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2024-05-02",
+   "applied": "2026-05-16",
+   "decided": "2026-08-06",
+   "outcome": "granted",
+   "real": 82,
+   "new": 19
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-07-30",
+   "applied": "2026-04-02",
+   "decided": "2026-06-19",
+   "outcome": "granted",
+   "real": 78,
+   "new": 15
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-10-07",
+   "applied": "2026-07-23",
+   "decided": "2026-10-09",
+   "outcome": "refused",
+   "real": 78,
+   "new": 13
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-09-20",
+   "applied": "2026-03-12",
+   "decided": "2026-05-27",
+   "outcome": "granted",
+   "real": 76,
+   "new": 13
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-07-15",
+   "applied": "2026-02-16",
+   "decided": "2026-05-01",
+   "outcome": "granted",
+   "real": 74,
+   "new": 21
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-02-02",
+   "applied": "2026-05-19",
+   "decided": "2026-07-31",
+   "outcome": "refused",
+   "real": 73,
+   "new": 28
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2023-06-13",
+   "applied": "2026-04-04",
+   "decided": "2026-06-15",
+   "outcome": "granted",
+   "real": 72,
+   "new": 11
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-12-19",
+   "applied": "2026-02-20",
+   "decided": "2026-04-30",
+   "outcome": "granted",
+   "real": 69,
+   "new": 18
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2023-04-21",
+   "applied": "2026-01-22",
+   "decided": "2026-03-30",
+   "outcome": "refused",
+   "real": 67,
+   "new": 19
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-03-11",
+   "applied": "2026-07-06",
+   "decided": "2026-09-11",
+   "outcome": "granted",
+   "real": 67,
+   "new": 15
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2025-03-24",
+   "applied": "2026-06-01",
+   "decided": "2026-08-07",
+   "outcome": "granted",
+   "real": 67,
+   "new": 17
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2022-02-12",
+   "applied": "2026-05-13",
+   "decided": "2026-07-17",
+   "outcome": "granted",
+   "real": 65,
+   "new": 16
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-01-09",
+   "applied": "2026-04-25",
+   "decided": "2026-06-25",
+   "outcome": "refused",
+   "real": 61,
+   "new": 16
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-10-25",
+   "applied": "2026-04-02",
+   "decided": "2026-06-02",
+   "outcome": "refused",
+   "real": 61,
+   "new": 15
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2022-04-19",
+   "applied": "2026-04-21",
+   "decided": "2026-06-19",
+   "outcome": "refused",
+   "real": 59,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-12-18",
+   "applied": "2026-02-26",
+   "decided": "2026-04-24",
+   "outcome": "granted",
+   "real": 57,
+   "new": 14
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2024-10-04",
+   "applied": "2026-01-21",
+   "decided": "2026-03-18",
+   "outcome": "granted",
+   "real": 56,
+   "new": 56
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2023-08-19",
+   "applied": "2026-07-23",
+   "decided": "2026-09-16",
+   "outcome": "granted",
+   "real": 55,
+   "new": 131
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-11-21",
+   "applied": "2026-07-03",
+   "decided": "2026-08-27",
+   "outcome": "refused",
+   "real": 55,
+   "new": 14
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-02-10",
+   "applied": "2026-05-13",
+   "decided": "2026-07-06",
+   "outcome": "refused",
+   "real": 54,
+   "new": 21
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-05-18",
+   "applied": "2026-02-09",
+   "decided": "2026-04-03",
+   "outcome": "granted",
+   "real": 53,
+   "new": 8
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-08-05",
+   "applied": "2026-01-24",
+   "decided": "2026-03-18",
+   "outcome": "refused",
+   "real": 53,
+   "new": 9
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2023-01-09",
+   "applied": "2026-09-08",
+   "decided": "2026-10-29",
+   "outcome": "granted",
+   "real": 51,
+   "new": 10
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-07-09",
+   "applied": "2026-03-26",
+   "decided": "2026-05-15",
+   "outcome": "refused",
+   "real": 50,
+   "new": 13
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-03-11",
+   "applied": "2026-04-24",
+   "decided": "2026-06-12",
+   "outcome": "granted",
+   "real": 49,
+   "new": 5
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-01-10",
+   "applied": "2026-03-30",
+   "decided": "2026-05-15",
+   "outcome": "granted",
+   "real": 46,
+   "new": 17
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-08-12",
+   "applied": "2026-08-18",
+   "decided": "2026-09-29",
+   "outcome": "granted",
+   "real": 42,
+   "new": 9
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-05-03",
+   "applied": "2026-02-19",
+   "decided": "2026-04-01",
+   "outcome": "refused",
+   "real": 41,
+   "new": 19
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-04-18",
+   "applied": "2026-06-11",
+   "decided": "2026-07-22",
+   "outcome": "refused",
+   "real": 41,
+   "new": 11
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2020-07-06",
+   "applied": "2026-02-24",
+   "decided": "2026-04-05",
+   "outcome": "granted",
+   "real": 40,
+   "new": 14
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-09-29",
+   "applied": "2026-05-11",
+   "decided": "2026-06-19",
+   "outcome": "granted",
+   "real": 39,
+   "new": 15
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-12-24",
+   "applied": "2026-05-23",
+   "decided": "2026-06-30",
+   "outcome": "refused",
+   "real": 38,
+   "new": 26
+  },
+  {
+   "court": "Patna",
+   "jailed": "2022-02-10",
+   "applied": "2026-08-13",
+   "decided": "2026-09-18",
+   "outcome": "refused",
+   "real": 36,
+   "new": 8
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-05-25",
+   "applied": "2026-08-13",
+   "decided": "2026-09-18",
+   "outcome": "refused",
+   "real": 36,
+   "new": 8
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-02-05",
+   "applied": "2026-03-24",
+   "decided": "2026-04-28",
+   "outcome": "granted",
+   "real": 35,
+   "new": 12
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-04-15",
+   "applied": "2026-05-05",
+   "decided": "2026-06-09",
+   "outcome": "granted",
+   "real": 35,
+   "new": 10
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-08-28",
+   "applied": "2026-08-17",
+   "decided": "2026-09-18",
+   "outcome": "granted",
+   "real": 32,
+   "new": 10
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-04-24",
+   "applied": "2026-07-16",
+   "decided": "2026-08-16",
+   "outcome": "refused",
+   "real": 31,
+   "new": 14
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2020-10-03",
+   "applied": "2026-02-21",
+   "decided": "2026-03-23",
+   "outcome": "granted",
+   "real": 30,
+   "new": 38
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2023-04-03",
+   "applied": "2026-02-16",
+   "decided": "2026-03-18",
+   "outcome": "granted",
+   "real": 30,
+   "new": 30
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2023-12-05",
+   "applied": "2026-03-30",
+   "decided": "2026-04-29",
+   "outcome": "granted",
+   "real": 30,
+   "new": 8
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-08-20",
+   "applied": "2026-01-28",
+   "decided": "2026-02-26",
+   "outcome": "refused",
+   "real": 29,
+   "new": 23
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-06-12",
+   "applied": "2026-07-24",
+   "decided": "2026-08-21",
+   "outcome": "granted",
+   "real": 28,
+   "new": 12
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-11-04",
+   "applied": "2026-04-08",
+   "decided": "2026-05-04",
+   "outcome": "granted",
+   "real": 26,
+   "new": 11
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2023-05-01",
+   "applied": "2026-02-20",
+   "decided": "2026-03-17",
+   "outcome": "unclear",
+   "real": 25,
+   "new": 38
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2025-05-29",
+   "applied": "2026-06-06",
+   "decided": "2026-07-01",
+   "outcome": "granted",
+   "real": 25,
+   "new": 16
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-06-17",
+   "applied": "2026-06-30",
+   "decided": "2026-07-24",
+   "outcome": "granted",
+   "real": 24,
+   "new": 15
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-12-20",
+   "applied": "2026-02-04",
+   "decided": "2026-02-27",
+   "outcome": "granted",
+   "real": 23,
+   "new": 22
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-10-29",
+   "applied": "2026-03-18",
+   "decided": "2026-04-10",
+   "outcome": "granted",
+   "real": 23,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-05-24",
+   "applied": "2026-08-19",
+   "decided": "2026-09-11",
+   "outcome": "granted",
+   "real": 23,
+   "new": 10
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-09-28",
+   "applied": "2026-08-20",
+   "decided": "2026-09-11",
+   "outcome": "refused",
+   "real": 22,
+   "new": 11
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-01-29",
+   "applied": "2026-04-02",
+   "decided": "2026-04-24",
+   "outcome": "granted",
+   "real": 22,
+   "new": 15
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-12-18",
+   "applied": "2026-02-04",
+   "decided": "2026-02-25",
+   "outcome": "granted",
+   "real": 21,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-08-11",
+   "applied": "2026-08-21",
+   "decided": "2026-09-11",
+   "outcome": "granted",
+   "real": 21,
+   "new": 12
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-09-28",
+   "applied": "2026-04-18",
+   "decided": "2026-05-07",
+   "outcome": "refused",
+   "real": 19,
+   "new": 17
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-08-17",
+   "applied": "2026-04-18",
+   "decided": "2026-05-07",
+   "outcome": "refused",
+   "real": 19,
+   "new": 17
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2024-11-26",
+   "applied": "2026-02-28",
+   "decided": "2026-03-18",
+   "outcome": "granted",
+   "real": 18,
+   "new": 39
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-12-19",
+   "applied": "2026-01-21",
+   "decided": "2026-02-08",
+   "outcome": "refused",
+   "real": 18,
+   "new": 7
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-07-04",
+   "applied": "2026-07-14",
+   "decided": "2026-07-31",
+   "outcome": "granted",
+   "real": 17,
+   "new": 6
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-11-02",
+   "applied": "2026-04-28",
+   "decided": "2026-05-15",
+   "outcome": "granted",
+   "real": 17,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-02-13",
+   "applied": "2026-08-25",
+   "decided": "2026-09-11",
+   "outcome": "granted",
+   "real": 17,
+   "new": 15
+  },
+  {
+   "court": "Patna",
+   "jailed": "2021-04-19",
+   "applied": "2026-09-02",
+   "decided": "2026-09-18",
+   "outcome": "refused",
+   "real": 16,
+   "new": 13
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-06-18",
+   "applied": "2026-07-28",
+   "decided": "2026-08-13",
+   "outcome": "granted",
+   "real": 16,
+   "new": 15
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-08-07",
+   "applied": "2026-01-31",
+   "decided": "2026-02-15",
+   "outcome": "refused",
+   "real": 15,
+   "new": 4
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-12-09",
+   "applied": "2026-01-19",
+   "decided": "2026-02-03",
+   "outcome": "refused",
+   "real": 15,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-10-30",
+   "applied": "2026-04-28",
+   "decided": "2026-05-13",
+   "outcome": "granted",
+   "real": 15,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-09-05",
+   "applied": "2026-02-02",
+   "decided": "2026-02-16",
+   "outcome": "granted",
+   "real": 14,
+   "new": 8
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-04-11",
+   "applied": "2026-04-23",
+   "decided": "2026-05-07",
+   "outcome": "granted",
+   "real": 14,
+   "new": 14
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-12-31",
+   "applied": "2026-03-23",
+   "decided": "2026-04-05",
+   "outcome": "refused",
+   "real": 13,
+   "new": 9
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2025-01-27",
+   "applied": "2026-03-19",
+   "decided": "2026-04-01",
+   "outcome": "granted",
+   "real": 13,
+   "new": 19
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2024-07-25",
+   "applied": "2026-04-07",
+   "decided": "2026-04-19",
+   "outcome": "granted",
+   "real": 12,
+   "new": 29
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-09-27",
+   "applied": "2026-04-25",
+   "decided": "2026-05-07",
+   "outcome": "refused",
+   "real": 12,
+   "new": 16
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-03-29",
+   "applied": "2026-04-23",
+   "decided": "2026-05-05",
+   "outcome": "granted",
+   "real": 12,
+   "new": 14
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2024-01-03",
+   "applied": "2026-04-24",
+   "decided": "2026-05-05",
+   "outcome": "granted",
+   "real": 11,
+   "new": 145
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-11-23",
+   "applied": "2026-12-03",
+   "decided": "2026-12-14",
+   "outcome": "refused",
+   "real": 11,
+   "new": 11
+  },
+  {
+   "court": "Patna",
+   "jailed": "2022-11-17",
+   "applied": "2026-03-28",
+   "decided": "2026-04-08",
+   "outcome": "refused",
+   "real": 11,
+   "new": 12
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-12-19",
+   "applied": "2026-04-21",
+   "decided": "2026-05-01",
+   "outcome": "granted",
+   "real": 10,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-12-04",
+   "applied": "2026-06-23",
+   "decided": "2026-07-03",
+   "outcome": "granted",
+   "real": 10,
+   "new": 15
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-12-07",
+   "applied": "2026-04-08",
+   "decided": "2026-04-17",
+   "outcome": "granted",
+   "real": 9,
+   "new": 9
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-01-23",
+   "applied": "2026-04-10",
+   "decided": "2026-04-18",
+   "outcome": "granted",
+   "real": 8,
+   "new": 8
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-12-12",
+   "applied": "2026-01-27",
+   "decided": "2026-02-04",
+   "outcome": "granted",
+   "real": 8,
+   "new": 8
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-06-10",
+   "applied": "2026-01-13",
+   "decided": "2026-01-21",
+   "outcome": "granted",
+   "real": 8,
+   "new": 16
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-08-04",
+   "applied": "2026-02-17",
+   "decided": "2026-02-25",
+   "outcome": "granted",
+   "real": 8,
+   "new": 8
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-05-20",
+   "applied": "2026-08-21",
+   "decided": "2026-08-29",
+   "outcome": "granted",
+   "real": 8,
+   "new": 12
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-03-11",
+   "applied": "2026-03-24",
+   "decided": "2026-03-31",
+   "outcome": "granted",
+   "real": 7,
+   "new": 12
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-06-15",
+   "applied": "2026-08-06",
+   "decided": "2026-08-13",
+   "outcome": "refused",
+   "real": 7,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-06-26",
+   "applied": "2026-05-12",
+   "decided": "2026-05-19",
+   "outcome": "granted",
+   "real": 7,
+   "new": 29
+  },
+  {
+   "court": "Patna",
+   "jailed": "2023-12-12",
+   "applied": "2026-01-28",
+   "decided": "2026-02-04",
+   "outcome": "granted",
+   "real": 7,
+   "new": 8
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-11-18",
+   "applied": "2026-03-11",
+   "decided": "2026-03-18",
+   "outcome": "granted",
+   "real": 7,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-04-05",
+   "applied": "2026-07-02",
+   "decided": "2026-07-09",
+   "outcome": "granted",
+   "real": 7,
+   "new": 14
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-06-03",
+   "applied": "2026-06-15",
+   "decided": "2026-06-22",
+   "outcome": "refused",
+   "real": 7,
+   "new": 16
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2022-09-12",
+   "applied": "2026-05-27",
+   "decided": "2026-06-02",
+   "outcome": "granted",
+   "real": 6,
+   "new": 13
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-03-18",
+   "applied": "2026-03-24",
+   "decided": "2026-03-30",
+   "outcome": "granted",
+   "real": 6,
+   "new": 13
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-10-18",
+   "applied": "2026-04-22",
+   "decided": "2026-04-28",
+   "outcome": "refused",
+   "real": 6,
+   "new": 6
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-01-19",
+   "applied": "2026-01-31",
+   "decided": "2026-02-06",
+   "outcome": "granted",
+   "real": 6,
+   "new": 25
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2024-04-17",
+   "applied": "2026-06-12",
+   "decided": "2026-06-18",
+   "outcome": "unclear",
+   "real": 6,
+   "new": 17
+  },
+  {
+   "court": "Allahabad",
+   "jailed": "2020-01-28",
+   "applied": "2026-03-13",
+   "decided": "2026-03-18",
+   "outcome": "granted",
+   "real": 5,
+   "new": 37
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-05-05",
+   "applied": "2026-06-11",
+   "decided": "2026-06-16",
+   "outcome": "refused",
+   "real": 5,
+   "new": 17
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2023-04-20",
+   "applied": "2026-08-19",
+   "decided": "2026-08-24",
+   "outcome": "granted",
+   "real": 5,
+   "new": 6
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-03-14",
+   "applied": "2026-08-14",
+   "decided": "2026-08-19",
+   "outcome": "refused",
+   "real": 5,
+   "new": 6
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-12-19",
+   "applied": "2026-08-20",
+   "decided": "2026-08-25",
+   "outcome": "granted",
+   "real": 5,
+   "new": 5
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-06-21",
+   "applied": "2026-03-28",
+   "decided": "2026-04-01",
+   "outcome": "refused",
+   "real": 4,
+   "new": 10
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2022-11-15",
+   "applied": "2026-07-02",
+   "decided": "2026-07-06",
+   "outcome": "refused",
+   "real": 4,
+   "new": 6
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-10-28",
+   "applied": "2026-02-21",
+   "decided": "2026-02-25",
+   "outcome": "granted",
+   "real": 4,
+   "new": 17
+  },
+  {
+   "court": "Patna",
+   "jailed": "2024-12-11",
+   "applied": "2026-02-21",
+   "decided": "2026-02-25",
+   "outcome": "granted",
+   "real": 4,
+   "new": 18
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-01-24",
+   "applied": "2026-02-09",
+   "decided": "2026-02-13",
+   "outcome": "granted",
+   "real": 4,
+   "new": 8
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-07-25",
+   "applied": "2026-01-16",
+   "decided": "2026-01-19",
+   "outcome": "refused",
+   "real": 3,
+   "new": 4
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-09-12",
+   "applied": "2026-05-01",
+   "decided": "2026-05-04",
+   "outcome": "granted",
+   "real": 3,
+   "new": 9
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-03-23",
+   "applied": "2026-04-16",
+   "decided": "2026-04-19",
+   "outcome": "granted",
+   "real": 3,
+   "new": 7
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2025-04-25",
+   "applied": "2026-06-19",
+   "decided": "2026-06-22",
+   "outcome": "refused",
+   "real": 3,
+   "new": 17
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-08-30",
+   "applied": "2026-06-15",
+   "decided": "2026-06-18",
+   "outcome": "granted",
+   "real": 3,
+   "new": 14
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2024-10-25",
+   "applied": "2026-05-26",
+   "decided": "2026-05-29",
+   "outcome": "granted",
+   "real": 3,
+   "new": 13
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-06-19",
+   "applied": "2026-08-17",
+   "decided": "2026-08-20",
+   "outcome": "granted",
+   "real": 3,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-04-24",
+   "applied": "2026-06-30",
+   "decided": "2026-07-03",
+   "outcome": "refused",
+   "real": 3,
+   "new": 15
+  },
+  {
+   "court": "Rajasthan (Jodhpur)",
+   "jailed": "2022-07-07",
+   "applied": "2026-04-07",
+   "decided": "2026-04-09",
+   "outcome": "granted",
+   "real": 2,
+   "new": 22
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-07-10",
+   "applied": "2026-02-02",
+   "decided": "2026-02-03",
+   "outcome": "refused",
+   "real": 1,
+   "new": 6
+  },
+  {
+   "court": "Chhattisgarh",
+   "jailed": "2024-12-07",
+   "applied": "2026-04-20",
+   "decided": "2026-04-21",
+   "outcome": "granted",
+   "real": 1,
+   "new": 8
+  },
+  {
+   "court": "Jharkhand",
+   "jailed": "2025-01-11",
+   "applied": "2026-04-20",
+   "decided": "2026-04-21",
+   "outcome": "refused",
+   "real": 1,
+   "new": 7
+  },
+  {
+   "court": "Patna",
+   "jailed": "2025-02-02",
+   "applied": "2026-07-02",
+   "decided": "2026-07-03",
+   "outcome": "granted",
+   "real": 1,
+   "new": 14
+  }
+ ]
+}

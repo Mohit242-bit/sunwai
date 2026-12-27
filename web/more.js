@@ -127,6 +127,35 @@ after.act = async (act, el) => {
 };
 after.more = [];
 
+/* ---------- Real cases: what really happened, and the same cases in a better order ---------- */
+views.real = () => {
+  const x = S.extra.real, n = S.extra.newyork, num = v => v.toLocaleString('en'); if (!x || x.failed || !n || n.failed) return '<div class="page"><h1>Real cases</h1><p class="lead">The numbers are not here yet. Run research/real_cases.py.</p></div>';
+  const o = x.over_a_year, g = x.granted, long = c => c.groups[2], top = Math.max(...x.courts.flatMap(c => [long(c).real, long(c).new])), show = S.extra.realAll ? x.cases : x.cases.slice(0, 15), jailTime = c => { const m = Math.round((new Date(c.applied) - new Date(c.jailed)) / 864e5 / 30.44); return m < 24 ? `${m} months` : `${Math.floor(m / 12)} years${m % 12 ? ` ${many(m % 12, 'month')}` : ''}`; };
+  return `<div class="page"><h1>Real cases: what happened, and what could have</h1>
+  <p class="lead">These are ${num(x.orders)} real bail orders from five Indian High Courts, all decided in 2026. We kept the same cases, the same judges’ days and the same number of decisions each day. We changed one thing only: the order. The longer someone had already been in jail, the more each day of waiting counted.</p>
+  <div class="big3"><p><b>${num(o.real_days)} → ${num(o.new_days)} days</b>of waiting in total, in the ${o.people} cases where the person had already been in jail for over a year</p><p><b>${num(g.days)} days</b>spent in jail waiting for an answer that was yes, in the ${num(g.people)} orders that gave bail</p><p><b>${num(g.late_days)} of them</b>came after the two weeks the Supreme Court asked for</p></div>
+  <h2>In jail for over a year: days until an answer</h2>
+  <div class="bail gap"><p class="key"><i class="k2"></i>What really happened <i class="k1 far"></i>Same days, better order</p>${[...x.courts].sort((p, q) => long(q).real - long(p).real).map(c => `<div><span>${esc(c.name)}<small>${long(c).people} cases</small></span><p><i class="k2" style="width:${long(c).real / top * 84}%"></i><b>${half(long(c).real)} days</b></p><p><i class="k1" style="width:${long(c).new / top * 84}%"></i><b>${half(long(c).new)} days</b></p></div>`).join('')}</div>
+  <p class="small">The middle case of each group. The rule: a day of waiting counts double after four months in jail, and four times after a year. Someone jailed more recently then waits longer, and Sunwai always shows the judge who that is.</p>
+  <h2>The real list</h2><p class="lead">Each row is one real order: the person had already been in jail for over a year when they asked. The dates are real. We left the names out.</p>
+  <div class="wide"><table><thead><tr><th>High Court</th><th>In jail before asking</th><th>Asked</th><th>Answered</th><th>Answer</th><th class="n">Days waited</th><th class="n">Better order</th></tr></thead><tbody>${show.map(c => `<tr><td>${esc(c.court)}</td><td>${jailTime(c)}</td><td>${nice(c.applied, true)}</td><td>${nice(c.decided, true)}</td><td>${{ granted: 'Bail given', refused: 'Refused' }[c.outcome] || 'Other'}</td><td class="n">${c.real}</td><td class="n"><b>${c.new}</b></td></tr>`).join('')}</tbody></table></div>
+  ${show.length < x.cases.length ? `<div class="ctl"><button class="btn" data-act="realall">Show all ${x.cases.length}</button></div>` : ''}
+  <h2>New York, ${nice(n.day, true)}</h2><p class="lead">${num(n.held)} people were in the city’s jails before trial. <b>${num(n.over[1])} of them had been there for more than a year.</b> The city says the average stay grew from ${n.stay[2017]} days in 2017 to ${n.stay[2025]} days in 2025, because cases take longer.</p>
+  <div class="bail">${[1, 2, 3, 4, 5].map(k => `<div class="one"><span>Over ${many(k, 'year')}</span><p><i class="k2" style="width:${n.over[k] / n.over[1] * 84}%"></i><b id="ny-${k}">${num(n.over[k])}</b></p></div>`).join('')}</div>
+  ${S.about.live ? '' : '<div class="ctl"><button class="btn" data-act="newyork">Count again from the city’s list, now</button><p id="ny-say" aria-live="polite">Asks New York City’s open data for totals only.</p></div>'}
+  <p class="small">Bail orders: dates from public High Court judgments on AWS Open Data, replayed by research/real_cases.py. New York: counted by research/count_new_york.py from <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.source)}</a>, status “detainee”, sealed cases not included. Length of stay: <a href="${esc(n.stay.link)}" target="_blank" rel="noopener">${esc(n.stay.source)}</a>.</p></div>`;
+};
+after.more.push(async (act, el) => {
+  if (act === 'realall') { S.extra.realAll = true; draw(); }
+  if (act !== 'newyork') return;
+  const say = $('#ny-say'), now = new Date(), ask = async w => { const r = await fetch(`https://data.cityofnewyork.us/resource/7479-ugqb.json?${new URLSearchParams({ $select: 'count(*)', $where: `inmate_status_code='DE'${w}` })}`); if (!r.ok) throw 0; return +(await r.json())[0].count; }; el.disabled = true; say.textContent = 'Counting…';
+  try {
+    const ago = k => `${now.getFullYear() - k}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`, [all, ...over] = await Promise.all([ask(''), ...[1, 2, 3, 4, 5].map(k => ask(` and admitted_dt < '${ago(k)}T00:00:00'`))]);
+    over.forEach((v, i) => { const b = $(`#ny-${i + 1}`); if (b) b.textContent = v.toLocaleString('en'); }); say.textContent = `Counted just now: ${all.toLocaleString('en')} people held before trial, ${over[0].toLocaleString('en')} of them for more than a year.`;
+  } catch { say.textContent = 'The city’s list did not answer. The saved count above is still right for its day.'; }
+  el.disabled = false;
+});
+
 /* ---------- One year: real bail orders, then a simulated court ---------- */
 const half = v => v % 1 === .5 ? 2 * Math.round(v / 2) : Math.round(v), race = { day: 0, timer: null, seen: false };
 views.year = () => {

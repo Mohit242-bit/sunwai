@@ -189,14 +189,14 @@ async function approve() {
 }
 
 /* ---------- drawing ---------- */
-const TABS = [['demo', 'Start here'], ['tomorrow', 'Tomorrow'], ['fix', 'Fix list'], ['cheat', 'Try to cheat'], ['year', 'One year'], ['tests', 'Tests'], ['log', 'Log'], ['files', 'All files']];
+const TABS = [['demo', 'Start here'], ['tomorrow', 'Tomorrow'], ['fix', 'Fix list'], ['cheat', 'Try to cheat'], ['real', 'Real cases'], ['year', 'One year'], ['tests', 'Tests'], ['log', 'Log'], ['files', 'All files']];
 function frame() {
   const d = court(), fixes = d.cases.filter(c => !c.ready).length, u = S.about.user;
   $('#country').innerHTML = [['india', 'India'], ['us', 'United States'], ...(S.data.mine ? [['mine', 'Your files']] : [])].map(([k, n]) => `<button data-country="${k}" aria-pressed="${S.country === k}">${n}</button>`).join('');
   $('#status').innerHTML = `<b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v8H3zM5 7V4.5a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${S.about.live ? 'Runs on this computer only' : S.about.sample ? 'Demo with sample data' : 'Public demo with saved results'}</b>${u ? `<span>${esc(u.name)}</span><button data-act="out">Sign out</button>` : ''}`;
   $('#tabs').innerHTML = TABS.filter(([k]) => (k !== 'log' || !u || u.role !== 'clerk') && !(S.about.sample && (k === 'cheat' || k === 'tests'))).map(([k, n]) => `<a href="#${k}"${S.tab === k ? ' aria-current="page"' : ''}>${n}${k === 'fix' ? `<i>${fixes}</i>` : ''}</a>`).join('');
   const nav = $('#tabs'), here = $('#tabs [aria-current]'); if (here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
-  $('#foot').innerHTML = `<p>${S.about.sample ? '<b>Sample data: these answers come from our answer sheet, not from the AI. The AI results are not in this copy yet.</b> ' : ''}<b>Every file here is made up. No real person, no real case.</b> Sunwai suggests an order and shows its proof. The judge decides. It never suggests bail, a punishment or a winner, and no person ever gets a score. <a href="./">Opening page</a>${S.about.live ? '' : ` This public page has no server${S.about.sample ? '' : ': the files were read by the AI on a laptop beforehand'}, and nothing you do here is sent anywhere.`}</p>`;
+  $('#foot').innerHTML = `<p>${S.about.sample ? '<b>Sample data: these answers come from our answer sheet, not from the AI. The AI results are not in this copy yet.</b> ' : ''}<b>Every case file here is made up.</b> Only the page Real cases uses real dates, without names. Sunwai suggests an order and shows its proof. The judge decides. It never suggests bail, a punishment or a winner, and no person ever gets a score. <a href="./">Opening page</a>${S.about.live ? '' : ` This public page has no server${S.about.sample ? '' : ': the files were read by the AI on a laptop beforehand'}, and nothing you put in here is sent anywhere.`}</p>`;
 }
 function draw(moveFocus) {
   if (!court()) return;
@@ -244,7 +244,7 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', async () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h) && h !== S.tab) { S.tab = h; await before(h); draw(true); } });
 
 async function load(country) { S.data[country] ??= await get(`data/${country}.json`); }
-async function before(tab) { if (tab === 'demo') return demoOpen(); for (const n of { cheat: ['cheats'], year: ['year', 'bail'], tests: ['tests', 'compare', 'cheats'], log: ['diary'] }[tab] || []) if (n === 'diary' && !S.about.live) S.extra.diary ??= { entries: [], broken: null }; else if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
+async function before(tab) { if (tab === 'demo') return demoOpen(); for (const n of { cheat: ['cheats'], real: ['real', 'newyork'], year: ['year', 'bail'], tests: ['tests', 'compare', 'cheats'], log: ['diary'] }[tab] || []) if (n === 'diary' && !S.about.live) S.extra.diary ??= { entries: [], broken: null }; else if (!S.extra[n] || n === 'diary') S.extra[n] = await get(`data/${n}.json`).catch(e => ({ failed: e.status })); }
 function signIn(err) {
   document.body.classList.add('door');
   $('#main').innerHTML = `<form class="sign"><h2>Sign in</h2><p>This screen is only for the judge and named court staff.</p><label>Name<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn main">Sign in</button><p class="hint">Demo sign-in: name <b>judge</b>, password <b>gavel-demo</b>.</p></form>`;

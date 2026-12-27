@@ -87,6 +87,7 @@ The letters are in [`court/tricks/`](court/tricks). They are test attacks on our
 | Question | Data | Answer |
 |---|---|---|
 | Do people who have been in jail longest get heard first? | 1,564 real bail orders of 2026 from five Indian High Courts ([`research/bail_waits.py`](research/bail_waits.py)) | No. In four of the five courts they also waited longest |
+| Would a better order have helped those same people? | The same 1,564 real orders, on the same court days, in a different order ([`research/real_cases.py`](research/real_cases.py), checked by [`tests/test_real.py`](tests/test_real.py)) | Yes. In the 162 cases with over a year in jail, 5,902 days of waiting instead of 10,789. Lower in all five courts |
 | Could a failed hearing have been seen coming? | 840 failed hearings of a pilot court in Kollam, published by PUCAR ([`research/one_court_year.py`](research/one_court_year.py)) | Yes. 468 of them (56%) failed for something the file already showed. The reasons were grouped by us |
 | Would a better list help one court over a year? | A **simulation** of one judge with 3,000 cases, using the times and failure rates from that court's data. Our own assumptions are marked in the code | A person in jail gets a useful hearing after 85 days instead of 299, even when the AI misses 3 in 10 urgent cases. Wasted hearings fall from 49 a day to 22 |
 
